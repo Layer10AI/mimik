@@ -19,12 +19,12 @@ export function TrayCard() {
 
   return (
     <section className="flex flex-col items-center gap-3 rounded-[18px] border border-lavender/60 bg-card px-7 py-6 text-center lg:row-span-3 lg:grid lg:grid-rows-subgrid lg:items-stretch lg:justify-items-center">
-      <h2 className="text-[20px] font-bold text-foreground">
+      <h2 className="text-xl leading-tight font-bold text-balance text-foreground">
         {i18n.t(MAC ? 'onboarding.menuBarTitle' : 'onboarding.trayTitle')}
       </h2>
-      <p className="-mt-1 max-w-[52ch] text-[13.5px] text-muted-foreground lg:mt-0 lg:self-center">
+      <p className="-mt-1 max-w-[52ch] text-sm text-muted-foreground lg:mt-0 lg:self-center">
         {before}
-        <kbd className="rounded-[5px] border border-lavender bg-card px-1.5 py-px text-[11px] font-semibold">
+        <kbd className="rounded-[5px] border border-lavender bg-card px-1.5 py-px text-xs font-semibold">
           {shortcut}
         </kbd>
         {after}

@@ -193,7 +193,7 @@ function createWindow(): void {
     show: false,
     autoHideMenuBar: true,
     icon: resource(process.platform === 'win32' ? 'icon.ico' : 'icon.png'),
-    backgroundColor: '#EEF2FF',
+    backgroundColor: '#F5F6FB',
     webPreferences: {
       preload: join(__dirname, '../preload/index.cjs'),
       sandbox: false,

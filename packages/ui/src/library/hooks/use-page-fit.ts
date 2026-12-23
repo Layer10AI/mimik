@@ -12,6 +12,7 @@ const CARD_BODY = 80;
 const ROW_GAP = 4;
 const ROW_HEIGHT = 94;
 const PAGER = 64;
+const PANEL_EDGE = 9;
 type PageFit = { columns: number; pageSize: number; thumbHeight: number | null };
 const lastFit: { current: PageFit } = { current: { columns: 3, pageSize: 6, thumbHeight: null } };
 
@@ -25,7 +26,7 @@ export function usePageFit(ref: RefObject<HTMLElement | null>, display: LibraryD
       const width = node.clientWidth;
       const top = node.getBoundingClientRect().top + window.scrollY;
       const bottom = Number.parseFloat(getComputedStyle(node.parentElement ?? node).paddingBottom) || 0;
-      const room = window.innerHeight - top - bottom - PAGER;
+      const room = window.innerHeight - top - bottom - PAGER - PANEL_EDGE;
       let next: PageFit;
       if (display !== 'grid') {
         next = {
