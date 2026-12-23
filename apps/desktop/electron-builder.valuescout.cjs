@@ -4,6 +4,7 @@ const { load } = require('js-yaml');
 
 const NAME = 'ValueScout Show-me';
 const FILE_NAME = 'ValueScout-Show-me';
+const COMPANY = 'Layer10';
 const base = load(readFileSync(join(__dirname, 'electron-builder.yml'), 'utf8'));
 
 module.exports = {
@@ -11,7 +12,8 @@ module.exports = {
   appId: 'ai.layer10.valuescout.showme',
   productName: NAME,
   executableName: NAME,
-  extraMetadata: { name: 'valuescout-show-me', productName: NAME, description: NAME },
+  copyright: `Copyright © 2026 ${COMPANY}`,
+  extraMetadata: { name: 'valuescout-show-me', productName: NAME, description: NAME, author: { name: COMPANY, email: null } },
   directories: { output: 'dist/valuescout', buildResources: 'resources/valuescout' },
   extraResources: [{ from: 'resources/valuescout', to: 'valuescout' }],
   fileAssociations: base.fileAssociations.map((type) => ({
@@ -28,5 +30,5 @@ module.exports = {
     },
   },
   nsis: { ...base.nsis, artifactName: `${FILE_NAME}-\${version}.\${ext}` },
-  linux: { ...base.linux, executableName: 'valuescout-show-me' },
+  linux: { ...base.linux, executableName: 'valuescout-show-me', maintainer: COMPANY },
 };
