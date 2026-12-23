@@ -13,7 +13,7 @@ module.exports = {
   productName: NAME,
   executableName: NAME,
   copyright: `Copyright © 2026 ${COMPANY}`,
-  extraMetadata: { name: 'valuescout-show-me', productName: NAME, description: NAME, author: { name: COMPANY, email: null } },
+  extraMetadata: { name: 'valuescout-show-me', productName: NAME, description: NAME, author: { name: COMPANY, email: 'harsh.s@layer10.ai' } },
   directories: { output: 'dist/valuescout', buildResources: 'resources/valuescout' },
   extraResources: [{ from: 'resources/valuescout', to: 'valuescout' }],
   fileAssociations: base.fileAssociations.map((type) => ({
@@ -30,5 +30,5 @@ module.exports = {
     },
   },
   nsis: { ...base.nsis, artifactName: `${FILE_NAME}-\${version}.\${ext}` },
-  linux: { ...base.linux, executableName: 'valuescout-show-me', maintainer: COMPANY },
+  linux: { ...base.linux, executableName: 'valuescout-show-me' },
 };
