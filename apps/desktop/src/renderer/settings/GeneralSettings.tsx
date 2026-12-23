@@ -1,6 +1,7 @@
 import { i18n } from '@mimik/core/env';
+import { valuescoutStoreBuild } from '@mimik/core/store-build';
 import { Button, GitHubCard, Switch } from '@mimik/ui';
-import { Languages, Power, RefreshCw } from 'lucide-react';
+import { Info, Languages, Power, RefreshCw } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { AppLanguage } from './AppLanguage';
 import { Card } from './Card';
@@ -38,12 +39,20 @@ export function GeneralSettings({ onSaved }: { onSaved: () => void }) {
         </Row>
       </Card>
 
-      <Card icon={RefreshCw} title={i18n.t('desktop.cardUpdates')}>
-        <Row label={i18n.t('desktop.version', [version])} hint={i18n.t('desktop.versionHint')}>
-          <Button variant="outline" size="sm" onClick={() => window.mimik.updates.check()}>
-            <RefreshCw size={14} />
-            {i18n.t('desktop.checkUpdates')}
-          </Button>
+      <Card
+        icon={valuescoutStoreBuild ? Info : RefreshCw}
+        title={i18n.t(valuescoutStoreBuild ? 'app.name' : 'desktop.cardUpdates')}
+      >
+        <Row
+          label={i18n.t('desktop.version', [version])}
+          hint={valuescoutStoreBuild ? undefined : i18n.t('desktop.versionHint')}
+        >
+          {!valuescoutStoreBuild && (
+            <Button variant="outline" size="sm" onClick={() => window.mimik.updates.check()}>
+              <RefreshCw size={14} />
+              {i18n.t('desktop.checkUpdates')}
+            </Button>
+          )}
         </Row>
       </Card>
 

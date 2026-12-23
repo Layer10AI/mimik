@@ -1,4 +1,5 @@
 import { assetUrl, i18n } from '@mimik/core/env';
+import { APP_ICON_PATH } from '../lib/app-icon-path';
 
 const DOTS = ['a', 'b', 'c', 'd'];
 
@@ -27,7 +28,7 @@ export function LoginPicture({ mac }: { mac: boolean }) {
           mac ? 'top-[24%]' : 'bottom-[26%]'
         }`}
       >
-        <img src={assetUrl('/icon128.png')} alt="" className="size-2.5 max-w-none rounded-[2px]" />
+        <img src={assetUrl(APP_ICON_PATH)} alt="" className="size-2.5 max-w-none rounded-[2px]" />
         {i18n.t('onboarding.loginReady')}
       </div>
       <div
@@ -36,7 +37,7 @@ export function LoginPicture({ mac }: { mac: boolean }) {
         }`}
       >
         <span className="flex animate-[ob-tray-in_5s_ease_infinite] items-center rounded bg-white/15 px-1 py-0.5 motion-reduce:animate-none">
-          <img src={assetUrl('/icon128.png')} alt="" className="size-3 max-w-none rounded-[2px]" />
+          <img src={assetUrl(APP_ICON_PATH)} alt="" className="size-3 max-w-none rounded-[2px]" />
         </span>
         9:00
       </div>

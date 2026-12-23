@@ -2,6 +2,7 @@ import { assetUrl, i18n } from '@mimik/core/env';
 import { Volume2, Wifi } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useRecordShortcut } from '../hooks/use-record-shortcut';
+import { APP_ICON_PATH } from '../lib/app-icon-path';
 import { TrayMenu } from './TrayMenu';
 
 const MAC = navigator.userAgent.includes('Mac');
@@ -39,7 +40,7 @@ export function TrayCard() {
             <b>Finder</b>
             <span className="ml-auto flex items-center gap-2.5">
               <span className="flex h-[18px] w-6 items-center justify-center rounded-[5px] bg-black/15">
-                <img src={assetUrl('/icon128.png')} alt="" className="size-3.5 max-w-none rounded-[3px]" />
+                <img src={assetUrl(APP_ICON_PATH)} alt="" className="size-3.5 max-w-none rounded-[3px]" />
               </span>
               <Wifi size={12} />
               <span>10:42</span>
@@ -51,7 +52,7 @@ export function TrayCard() {
               <i key={id} className="size-6 rounded-[7px] bg-white/70" />
             ))}
             <i className="flex size-6 items-center justify-center rounded-[7px] bg-primary">
-              <img src={assetUrl('/icon128.png')} alt="" className="size-5 max-w-none rounded-[4px]" />
+              <img src={assetUrl(APP_ICON_PATH)} alt="" className="size-5 max-w-none rounded-[4px]" />
             </i>
           </div>
         </div>
@@ -74,7 +75,7 @@ export function TrayCard() {
             </span>
             <span className="absolute right-2 flex items-center gap-2 text-[10px] text-gray-800">
               <span className="flex size-[26px] items-center justify-center rounded-[5px] bg-black/10">
-                <img src={assetUrl('/icon128.png')} alt="" className="size-4 max-w-none rounded-[3px]" />
+                <img src={assetUrl(APP_ICON_PATH)} alt="" className="size-4 max-w-none rounded-[3px]" />
               </span>
               <Wifi size={14} />
               <Volume2 size={14} />

@@ -7,6 +7,7 @@ import { isLive } from '@mimik/core/capture/is-live';
 import { CaptureState, captureMachine } from '@mimik/core/capture/machine';
 import { shortcutLabel } from '@mimik/core/capture/shortcut-label';
 import { NARRATION_SETTLE_MS } from '@mimik/core/capture/voice/narration-settle-ms';
+import { valuescoutStoreBuild } from '@mimik/core/store-build';
 import { app, BrowserWindow, dialog, ipcMain, Menu, nativeImage, protocol, screen, shell, Tray } from 'electron';
 import { createActor } from 'xstate';
 import { registerAiFetch } from './ai-fetch';
@@ -86,7 +87,8 @@ function whenPermitted(start: () => void): void {
 }
 
 function resource(file: string): string {
-  return app.isPackaged ? join(process.resourcesPath, file) : join(__dirname, '../../resources', file);
+  const path = valuescoutStoreBuild ? join('valuescout', file) : file;
+  return app.isPackaged ? join(process.resourcesPath, path) : join(__dirname, '../../resources', path);
 }
 
 function opensAtLogin(): boolean {
@@ -122,7 +124,7 @@ function refreshTray(): void {
   if (!tray) return;
   const recording = isLive(capture.getSnapshot().value);
   tray.setImage(trayIcon(recording));
-  tray.setToolTip(recording ? mainI18n.t('desktop.trayRecording') : 'Mimik');
+  tray.setToolTip(recording ? mainI18n.t('desktop.trayRecording') : mainI18n.t('app.name'));
 }
 
 function showWindow(): void {
@@ -193,7 +195,7 @@ function createWindow(): void {
     show: false,
     autoHideMenuBar: true,
     icon: resource(process.platform === 'win32' ? 'icon.ico' : 'icon.png'),
-    backgroundColor: '#F5F6FB',
+    backgroundColor: valuescoutStoreBuild ? '#F7F6F5' : '#F5F6FB',
     webPreferences: {
       preload: join(__dirname, '../preload/index.cjs'),
       sandbox: false,
@@ -252,7 +254,7 @@ function refreshTrayMenu(): void {
 
 function createTray(): void {
   tray = new Tray(trayIcon(false));
-  tray.setToolTip('Mimik');
+  tray.setToolTip(mainI18n.t('app.name'));
   tray.on('click', () => {
     if (isLive(capture.getSnapshot().value)) overlay?.run('stop');
     else showWindow();

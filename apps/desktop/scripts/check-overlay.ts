@@ -1,3 +1,4 @@
+import { valuescoutStoreBuild } from '@mimik/core/store-build';
 import { join } from 'node:path';
 import { CaptureState, captureMachine } from '@mimik/core/capture/machine';
 import { app, BrowserWindow, globalShortcut, screen, webContents } from 'electron';
@@ -204,7 +205,7 @@ app.whenReady().then(async () => {
   const mascot = JSON.parse(String(drawn ?? '{}')) as { paths?: number; circles?: number; visible?: boolean; hint?: string };
   check(
     'the armed card draws the camera mascot and the start shortcut',
-    mascot.paths === 4 && mascot.circles === 5 && mascot.visible === true && mascot.hint === 'Tip: you can press Alt+Shift+R to start and stop.',
+    mascot.paths === (valuescoutStoreBuild ? 6 : 4) && mascot.circles === (valuescoutStoreBuild ? 4 : 5) && mascot.visible === true && mascot.hint === 'Tip: you can press Alt+Shift+R to start and stop.',
     `${mascot.paths} mascot paths, ${mascot.circles} circles, intro visible: ${mascot.visible}, hint: ${mascot.hint}`,
   );
 
@@ -455,7 +456,7 @@ app.whenReady().then(async () => {
   );
   check(
     'the area editor uses the action bar and the crop frame',
-    look.buttons?.join('|') === 'CancelEsc|DoneEnter' && look.edge === 'dashed' && look.corner === 'rgb(79, 70, 229)',
+    look.buttons?.join('|') === 'CancelEsc|DoneEnter' && look.edge === 'dashed' && look.corner === (valuescoutStoreBuild ? 'rgb(180, 70, 27)' : 'rgb(79, 70, 229)'),
     `buttons ${look.buttons?.join(', ')}, edge ${look.edge}, corner ${look.corner}`,
   );
 
@@ -524,7 +525,7 @@ app.whenReady().then(async () => {
   splash.destroy();
   check(
     'the loading screen draws the mascot, the name and the bar',
-    splashed.word === 'Mimik' && (splashed.paths ?? 0) >= 5 && splashed.meter === true,
+    splashed.word === (valuescoutStoreBuild ? 'ValueScout Show-me' : 'Mimik') && (splashed.paths ?? 0) >= 5 && splashed.meter === true,
     `wordmark ${splashed.word}, ${splashed.paths} mascot paths, bar ${splashed.meter}`,
   );
 
