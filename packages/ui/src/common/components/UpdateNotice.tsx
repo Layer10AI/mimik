@@ -1,4 +1,5 @@
 import { i18n } from '@mimik/core/env';
+import { valuescoutStoreBuild } from '@mimik/core/store-build';
 import { Sparkles, X } from 'lucide-react';
 
 const RELEASES_URL = 'https://github.com/westpoint-io/mimik/releases';
@@ -19,15 +20,17 @@ export function UpdateNotice({ version, onDismiss, className = '' }: UpdateNotic
     >
       <Sparkles size={15} className="shrink-0 text-accent" />
       <span className="text-xs font-semibold text-foreground">{i18n.t('common.updated', [version])}</span>
-      <a
-        href={RELEASES_URL}
-        target="_blank"
-        rel="noreferrer"
-        onClick={onDismiss}
-        className="text-xs font-semibold text-accent hover:underline"
-      >
-        {i18n.t('common.whatsNew')}
-      </a>
+      {!valuescoutStoreBuild && (
+        <a
+          href={RELEASES_URL}
+          target="_blank"
+          rel="noreferrer"
+          onClick={onDismiss}
+          className="text-xs font-semibold text-accent hover:underline"
+        >
+          {i18n.t('common.whatsNew')}
+        </a>
+      )}
       <button
         onClick={onDismiss}
         aria-label={i18n.t('common.close')}

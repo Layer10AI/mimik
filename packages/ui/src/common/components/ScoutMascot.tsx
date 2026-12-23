@@ -1,4 +1,4 @@
-import { SCOUT_ASPECT, SCOUT_VIEW_BOX, type ScoutPose } from '../lib/scout-shapes';
+import { SCOUT_ASPECT, SCOUT_VIEW_BOX, type ScoutPose } from '@mimik/core/scout-shapes';
 import { ScoutFigure } from './ScoutFigure';
 
 interface ScoutMascotProps {

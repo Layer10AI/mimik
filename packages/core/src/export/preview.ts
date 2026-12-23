@@ -1,3 +1,4 @@
+import { BRAND_PALETTE } from '@/core/brand-palette';
 import { CONTENT_BOTTOM_MM, HEAD_BAND_MM, PAGE_MARGIN_MM, STEP_TOP_MM } from '@/core/export/page';
 
 const PREVIEW_CSS = `
@@ -35,7 +36,7 @@ const PREVIEW_CSS = `
     gap: 12px;
     font-size: 11px;
     font-weight: 700;
-    color: #1E1B4B;
+    color: ${BRAND_PALETTE.ink};
     border-bottom: 1px solid #E5E7EB;
     overflow: hidden;
     white-space: nowrap;

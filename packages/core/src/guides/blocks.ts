@@ -1,5 +1,6 @@
 import { i18n } from '@/core/env';
 import { hexToRgb, normalizeHex, rgbToHex } from '@/core/screenshot/color';
+import { DEFAULT_TARGET_COLOR } from '@/core/screenshot/types';
 import type { CalloutVariant, Step } from './types';
 
 export const CALLOUT_VARIANTS: CalloutVariant[] = ['info', 'warning', 'error', 'success', 'custom'];
@@ -16,10 +17,10 @@ export function variantLabel(variant: CalloutVariant): string {
   return i18n.t(VARIANT_LABEL_KEYS[variant]);
 }
 
-export const DEFAULT_CALLOUT_COLOR = '#4F46E5';
+export const DEFAULT_CALLOUT_COLOR = DEFAULT_TARGET_COLOR;
 
 const VARIANT_ACCENTS: Record<CalloutVariant, string> = {
-  info: '#4F46E5',
+  info: DEFAULT_TARGET_COLOR,
   warning: '#D97706',
   error: '#DC2626',
   success: '#059669',

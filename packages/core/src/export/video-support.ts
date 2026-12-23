@@ -1,9 +1,10 @@
+import { BRAND_PALETTE } from '@/core/brand-palette';
 import type { VideoResolution } from '@/core/export/options';
 
 export const FRAME_WIDTH = 1280;
 export const FRAME_HEIGHT = 720;
 
-export const FRAME_FILL = '#0B0A1F';
+export const FRAME_FILL = BRAND_PALETTE.frame;
 
 export const FPS = 30;
 export const STEP_ZOOMED_OUT_SEC = 1.5;

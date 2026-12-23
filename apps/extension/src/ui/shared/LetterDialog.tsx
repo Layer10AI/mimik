@@ -1,7 +1,9 @@
 import { Dialog, DialogContent, DialogTitle, LetterStep } from '@mimik/ui';
 import { i18n } from '#imports';
+import { valuescoutStoreBuild } from '@/core/store-build';
 
 export function LetterDialog({ open, onDismiss }: { open: boolean; onDismiss: () => void }) {
+  if (valuescoutStoreBuild) return null;
   return (
     <Dialog open={open} onOpenChange={(next) => !next && onDismiss()}>
       <DialogContent showCloseButton={false} className="gap-3.5 p-4 sm:max-w-[760px]">

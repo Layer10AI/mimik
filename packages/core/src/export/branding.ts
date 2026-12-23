@@ -1,15 +1,18 @@
+import { BRAND_PALETTE } from '@/core/brand-palette';
 import { assetUrl, localStorage } from '@/core/env';
 import { blobToDataUrl } from '@/core/export/utils';
 import { normalizeHex } from '@/core/screenshot/color';
-import { TARGET_COLORS } from '@/core/screenshot/types';
+import { DEFAULT_TARGET_COLOR, TARGET_COLORS } from '@/core/screenshot/types';
+import { valuescoutStoreBuild } from '@/core/store-build';
 
 const BRAND_LOGO_MAX_WIDTH = 320;
-const FALLBACK_LOGO_PATH = '/mimik-mark.png';
+const FALLBACK_LOGO_PATH = valuescoutStoreBuild ? '/valuescout/mark.png' : '/mimik-mark.png';
 
-export const DEFAULT_BRAND_COLOR = '#1E1B4B';
+export const DEFAULT_BRAND_COLOR: string = BRAND_PALETTE.accent;
+const FORMER_STORE_BRAND_COLOR = '#1E1B4B';
 
 const LEGACY_TARGET_COLOR = '#4F46E5';
-export const BRAND_COLORS = [DEFAULT_BRAND_COLOR, ...TARGET_COLORS] as const;
+export const BRAND_COLORS: readonly string[] = [...new Set([DEFAULT_BRAND_COLOR, ...TARGET_COLORS])];
 
 export const defaultFooterLine = () => `© ${new Date().getFullYear()}`;
 
@@ -52,7 +55,12 @@ async function loadFallbackLogo(): Promise<BrandLogo | null> {
 export function brandColorFrom(stored: { brandColor?: unknown; targetColor?: unknown }): string {
   const hex = (value: unknown) => (typeof value === 'string' && normalizeHex(value)) || null;
   const legacy = hex(stored.targetColor);
-  return hex(stored.brandColor) ?? (legacy && legacy !== LEGACY_TARGET_COLOR ? legacy : DEFAULT_BRAND_COLOR);
+  const brand = hex(stored.brandColor);
+  if (valuescoutStoreBuild && brand === FORMER_STORE_BRAND_COLOR) return DEFAULT_BRAND_COLOR;
+  return (
+    brand ??
+    (legacy && legacy !== LEGACY_TARGET_COLOR && legacy !== DEFAULT_TARGET_COLOR ? legacy : DEFAULT_BRAND_COLOR)
+  );
 }
 
 export async function loadBranding(): Promise<Branding> {

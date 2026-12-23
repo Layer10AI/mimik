@@ -1,3 +1,4 @@
+import { BRAND_PALETTE } from '@mimik/core/brand-palette';
 import { i18n, localStorage } from '@mimik/core/env';
 import { updateScreenshotEdits } from '@mimik/core/guides/service';
 import type { Screenshot, ScreenshotBounds } from '@mimik/core/guides/types';
@@ -99,8 +100,8 @@ type DragState =
   | { mode: 'cropMove'; rect: ScreenshotBounds; lastX: number; lastY: number }
   | { mode: 'draw'; start: { x: number; y: number }; shape: Annotation };
 
-const COLORS = ['#4F46E5', '#DC2626', '#059669', '#F59E0B', '#1E1B4B'];
-const SELECTION_COLOR = '#4F46E5';
+const COLORS = [DEFAULT_TARGET_COLOR, '#DC2626', '#059669', '#F59E0B', BRAND_PALETTE.ink];
+const SELECTION_COLOR = DEFAULT_TARGET_COLOR;
 const BRACKET_ARM = 26;
 const BRACKET_THICKNESS = 4;
 const MIN_SHAPE_SIZE = 6;

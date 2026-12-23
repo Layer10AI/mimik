@@ -1,3 +1,4 @@
+import { BRAND_PALETTE } from '@/core/brand-palette';
 import { i18n, localStorage } from '@/core/env';
 import type { Branding } from '@/core/export/branding';
 import { dataUrlToBytes, fitLogo, loadBranding } from '@/core/export/branding';
@@ -27,6 +28,7 @@ import { actionSteps, calloutAccent, isBlock } from '@/core/guides/blocks';
 import type { BlockType, Guide, Screenshot, Step } from '@/core/guides/types';
 import { logger } from '@/core/logger';
 import type { Rect } from '@/core/rect';
+import { hexToRgb } from '@/core/screenshot/color';
 import type { Ctx } from '@/core/screenshot/draw';
 import { drawRoundedRect, TARGET_RADIUS, TARGET_STROKE } from '@/core/screenshot/draw';
 import { clamp, resolveFrameViewport, resolveTarget } from '@/core/screenshot/geometry';
@@ -41,11 +43,11 @@ const ZOOM_PAD_RATIO = 0.15;
 const MAX_UPSCALE = 1.5;
 const RESERVE_PASSES = 3;
 
-const BACKDROP = '#1E1B4B';
+const BACKDROP = BRAND_PALETTE.ink;
 const MUTED = '#9CA3AF';
 const ON_DARK = '#FFFFFF';
 
-const TOOLTIP_BG = 'rgba(17, 15, 43, 0.92)';
+const TOOLTIP_BG = BRAND_PALETTE.tooltip;
 const TOOLTIP_FONT_SIZE = 20;
 const TOOLTIP_LINE_HEIGHT = 27;
 const TOOLTIP_PADDING_X = 16;
@@ -79,8 +81,8 @@ const RENDER_OPTIONS = { format: 'image/webp', quality: 0.9 } as const;
 
 const BLOCK_BLUR = 'blur(24px)';
 const BLOCK_OVERSCAN = 1.12;
-const BLOCK_WASH = 'rgba(30, 27, 75, 0.7)';
-const BLOCK_WASH_FLAT = 'rgba(30, 27, 75, 0.86)';
+const BLOCK_WASH = `rgba(${hexToRgb(BACKDROP)!.join(', ')}, 0.7)`;
+const BLOCK_WASH_FLAT = `rgba(${hexToRgb(BACKDROP)!.join(', ')}, 0.86)`;
 const BLOCK_MAX_WIDTH_RATIO = 0.72;
 const HEADING_FONT_SIZE = 58;
 const HEADING_LINE_HEIGHT = 74;

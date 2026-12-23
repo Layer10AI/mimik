@@ -1,3 +1,4 @@
+import { BRAND_PALETTE } from '@/core/brand-palette';
 import type { Annotation, ArrowEnd } from './types';
 import { DEFAULT_LINE_HEIGHT, FONT_FAMILIES, LINE_WIDTHS } from './types';
 
@@ -182,7 +183,7 @@ export function drawAnnotation(ctx: Ctx, a: Annotation, originX: number, originY
       break;
     case 'redact':
       if (a.style === 'solid') {
-        ctx.fillStyle = '#1E1B4B';
+        ctx.fillStyle = BRAND_PALETTE.ink;
         ctx.fillRect(a.x, a.y, a.w, a.h);
       } else {
         drawBlurRedaction(ctx, a, originX, originY);

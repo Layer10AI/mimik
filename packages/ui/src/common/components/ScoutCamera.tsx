@@ -1,4 +1,4 @@
-import { SCOUT_COLOR } from '../lib/scout-shapes';
+import { SCOUT_COLOR } from '@mimik/core/scout-shapes';
 import { ScoutFigure } from './ScoutFigure';
 
 const FLASH = {
