@@ -89,7 +89,7 @@ export function MicPermissionApp() {
           <Icon size={28} strokeWidth={2} />
         </div>
 
-        <h1 className="text-2xl font-extrabold leading-tight tracking-tight mb-2">
+        <h1 className="text-2xl font-bold leading-tight tracking-tight mb-2">
           {i18n.t(
             denied ? 'micPermission.deniedTitle' : granted ? 'micPermission.grantedTitle' : 'micPermission.title',
           )}

@@ -3,7 +3,7 @@ import { TriangleAlert } from 'lucide-react';
 
 export function MissingKeyNote({ text, onOpenKeys }: { text: string; onOpenKeys?: () => void }) {
   return (
-    <p className="mt-1.5 flex items-start gap-1.5 text-[10px] text-destructive leading-relaxed" role="alert">
+    <p className="mt-1.5 flex items-start gap-1.5 text-xs text-destructive leading-relaxed" role="alert">
       <TriangleAlert size={11} className="shrink-0 mt-0.5" />
       <span>
         {text}{' '}

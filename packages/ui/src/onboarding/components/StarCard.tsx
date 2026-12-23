@@ -11,8 +11,8 @@ export function StarCard() {
         <MascotIcon size={32} />
       </span>
       <div className="min-w-[200px] flex-1 text-left">
-        <p className="text-[13.5px] font-semibold text-foreground">{i18n.t('onboarding.starCardTitle')}</p>
-        <p className="text-[12px] text-muted-foreground">{i18n.t('onboarding.starCardMessage')}</p>
+        <p className="text-sm font-semibold text-foreground">{i18n.t('onboarding.starCardTitle')}</p>
+        <p className="text-xs text-muted-foreground">{i18n.t('onboarding.starCardMessage')}</p>
       </div>
       <Button onClick={() => void tabs.create('https://github.com/westpoint-io/mimik')} className="rounded-[10px]">
         <Star size={15} className="fill-amber-400 text-amber-400" />

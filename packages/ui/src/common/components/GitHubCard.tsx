@@ -13,10 +13,10 @@ export function GitHubCard() {
         <MascotIcon size={36} />
       </span>
       <div className="min-w-0 flex-1">
-        <p className="text-[13px] font-bold text-foreground">{i18n.t('settings.starCtaTitle')}</p>
-        <p className="mt-0.5 text-[11.5px] leading-snug text-muted-foreground">{i18n.t('settings.starCtaMessage')}</p>
+        <p className="text-sm font-bold text-foreground">{i18n.t('settings.starCtaTitle')}</p>
+        <p className="mt-0.5 text-xs leading-snug text-muted-foreground">{i18n.t('settings.starCtaMessage')}</p>
         <div className="mt-2.5 flex flex-wrap gap-2">
-          <Button size="sm" onClick={() => void tabs.create(REPO_URL)} className="rounded-lg text-[12px] font-semibold">
+          <Button size="sm" onClick={() => void tabs.create(REPO_URL)} className="rounded-lg text-xs font-semibold">
             <Star size={14} className="fill-amber-400 text-amber-400" />
             {i18n.t('settings.starOnGithub')}
           </Button>
@@ -24,7 +24,7 @@ export function GitHubCard() {
             variant="outline"
             size="sm"
             onClick={() => void tabs.create(`${REPO_URL}/issues`)}
-            className="rounded-lg text-[12px] font-semibold"
+            className="rounded-lg text-xs font-semibold"
           >
             <Bug size={14} />
             {i18n.t('settings.reportBug')}

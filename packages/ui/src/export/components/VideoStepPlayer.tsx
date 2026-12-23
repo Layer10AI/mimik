@@ -78,7 +78,7 @@ export function VideoStepPlayer({ src, type, chapters, narrated = false }: Video
             <ChevronRight size={16} />
           </button>
 
-          <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
+          <span className="font-mono text-xs tabular-nums text-muted-foreground">
             {formatClock(time)} / {formatClock(duration)}
           </span>
 
@@ -88,7 +88,7 @@ export function VideoStepPlayer({ src, type, chapters, narrated = false }: Video
             type="button"
             onClick={player.cycleRate}
             aria-label={i18n.t('videoPlayer.speed')}
-            className="h-7 rounded-full border border-border px-2.5 font-mono text-[11px] tabular-nums text-foreground hover:bg-secondary"
+            className="h-7 rounded-full border border-border px-2.5 font-mono text-xs tabular-nums text-foreground hover:bg-secondary"
           >
             {rate}x
           </button>

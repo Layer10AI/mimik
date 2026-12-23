@@ -37,7 +37,7 @@ export function ProviderSelect<T extends string>({
         <span className="flex min-w-0 flex-1 items-center gap-2">
           <SelectValue />
           {missingKey && (
-            <span className="ml-auto inline-flex h-[22px] shrink-0 items-center rounded-full bg-[#FEF3F2] px-2.5 text-[11px] font-semibold text-[#B42318]">
+            <span className="ml-auto inline-flex h-[22px] shrink-0 items-center rounded-full bg-[#FEF3F2] px-2.5 text-xs font-semibold text-[#B42318]">
               {i18n.t('settings.noKey')}
             </span>
           )}
@@ -49,7 +49,7 @@ export function ProviderSelect<T extends string>({
             key={option.value}
             value={option.value}
             disabled={!option.available}
-            className="relative flex cursor-pointer select-none items-center gap-2 rounded-md py-1.5 pl-2 pr-7 text-[13px] text-foreground outline-none data-[disabled]:cursor-default data-[disabled]:text-muted-foreground/60 data-[highlighted]:bg-secondary"
+            className="relative flex cursor-pointer select-none items-center gap-2 rounded-md py-1.5 pl-2 pr-7 text-sm text-foreground outline-none data-[disabled]:cursor-default data-[disabled]:text-muted-foreground/60 data-[highlighted]:bg-secondary"
           >
             <SelectPrimitive.ItemText>
               <span className="flex items-center gap-2">
@@ -65,12 +65,12 @@ export function ProviderSelect<T extends string>({
                     setOpen(false);
                     onOpenKeys();
                   }}
-                  className="pointer-events-auto ml-auto text-[11px] font-semibold text-foreground hover:underline"
+                  className="pointer-events-auto ml-auto text-xs font-semibold text-foreground hover:underline"
                 >
                   {i18n.t('settings.addKey')}
                 </button>
               ) : (
-                <span className="ml-auto text-[11px]">{i18n.t('settings.noKey')}</span>
+                <span className="ml-auto text-xs">{i18n.t('settings.noKey')}</span>
               ))}
             {option.available && (
               <span className="absolute right-2 flex items-center">

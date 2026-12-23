@@ -5,7 +5,7 @@ export function SavedBadge({ saved, className = '' }: { saved: boolean; classNam
   return (
     <span
       aria-live="polite"
-      className={`ml-auto flex items-center gap-1 text-[11px] font-semibold transition-opacity duration-300 ${
+      className={`ml-auto flex items-center gap-1 text-xs font-semibold transition-opacity duration-300 ${
         saved ? 'opacity-100' : 'opacity-0'
       } ${className}`}
       style={{ color: 'var(--color-success)' }}

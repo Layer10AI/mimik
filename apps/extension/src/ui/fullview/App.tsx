@@ -24,13 +24,17 @@ export function FullViewApp() {
         onStartCapture={() => setPendingCapture({})}
         onSettings={() => browser.runtime.openOptionsPage()}
         settingsExternal
+        onGuideMe={(guideId) => {
+          openSidebar();
+          void sendMessage('startGuideMe', { guideId });
+        }}
       >
         <SearchModal />
         <UpdateNotice {...updateNotice} className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50" />
         <LetterDialog {...letterNotice} />
 
         {route.page === 'library' && (
-          <main className="flex-1 flex flex-col p-8">
+          <main className="flex-1 flex flex-col px-8 pt-2 pb-6">
             <LibraryContent category={route.category} />
           </main>
         )}
@@ -41,10 +45,6 @@ export function FullViewApp() {
             initialStepId={route.stepId}
             initialTool={route.tool}
             onCaptureMore={(insert) => setPendingCapture({ insert })}
-            onGuideMe={(guideId) => {
-              openSidebar();
-              void sendMessage('startGuideMe', { guideId });
-            }}
           />
         )}
 

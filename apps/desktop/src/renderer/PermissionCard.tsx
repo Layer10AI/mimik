@@ -23,10 +23,10 @@ export function PermissionCard({
         <Icon size={18} />
       </span>
       <div className="flex flex-col items-start gap-1.5">
-        <p className="text-[15px] font-semibold text-foreground">{title}</p>
-        <p className="mb-1.5 text-[13px] leading-relaxed text-muted-foreground">{hint}</p>
+        <p className="text-sm font-semibold text-foreground">{title}</p>
+        <p className="mb-1.5 text-sm leading-relaxed text-muted-foreground">{hint}</p>
         {state === 'granted' && (
-          <span className="inline-flex h-[34px] items-center gap-1.5 rounded-lg bg-success/10 px-3.5 text-[13px] font-semibold text-success">
+          <span className="inline-flex h-[34px] items-center gap-1.5 rounded-lg bg-success/10 px-3.5 text-sm font-semibold text-success">
             <Check size={14} strokeWidth={3} />
             {i18n.t('settings.microphoneStatusAllowed')}
           </span>
@@ -35,7 +35,7 @@ export function PermissionCard({
           <button
             type="button"
             onClick={onRestart}
-            className="inline-flex h-[34px] items-center gap-2 rounded-lg bg-primary px-3.5 text-[13px] font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+            className="inline-flex h-[34px] items-center gap-2 rounded-lg bg-primary px-3.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
           >
             <RotateCw size={14} />
             {i18n.t('desktop.permissionRestart')}
@@ -45,7 +45,7 @@ export function PermissionCard({
           <button
             type="button"
             onClick={onGrant}
-            className="inline-flex h-[34px] items-center rounded-lg bg-primary px-4 text-[13px] font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+            className="inline-flex h-[34px] items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
           >
             {i18n.t('settings.microphoneAccessAllow')}
           </button>

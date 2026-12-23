@@ -2,7 +2,6 @@ import { readAiCredentials } from '@mimik/core/capture/ai/read-ai-credentials';
 import type { CaptureInsert } from '@mimik/core/capture/capture-insert';
 import { i18n } from '@mimik/core/env';
 import { formatDate } from '@mimik/core/export/utils';
-import { isReplayable } from '@mimik/core/guideme/session';
 import { actionSteps } from '@mimik/core/guides/blocks';
 import { getMostCommonDomain } from '@mimik/core/guides/domain';
 import {
@@ -19,7 +18,7 @@ import { sanitizeGuideTitle, stripTitleLineBreaks } from '@mimik/core/guides/tit
 import type { Guide, Screenshot, Snapshot, Step } from '@mimik/core/guides/types';
 import { logger } from '@mimik/core/logger';
 import type { ScreenshotEdits } from '@mimik/core/screenshot/types';
-import { History, Loader2, Play, Sparkles } from 'lucide-react';
+import { History, Loader2, Sparkles } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { TypeAnimation } from 'react-type-animation';
 import { useAskAi } from '../../ai/hooks/use-ask-ai';
@@ -40,7 +39,6 @@ interface GuideContentProps {
   initialStepId?: string;
   initialTool?: 'annotate' | 'redact' | 'crop' | 'target';
   onCaptureMore?: (target: CaptureInsert) => void;
-  onGuideMe?: (guideId: string) => void;
 }
 
 interface GuideData {
@@ -49,7 +47,7 @@ interface GuideData {
   screenshots: Map<string, Screenshot>;
 }
 
-export function GuideContent({ guideId, initialStepId, initialTool, onCaptureMore, onGuideMe }: GuideContentProps) {
+export function GuideContent({ guideId, initialStepId, initialTool, onCaptureMore }: GuideContentProps) {
   const {
     setGuideTitle,
     setGuideStepCount,
@@ -248,9 +246,9 @@ export function GuideContent({ guideId, initialStepId, initialTool, onCaptureMor
         <div className="h-4 w-48 rounded bg-border/30 animate-pulse mt-3 mb-8" />
         <div className="space-y-6">
           {[0, 1, 2].map((i) => (
-            <div key={i} className="rounded-xl border border-border/50 p-4">
+            <div key={i} className="space-y-4">
               <div
-                className="aspect-video rounded-lg bg-[#f2f4fa] animate-pulse mb-3"
+                className="aspect-video rounded-[14px] bg-background animate-pulse"
                 style={{ animationDelay: `${i * 150}ms` }}
               />
               <div
@@ -276,7 +274,7 @@ export function GuideContent({ guideId, initialStepId, initialTool, onCaptureMor
   const metaGenerating = (untitledPending || animatingTitle !== null) && !desc.text;
 
   return (
-    <div className="flex flex-col min-h-[calc(100vh-64px)]">
+    <div className="flex flex-col min-h-[calc(100dvh-120px)]">
       {editingStepId && editingScreenshot && (
         <AnnotationEditor
           screenshot={editingScreenshot}
@@ -289,19 +287,19 @@ export function GuideContent({ guideId, initialStepId, initialTool, onCaptureMor
       <div className={sidePanelOpen ? 'flex items-start gap-6' : ''}>
         <div className={sidePanelOpen ? 'flex-1 min-w-0' : ''}>
           {preview && (
-            <div className="flex items-center gap-2 rounded-lg bg-secondary border border-border px-4 py-3 mb-4">
+            <div className="flex items-center gap-2 rounded-xl bg-secondary px-4 py-3 mb-5">
               <History size={15} className="text-accent shrink-0" />
-              <span className="text-[12px] text-foreground">{i18n.t('history.readOnlyBanner')}</span>
+              <span className="text-sm text-foreground">{i18n.t('history.readOnlyBanner')}</span>
             </div>
           )}
 
           <div className={untitledPending ? 'min-h-[88px]' : ''}>
             {untitledPending ? (
-              <div className="text-[32px] font-extrabold leading-tight animate-gradient-text bg-[length:300%_100%] bg-clip-text text-transparent bg-gradient-to-r from-muted-foreground via-violet to-muted-foreground max-w-[480px]">
+              <div className="text-4xl font-bold leading-tight animate-gradient-text bg-[length:300%_100%] bg-clip-text text-transparent bg-gradient-to-r from-muted-foreground via-violet to-muted-foreground max-w-[480px]">
                 {i18n.t('guide.writingTitle')}
               </div>
             ) : animatingTitle ? (
-              <div className="relative text-[32px] font-extrabold leading-tight">
+              <div className="relative text-4xl font-bold leading-tight">
                 <div className="invisible" aria-hidden="true">
                   {animatingTitle}
                 </div>
@@ -347,10 +345,10 @@ export function GuideContent({ guideId, initialStepId, initialTool, onCaptureMor
                   }
                 }}
                 onBlur={handleTitleBlur}
-                className="text-[32px] font-extrabold bg-transparent border-b-2 border-transparent hover:border-border focus:outline-none focus:border-accent w-full p-0 text-foreground resize-none leading-tight overflow-hidden"
+                className="block text-4xl font-bold bg-transparent border-b-2 border-transparent hover:border-border focus:outline-none focus:border-accent w-full p-0 text-foreground resize-none leading-tight tracking-[-0.02em] overflow-hidden"
               />
             ) : (
-              <h1 className="text-[32px] font-extrabold leading-tight text-foreground whitespace-pre-wrap break-words">
+              <h1 className="text-4xl font-bold leading-tight tracking-[-0.02em] text-balance text-foreground whitespace-pre-wrap break-words">
                 {preview ? preview.title : title}
               </h1>
             )}
@@ -359,11 +357,11 @@ export function GuideContent({ guideId, initialStepId, initialTool, onCaptureMor
           {!preview && (
             <div className="mt-3">
               {metaGenerating ? (
-                <div className="max-w-[720px] text-[15px] leading-relaxed animate-gradient-text bg-[length:300%_100%] bg-clip-text text-transparent bg-gradient-to-r from-muted-foreground via-violet to-muted-foreground">
+                <div className="max-w-[640px] text-base leading-relaxed animate-gradient-text bg-[length:300%_100%] bg-clip-text text-transparent bg-gradient-to-r from-muted-foreground via-violet to-muted-foreground">
                   {i18n.t('guide.writingDescription')}
                 </div>
               ) : editing ? (
-                <div className="flex items-start gap-2 max-w-[720px]">
+                <div className="flex items-start gap-2 max-w-[640px]">
                   <textarea
                     ref={(el) => {
                       if (el) {
@@ -385,7 +383,7 @@ export function GuideContent({ guideId, initialStepId, initialTool, onCaptureMor
                     onSelect={askAi.onSelect}
                     onBlur={handleGuideDescriptionBlur}
                     placeholder={i18n.t('editor.descriptionPlaceholder')}
-                    className="flex-1 resize-none overflow-hidden bg-transparent p-0 text-[15px] leading-relaxed text-muted-foreground placeholder:text-muted-foreground/60 border-b-2 border-transparent hover:border-border focus:outline-none focus:border-accent"
+                    className="flex-1 resize-none overflow-hidden bg-transparent p-0 text-base leading-relaxed text-muted-foreground placeholder:text-muted-foreground/60 border-b-2 border-transparent hover:border-border focus:outline-none focus:border-accent"
                   />
                   {desc.hasApiKey && <span className="shrink-0 mt-0.5">{askAi.trigger}</span>}
                   {desc.hasApiKey &&
@@ -405,12 +403,12 @@ export function GuideContent({ guideId, initialStepId, initialTool, onCaptureMor
                               }}
                               aria-disabled={busy}
                               aria-label={label}
-                              className="shrink-0 mt-0.5 p-1 rounded-md text-muted-foreground hover:text-accent hover:bg-secondary transition-colors aria-disabled:cursor-not-allowed aria-disabled:hover:text-muted-foreground aria-disabled:hover:bg-transparent"
+                              className="shrink-0 flex size-9 items-center justify-center rounded-lg text-muted-foreground hover:text-accent hover:bg-secondary transition-colors aria-disabled:cursor-not-allowed aria-disabled:hover:text-muted-foreground aria-disabled:hover:bg-transparent"
                             >
                               {busy ? (
-                                <Loader2 size={15} className="animate-spin text-accent" />
+                                <Loader2 size={18} className="animate-spin text-accent" />
                               ) : (
-                                <Sparkles size={15} />
+                                <Sparkles size={18} />
                               )}
                             </button>
                           </TooltipTrigger>
@@ -422,36 +420,27 @@ export function GuideContent({ guideId, initialStepId, initialTool, onCaptureMor
                 </div>
               ) : (
                 desc.text && (
-                  <p className="max-w-[720px] text-[15px] leading-relaxed text-muted-foreground">{desc.text}</p>
+                  <p className="max-w-[640px] text-base leading-relaxed text-pretty text-muted-foreground">
+                    {desc.text}
+                  </p>
                 )
               )}
             </div>
           )}
 
-          <div className="flex items-center gap-1.5 mt-2 mb-4 flex-wrap">
-            <span className="inline-flex items-center text-[11px] font-medium text-muted-foreground bg-card border border-border px-2.5 py-0.5 rounded-full">
-              {formatDate(data.guide.createdAt)}
-            </span>
-            <span className="inline-flex items-center text-[11px] font-medium text-muted-foreground bg-card border border-border px-2.5 py-0.5 rounded-full">
+          <div className="mt-3 mb-10 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm tabular-nums text-muted-foreground">
+            {domain && (
+              <span className="flex min-w-0 items-center gap-2">
+                <FaviconImg domain={domain} size={16} />
+                <span className="truncate">{domain}</span>
+              </span>
+            )}
+            <span>
               {actionCount !== 1
                 ? i18n.t('guide.stepCountPlural', [String(actionCount)])
                 : i18n.t('guide.stepCount', [String(actionCount)])}
             </span>
-            {domain && (
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground bg-card border border-border pl-1.5 pr-2.5 py-0.5 rounded-full">
-                <FaviconImg domain={domain} size={14} className="rounded-full" />
-                {domain}
-              </span>
-            )}
-            {onGuideMe && !editing && !preview && viewSteps.some(isReplayable) && (
-              <button
-                onClick={() => onGuideMe(guideId)}
-                className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-primary-foreground bg-primary hover:bg-primary/90 px-3 py-0.5 rounded-full transition-colors ml-auto"
-              >
-                <Play size={11} />
-                {i18n.t('guide.guideMe')}
-              </button>
-            )}
+            <span>{formatDate(data.guide.createdAt)}</span>
           </div>
 
           <GuideStepList

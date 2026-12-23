@@ -71,7 +71,7 @@ export function MicMeter() {
           />
         ))}
       </span>
-      <span className={`text-[11px] font-medium ${speaking ? 'text-accent' : 'text-muted-foreground'}`}>
+      <span className={`text-xs font-medium ${speaking ? 'text-accent' : 'text-muted-foreground'}`}>
         {i18n.t(micActivityKey(activity))}
       </span>
     </div>

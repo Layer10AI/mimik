@@ -1,10 +1,17 @@
 import { i18n } from '@mimik/core/env';
+import { isReplayable } from '@mimik/core/guideme/session';
 import { createSnapshot, duplicateGuide } from '@mimik/core/guides/service';
 import { logger } from '@mimik/core/logger';
-import { Check, Copy, Download, History, MessageSquareQuote, Pencil, Search } from 'lucide-react';
+import { Check, Copy, Download, Ellipsis, History, MessageSquareQuote, Pencil, Play, Search } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '../../components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '../../components/ui/dropdown-menu';
 import { ExportPreviewModal } from '../../export/components/ExportPreviewModal';
 import { LibraryTools } from '../../library/components/LibraryTools';
 import { useFullview } from '../../stores/use-fullview';
@@ -16,10 +23,14 @@ import { BarButton } from './BarButton';
 interface TopBarProps {
   route: Route;
   guideActions?: ReactNode;
+  onGuideMe?: (guideId: string) => void;
 }
 
-const NAV_CONTROL =
-  'h-8 rounded-lg border border-border bg-card text-[13px] text-foreground hover:bg-secondary hover:text-accent';
+const LIBRARY_TITLES = {
+  all: 'library.allGuides',
+  starred: 'library.starred',
+  trash: 'library.trash',
+} as const;
 
 const SEARCH_KEY = navigator.userAgent.includes('Mac') ? '⌘K' : 'Ctrl K';
 
@@ -27,7 +38,7 @@ const DUPLICATE_SETTLE_MS = 700;
 const COMPACT_SEARCH_PX = 960;
 const ICON_ONLY_PX = 740;
 
-export function TopBar({ route, guideActions }: TopBarProps) {
+export function TopBar({ route, guideActions, onGuideMe }: TopBarProps) {
   const {
     guideExportData: exportData,
     setSearchOpen,
@@ -106,72 +117,80 @@ export function TopBar({ route, guideActions }: TopBarProps) {
     <>
       <header
         ref={bar}
-        className="@container sticky top-0 z-30 flex items-center gap-3 px-7 h-16 shrink-0 bg-card border-b border-border"
+        className="@container sticky top-0 z-30 flex h-[72px] shrink-0 items-center gap-2 rounded-t-2xl bg-card px-6"
       >
+        {route.page === 'library' && (
+          <h1 className="mr-auto truncate pl-2 text-2xl font-bold text-foreground">
+            {i18n.t(LIBRARY_TITLES[route.category])}
+          </h1>
+        )}
         <Button
-          size="sm"
           variant="ghost"
           aria-label={i18n.t('library.searchPlaceholder')}
           onClick={() => setSearchOpen(true)}
-          className={`${barWidth < COMPACT_SEARCH_PX ? 'w-auto' : 'w-72'} justify-start ${NAV_CONTROL}`}
+          className={`justify-start bg-background font-normal text-muted-foreground ${barWidth < COMPACT_SEARCH_PX ? 'w-auto' : 'w-64'}`}
         >
-          <Search size={14} className="shrink-0 text-muted-foreground" />
+          <Search size={16} />
           {barWidth >= COMPACT_SEARCH_PX && (
-            <span className="flex-1 text-left text-muted-foreground">{i18n.t('library.searchPlaceholder')}</span>
+            <span className="flex-1 truncate text-left">{i18n.t('library.searchPlaceholder')}</span>
           )}
-          <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-secondary text-muted-foreground">
-            {SEARCH_KEY}
-          </span>
+          <kbd className="font-sans text-xs">{SEARCH_KEY}</kbd>
         </Button>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className={`flex items-center gap-1.5 ${route.page === 'guide' ? 'ml-auto' : ''}`}>
           {route.page === 'library' && <LibraryTools />}
           {route.page === 'guide' && exportData && (
             <>
               {guideActions}
               <BarButton
-                variant="ghost"
+                variant={editing ? 'secondary' : 'ghost'}
                 iconOnly={iconOnly}
-                icon={editing ? <Check size={14} /> : <Pencil size={14} />}
+                icon={editing ? <Check size={16} /> : <Pencil size={16} />}
                 label={editing ? i18n.t('editor.done') : i18n.t('editor.edit')}
                 onClick={() => toggleEditing(exportData.guideId)}
-                className={NAV_CONTROL}
               />
-              <BarButton
-                variant="ghost"
-                iconOnly={iconOnly}
-                icon={<History size={14} />}
-                label={i18n.t('editor.versionHistory')}
-                onClick={() => setHistoryOpen(!historyOpen)}
-                className={NAV_CONTROL}
-              />
-              {hasTranscript && (
+              {onGuideMe && !editing && !historyOpen && exportData.steps.some(isReplayable) && (
                 <BarButton
-                  variant="ghost"
+                  variant="secondary"
                   iconOnly={iconOnly}
-                  icon={<MessageSquareQuote size={14} />}
-                  label={i18n.t('transcript.title')}
-                  onClick={() => setTranscriptOpen(!transcriptOpen)}
-                  className={NAV_CONTROL}
+                  icon={<Play size={16} />}
+                  label={i18n.t('guide.guideMe')}
+                  onClick={() => onGuideMe(exportData.guideId)}
                 />
               )}
               {!editing && (
-                <>
-                  <BarButton
-                    variant="ghost"
-                    iconOnly={iconOnly}
-                    icon={<Copy size={14} />}
-                    label={i18n.t('library.duplicate')}
-                    disabled={duplicating}
-                    onClick={() => handleDuplicate(exportData.guideId)}
-                    className={NAV_CONTROL}
-                  />
-                  <Button size="sm" onClick={() => setExportOpen(true)} className="h-8 rounded-lg text-[13px]">
-                    <Download size={14} />
-                    {i18n.t('common.export')}
-                  </Button>
-                </>
+                <BarButton
+                  iconOnly={iconOnly}
+                  icon={<Download size={16} />}
+                  label={i18n.t('common.export')}
+                  onClick={() => setExportOpen(true)}
+                />
               )}
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="icon" aria-label={i18n.t('editor.moreActions')}>
+                    <Ellipsis size={18} />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="min-w-52">
+                  <DropdownMenuItem onSelect={() => setHistoryOpen(!historyOpen)}>
+                    <History />
+                    {i18n.t('editor.versionHistory')}
+                  </DropdownMenuItem>
+                  {hasTranscript && (
+                    <DropdownMenuItem onSelect={() => setTranscriptOpen(!transcriptOpen)}>
+                      <MessageSquareQuote />
+                      {i18n.t('transcript.title')}
+                    </DropdownMenuItem>
+                  )}
+                  {!editing && (
+                    <DropdownMenuItem disabled={duplicating} onSelect={() => void handleDuplicate(exportData.guideId)}>
+                      <Copy />
+                      {i18n.t('library.duplicate')}
+                    </DropdownMenuItem>
+                  )}
+                </DropdownMenuContent>
+              </DropdownMenu>
               <ExportPreviewModal
                 open={exportOpen}
                 onOpenChange={setExportOpen}
@@ -184,10 +203,7 @@ export function TopBar({ route, guideActions }: TopBarProps) {
         </div>
       </header>
       {duplicateFailed && (
-        <p
-          role="alert"
-          className="text-xs py-2 px-7 text-center shrink-0 bg-card border-b border-border text-destructive"
-        >
+        <p role="alert" className="shrink-0 px-7 py-2 text-center text-sm text-destructive">
           {i18n.t('library.duplicateFailed')}
         </p>
       )}

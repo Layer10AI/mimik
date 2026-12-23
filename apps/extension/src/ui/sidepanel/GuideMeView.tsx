@@ -85,17 +85,18 @@ export function GuideMeView({ guideId, onExit, onComplete }: GuideMeViewProps) {
   const goTo = (stepIndex: number) => sendMessage('guideMeGoTo', { stepIndex }).catch(() => {});
 
   return (
-    <div className="min-h-screen bg-card flex flex-col relative">
+    <div className="min-h-dvh bg-card flex flex-col relative">
       {showExitConfirm && <ExitConfirmation onCancel={() => setShowExitConfirm(false)} onConfirm={onExit} />}
-      <div className="px-4 pt-3 pb-2 flex items-center gap-2">
+      <div className="px-3 py-2.5 flex items-center gap-1">
         <button
           onClick={() => setShowExitConfirm(true)}
-          className="shrink-0 p-1 rounded text-purple hover:text-foreground"
+          aria-label={i18n.t('guideme.exit')}
+          className="flex size-10 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
         >
           <ArrowLeft size={18} />
         </button>
-        <span className="flex-1 text-sm font-semibold text-foreground truncate">{data.guide.title}</span>
-        <span className="shrink-0 flex items-center gap-1.5 text-[11px] font-medium px-2 py-0.5 rounded-full bg-success/10 text-success">
+        <span className="flex-1 text-base font-semibold text-foreground truncate">{data.guide.title}</span>
+        <span className="shrink-0 flex items-center gap-1.5 text-sm font-medium px-2.5 py-1 rounded-lg bg-success/10 text-success">
           <span className="w-1.5 h-1.5 rounded-full bg-success" />
           {i18n.t('guideme.live')}
         </span>
@@ -105,7 +106,7 @@ export function GuideMeView({ guideId, onExit, onComplete }: GuideMeViewProps) {
         {steps.map((step, idx) => (
           <div
             key={step.id}
-            className={`flex-1 h-[3px] rounded-[1.5px] ${
+            className={`flex-1 h-1 rounded-full ${
               idx < activeStepIndex ? 'bg-success' : idx === activeStepIndex ? 'bg-accent' : 'bg-border'
             }`}
           />
@@ -113,19 +114,19 @@ export function GuideMeView({ guideId, onExit, onComplete }: GuideMeViewProps) {
       </div>
 
       <div className="px-4 pb-3">
-        <div className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden">
+        <div className="overflow-hidden rounded-2xl bg-card shadow-card">
           <div className="p-4 pb-3">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold bg-secondary text-accent px-2.5 py-1 rounded-full mb-2.5">
-              <span className="w-5 h-5 rounded-full bg-accent text-white flex items-center justify-center text-[10px] font-bold">
+            <span className="mb-2 flex items-center gap-2 text-sm tabular-nums text-muted-foreground">
+              <span className="flex size-7 items-center justify-center rounded-lg bg-primary text-sm font-bold text-primary-foreground">
                 {activeStepIndex + 1}
               </span>
               {i18n.t('guideme.stepOf', [String(activeStepIndex + 1), String(totalSteps)])}
             </span>
-            <p className="text-[15px] font-semibold text-foreground leading-snug">
+            <p className="text-lg font-semibold text-foreground leading-snug">
               {viewedStep?.description || i18n.t('guideme.noDescription')}
             </p>
             {viewedStep?.url && (
-              <span className="flex items-center gap-1.5 text-[11px] text-muted-foreground mt-1.5">
+              <span className="flex items-center gap-1.5 text-sm text-muted-foreground mt-1.5">
                 <FaviconImg domain={extractDomain(viewedStep.url)} size={14} className="rounded-full" />
                 {extractDomain(viewedStep.url)}
               </span>
@@ -144,8 +145,8 @@ export function GuideMeView({ guideId, onExit, onComplete }: GuideMeViewProps) {
           )}
 
           {(viewedIsManual || showRoadblock) && (
-            <p className="mx-4 mb-3 flex items-start gap-2 rounded-lg bg-secondary p-3 text-[12px] leading-relaxed text-foreground">
-              <TriangleAlert size={14} className="shrink-0 mt-0.5 text-accent" />
+            <p className="mx-4 mb-3 flex items-start gap-2 rounded-xl bg-secondary p-3 text-sm leading-relaxed text-foreground">
+              <TriangleAlert size={18} className="shrink-0 mt-0.5 text-accent" />
               {viewedIsManual ? i18n.t('guideme.manualStep') : i18n.t('guideme.roadblock')}
             </p>
           )}
@@ -154,17 +155,17 @@ export function GuideMeView({ guideId, onExit, onComplete }: GuideMeViewProps) {
             <button
               onClick={() => goTo(activeStepIndex - 1)}
               disabled={activeStepIndex === 0}
-              className="flex items-center gap-1 text-xs font-medium text-purple hover:text-foreground disabled:opacity-30 disabled:cursor-not-allowed"
+              className="flex h-10 items-center gap-1 rounded-lg px-3 text-sm font-semibold text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground disabled:pointer-events-none disabled:opacity-30"
             >
-              <ChevronLeft size={14} />
+              <ChevronLeft size={18} />
               {i18n.t('guideme.prev')}
             </button>
             <button
               onClick={() => sendMessage('guideMeStepCompleted', { stepIndex: activeStepIndex }).catch(() => {})}
-              className="flex items-center gap-1 text-xs font-medium text-purple hover:text-foreground disabled:opacity-30 disabled:cursor-not-allowed"
+              className="flex h-10 items-center gap-1 rounded-lg bg-secondary px-4 text-sm font-semibold text-foreground transition-colors hover:bg-lavender"
             >
               {activeStepIndex === totalSteps - 1 ? i18n.t('guideme.finish') : i18n.t('guideme.next')}
-              <ChevronRight size={14} />
+              <ChevronRight size={18} />
             </button>
           </div>
         </div>
@@ -178,30 +179,30 @@ export function GuideMeView({ guideId, onExit, onComplete }: GuideMeViewProps) {
             <button
               key={step.id}
               onClick={() => goTo(idx)}
-              className={`w-full flex items-start gap-2.5 py-2 px-2 rounded-lg text-left transition-colors ${
-                activeStepIndex === idx ? 'bg-secondary' : 'hover:bg-secondary/50'
+              className={`w-full flex items-start gap-3 p-2 rounded-xl text-left transition-colors ${
+                activeStepIndex === idx ? 'bg-background' : 'hover:bg-background'
               }`}
             >
               {isDone ? (
-                <span className="shrink-0 w-5 h-5 rounded-full bg-success flex items-center justify-center mt-0.5">
-                  <Check size={12} className="text-white" strokeWidth={3} />
+                <span className="shrink-0 flex size-7 items-center justify-center rounded-lg bg-success">
+                  <Check size={16} className="text-white" strokeWidth={3} />
                 </span>
               ) : isActive ? (
-                <span className="shrink-0 w-5 h-5 rounded-full bg-accent flex items-center justify-center text-[10px] font-bold text-white mt-0.5">
+                <span className="shrink-0 flex size-7 items-center justify-center rounded-lg bg-primary text-sm font-bold text-primary-foreground">
                   {idx + 1}
                 </span>
               ) : (
-                <span className="shrink-0 w-5 h-5 rounded-full border-2 border-border flex items-center justify-center text-[10px] font-medium text-muted-foreground mt-0.5">
+                <span className="shrink-0 flex size-7 items-center justify-center rounded-lg bg-secondary text-sm font-bold text-foreground">
                   {idx + 1}
                 </span>
               )}
               <span
-                className={`text-[13px] leading-snug ${
+                className={`pt-1 text-sm leading-snug ${
                   isDone
                     ? 'text-muted-foreground'
                     : isActive
                       ? 'font-semibold text-foreground'
-                      : 'text-muted-foreground/60'
+                      : 'text-muted-foreground'
                 }`}
               >
                 {step.description}

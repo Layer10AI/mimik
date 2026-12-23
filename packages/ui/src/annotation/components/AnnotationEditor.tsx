@@ -782,7 +782,7 @@ export function AnnotationEditor({ screenshot, tool, onDone, onCancel }: Annotat
                   setViewport(undefined);
                   gesture.setCropDraft(null);
                 }}
-                className="flex items-center gap-1.5 px-2.5 h-8 rounded-lg text-[12px] font-semibold text-foreground/75 hover:bg-secondary"
+                className="flex items-center gap-1.5 px-2.5 h-8 rounded-lg text-xs font-semibold text-foreground/75 hover:bg-secondary"
               >
                 <RotateCcw size={13} />
                 {i18n.t('annotationEditor.resetCrop')}
@@ -791,7 +791,7 @@ export function AnnotationEditor({ screenshot, tool, onDone, onCancel }: Annotat
             <button
               type="button"
               onClick={onCancel}
-              className="px-3 h-8 text-[12px] font-semibold text-foreground/75 rounded-lg hover:bg-secondary"
+              className="px-3 h-8 text-xs font-semibold text-foreground/75 rounded-lg hover:bg-secondary"
             >
               {i18n.t('common.cancel')}
             </button>
@@ -799,7 +799,7 @@ export function AnnotationEditor({ screenshot, tool, onDone, onCancel }: Annotat
               type="button"
               onClick={handleDone}
               disabled={saving}
-              className="px-4 h-8 text-[12px] font-bold text-primary-foreground bg-primary rounded-lg hover:bg-primary/90 disabled:opacity-50"
+              className="px-4 h-8 text-xs font-bold text-primary-foreground bg-primary rounded-lg hover:bg-primary/90 disabled:opacity-50"
             >
               {i18n.t('annotationEditor.done')}
             </button>
@@ -978,10 +978,10 @@ export function AnnotationEditor({ screenshot, tool, onDone, onCancel }: Annotat
                                 <button
                                   type="button"
                                   aria-label={i18n.t('annotationEditor.font')}
-                                  className="flex items-center gap-1.5 h-6 rounded-md bg-primary-foreground/10 px-2 text-[11px] text-primary-foreground hover:bg-primary-foreground/20"
+                                  className="flex items-center gap-1.5 h-6 rounded-md bg-primary-foreground/10 px-2 text-xs text-primary-foreground hover:bg-primary-foreground/20"
                                   style={{ fontFamily: FONT_FAMILIES[selected.fontFamily ?? 'sans-serif'] }}
                                 >
-                                  <span className="text-[13px] leading-none">Ag</span>
+                                  <span className="text-sm leading-none">Ag</span>
                                   <ChevronDown size={10} className="opacity-60" />
                                 </button>
                               </DropdownMenuTrigger>
@@ -995,8 +995,8 @@ export function AnnotationEditor({ screenshot, tool, onDone, onCancel }: Annotat
                                 onSelect={() => setTextProp({ fontFamily: f })}
                                 style={{ fontFamily: FONT_FAMILIES[f] }}
                               >
-                                <span className="text-[15px]">Ag</span>
-                                <span className="text-[12px] text-muted-foreground">{f}</span>
+                                <span className="text-sm">Ag</span>
+                                <span className="text-xs text-muted-foreground">{f}</span>
                               </DropdownMenuItem>
                             ))}
                           </DropdownMenuContent>
@@ -1006,7 +1006,7 @@ export function AnnotationEditor({ screenshot, tool, onDone, onCancel }: Annotat
                             <button
                               type="button"
                               onClick={() => setTextProp({ bold: !selected.bold })}
-                              className={`w-5 h-5 rounded text-[12px] font-extrabold ${selected.bold ? 'bg-accent text-primary-foreground' : 'text-primary-foreground hover:bg-primary-foreground/15'}`}
+                              className={`w-5 h-5 rounded text-xs font-bold ${selected.bold ? 'bg-accent text-primary-foreground' : 'text-primary-foreground hover:bg-primary-foreground/15'}`}
                             >
                               B
                             </button>
@@ -1015,7 +1015,7 @@ export function AnnotationEditor({ screenshot, tool, onDone, onCancel }: Annotat
                             <button
                               type="button"
                               onClick={() => setTextProp({ italic: !selected.italic })}
-                              className={`w-5 h-5 rounded text-[12px] italic font-serif ${selected.italic ? 'bg-accent text-primary-foreground' : 'text-primary-foreground hover:bg-primary-foreground/15'}`}
+                              className={`w-5 h-5 rounded text-xs italic font-serif ${selected.italic ? 'bg-accent text-primary-foreground' : 'text-primary-foreground hover:bg-primary-foreground/15'}`}
                             >
                               I
                             </button>
@@ -1023,8 +1023,8 @@ export function AnnotationEditor({ screenshot, tool, onDone, onCancel }: Annotat
                         </div>
                         <Stepper
                           label={i18n.t('annotationEditor.fontSize')}
-                          prefix={<span className="text-[9px] text-primary-foreground/60">A</span>}
-                          suffix={<span className="text-[13px] text-primary-foreground/60">A</span>}
+                          prefix={<span className="text-xs text-primary-foreground/60">A</span>}
+                          suffix={<span className="text-sm text-primary-foreground/60">A</span>}
                           value={Math.round(selected.size)}
                           min={MIN_FONT_SIZE}
                           max={MAX_FONT_SIZE}

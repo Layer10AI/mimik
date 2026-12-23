@@ -1,3 +1,4 @@
+import { valuescoutStoreBuild } from '@mimik/core/store-build';
 import {
   MASCOT_ASPECT,
   MASCOT_BODY,
@@ -8,7 +9,6 @@ import {
   MASCOT_VIEW_BOX,
   type MascotPose,
 } from '../lib/mascot-shapes';
-import { valuescoutStoreBuild } from '../lib/store-build';
 import { ScoutMascot } from './ScoutMascot';
 
 interface MascotIconProps {

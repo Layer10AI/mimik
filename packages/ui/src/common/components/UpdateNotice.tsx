@@ -18,13 +18,13 @@ export function UpdateNotice({ version, onDismiss, className = '' }: UpdateNotic
       className={`flex items-center gap-2 rounded-xl border border-border bg-card shadow-lg px-3.5 py-2.5 ${className}`}
     >
       <Sparkles size={15} className="shrink-0 text-accent" />
-      <span className="text-[12px] font-semibold text-foreground">{i18n.t('common.updated', [version])}</span>
+      <span className="text-xs font-semibold text-foreground">{i18n.t('common.updated', [version])}</span>
       <a
         href={RELEASES_URL}
         target="_blank"
         rel="noreferrer"
         onClick={onDismiss}
-        className="text-[11px] font-semibold text-accent hover:underline"
+        className="text-xs font-semibold text-accent hover:underline"
       >
         {i18n.t('common.whatsNew')}
       </a>

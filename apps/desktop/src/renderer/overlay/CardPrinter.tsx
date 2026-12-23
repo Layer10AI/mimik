@@ -68,7 +68,7 @@ export function CardPrinter({
         </span>
         <span className="absolute top-[70px] left-1/2 -ml-8 h-[5px] w-16 rounded-[3px] bg-[#0f0d2e]" />
       </div>
-      <span className="text-[11.5px] font-semibold">
+      <span className="text-xs font-semibold">
         <span id="printing">{i18n.t('desktop.capturingStep', [String(number)])}</span>
         {' · '}
         <span className="tabular-nums after:[counter-reset:p_var(--p)] after:content-[counter(p)_'%']" />

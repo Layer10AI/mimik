@@ -25,7 +25,7 @@ export function Stepper({ label, value, min, max, step, decimals = 0, width, pre
           type="button"
           aria-label="-"
           onClick={() => onChange(round(clampNumber(value - step, min, max)))}
-          className="w-4 h-5 rounded text-primary-foreground/70 hover:bg-primary-foreground/15 text-[13px] leading-none"
+          className="w-4 h-5 rounded text-primary-foreground/70 hover:bg-primary-foreground/15 text-sm leading-none"
         >
           &minus;
         </button>
@@ -34,13 +34,13 @@ export function Stepper({ label, value, min, max, step, decimals = 0, width, pre
           inputMode="decimal"
           aria-label={label}
           onChange={(e) => onChange(round(clampNumber(e.target.value, min, max)))}
-          className={`${width} bg-transparent text-center text-[11px] tabular-nums text-primary-foreground outline-none`}
+          className={`${width} bg-transparent text-center text-xs tabular-nums text-primary-foreground outline-none`}
         />
         <button
           type="button"
           aria-label="+"
           onClick={() => onChange(round(clampNumber(value + step, min, max)))}
-          className="w-4 h-5 rounded text-primary-foreground/70 hover:bg-primary-foreground/15 text-[13px] leading-none"
+          className="w-4 h-5 rounded text-primary-foreground/70 hover:bg-primary-foreground/15 text-sm leading-none"
         >
           +
         </button>

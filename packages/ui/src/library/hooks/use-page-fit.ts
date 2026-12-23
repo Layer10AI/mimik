@@ -1,14 +1,15 @@
 import { type RefObject, useEffect, useState } from 'react';
 import type { LibraryDisplay } from '../types';
 
-const MIN_CARD_WIDTH = 240;
-const MAX_COLUMNS = 6;
-const MIN_THUMB_RATIO = 0.36;
+const MIN_CARD_WIDTH = 280;
+const MAX_COLUMNS = 5;
+const MIN_THUMB_RATIO = 0.4;
 const MAX_THUMB_RATIO = 9 / 16;
 const SNUG = 0.04;
-const CARD_GAP = 18;
-const CARD_BODY = 113;
-const ROW_GAP = 10;
+const CARD_GAP = 24;
+const CARD_ROW_GAP = 28;
+const CARD_BODY = 80;
+const ROW_GAP = 4;
 const ROW_HEIGHT = 94;
 const PAGER = 64;
 type PageFit = { columns: number; pageSize: number; thumbHeight: number | null };
@@ -42,12 +43,12 @@ export function usePageFit(ref: RefObject<HTMLElement | null>, display: LibraryD
           const cardWidth = (width - CARD_GAP * (columns - 1)) / columns;
           const rows = Math.max(
             1,
-            Math.floor((room + CARD_GAP) / (cardWidth * MIN_THUMB_RATIO + CARD_BODY + CARD_GAP)),
+            Math.floor((room + CARD_ROW_GAP) / (cardWidth * MIN_THUMB_RATIO + CARD_BODY + CARD_ROW_GAP)),
           );
           const thumbHeight = Math.floor(
-            Math.min(cardWidth * MAX_THUMB_RATIO, (room - CARD_GAP * (rows - 1)) / rows - CARD_BODY),
+            Math.min(cardWidth * MAX_THUMB_RATIO, (room - CARD_ROW_GAP * (rows - 1)) / rows - CARD_BODY),
           );
-          const left = room - rows * (thumbHeight + CARD_BODY) - CARD_GAP * (rows - 1);
+          const left = room - rows * (thumbHeight + CARD_BODY) - CARD_ROW_GAP * (rows - 1);
           const fit = { columns, pageSize: columns * rows, thumbHeight, left };
           const snug = left <= room * SNUG;
           const bestSnug = best !== null && best.left <= room * SNUG;

@@ -46,7 +46,7 @@ export function WritingChoice({
             <span className="absolute top-[45%] left-[58%] h-[26%] w-[26%] animate-[ob-mark_5s_ease-in-out_infinite] rounded-[4px] border-2 border-dashed border-mascot motion-reduce:animate-none" />
             <DemoCursor className="top-[58%] left-[68%] animate-[ob-cur-in_5s_ease-in-out_infinite] motion-reduce:hidden" />
           </div>
-          <div className="relative text-left text-[11px] leading-snug font-semibold text-foreground">
+          <div className="relative text-left text-xs leading-snug font-semibold text-foreground">
             {ai && (
               <span className="absolute inset-x-0 top-0 h-[9px] w-[80%] animate-[ob-shimmer_5s_linear_infinite] rounded bg-[linear-gradient(90deg,var(--color-lavender),#fff,var(--color-lavender))] bg-[length:200%_100%] opacity-0 motion-reduce:hidden" />
             )}
@@ -54,9 +54,9 @@ export function WritingChoice({
               className={`block ${ai ? 'animate-[ob-text-ai_5s_ease_infinite]' : 'animate-[ob-text-basic_5s_ease_infinite]'} motion-reduce:animate-none`}
             >
               {example}
-              <span className="mt-1 flex items-center gap-1.5 text-[9.5px] font-medium text-muted-foreground">
+              <span className="mt-1 flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
                 <span
-                  className={`rounded px-1.5 py-0.5 text-[8.5px] font-bold tracking-wide uppercase ${
+                  className={`rounded px-1.5 py-0.5 text-xs font-bold tracking-wide uppercase ${
                     ai ? 'bg-lavender/60 text-foreground' : 'bg-primary text-primary-foreground'
                   }`}
                 >
@@ -68,9 +68,9 @@ export function WritingChoice({
           </div>
         </div>
       </div>
-      <b className="text-[14px] text-foreground">{title}</b>
-      <p className="text-[12px] leading-snug text-muted-foreground">{message}</p>
-      <span className="mt-auto rounded-[7px] bg-secondary px-2.5 py-1 text-[11px] font-semibold text-foreground">
+      <b className="text-sm text-foreground">{title}</b>
+      <p className="text-xs leading-snug text-muted-foreground">{message}</p>
+      <span className="mt-auto rounded-[7px] bg-secondary px-2.5 py-1 text-xs font-semibold text-foreground">
         {best}
       </span>
     </button>

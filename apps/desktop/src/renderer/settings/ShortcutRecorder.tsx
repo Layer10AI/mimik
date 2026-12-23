@@ -33,7 +33,7 @@ export function ShortcutRecorder({ label, value, onChange }: ShortcutRecorderPro
           }}
           onClick={() => setListening(true)}
           onBlur={() => setListening(false)}
-          className={`h-9 min-w-[188px] rounded-[10px] border px-3 text-[13px] font-medium transition-colors ${
+          className={`h-9 min-w-[188px] rounded-[10px] border px-3 text-sm font-medium transition-colors ${
             listening
               ? 'border-accent text-accent ring-2 ring-accent/25'
               : 'border-border bg-card text-foreground hover:border-violet'

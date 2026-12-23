@@ -12,11 +12,11 @@ export function KeyHint({ hidden, shortcut, messageKey }: KeyHintProps) {
   return (
     <div id="keyHint" hidden={hidden} className="mt-3 flex items-start gap-2 rounded-[9px] bg-secondary px-2.5 py-2">
       <Keyboard size={14} className="mt-0.5 shrink-0 text-accent" />
-      <p className="text-[11.5px] leading-[1.55] text-foreground">
+      <p className="text-xs leading-[1.55] text-foreground">
         <strong className="font-semibold">{i18n.t('desktop.tipLabel')}</strong> {before}
         <kbd
           id="hintKey"
-          className="rounded-[5px] border border-lavender bg-card px-1.5 py-px text-[10.5px] font-semibold whitespace-nowrap"
+          className="rounded-[5px] border border-lavender bg-card px-1.5 py-px text-xs font-semibold whitespace-nowrap"
         >
           {shortcut}
         </kbd>

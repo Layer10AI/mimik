@@ -47,7 +47,7 @@ export function VideoLoader({ stage, narrating, progress, stepCount }: VideoLoad
       </div>
 
       <div key={stage} className="flex min-h-12 flex-col items-center gap-1 animate-rise">
-        <p className="text-[15px] font-semibold text-foreground">{title}</p>
+        <p className="text-sm font-semibold text-foreground">{title}</p>
         <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">{detail}</p>
       </div>
 

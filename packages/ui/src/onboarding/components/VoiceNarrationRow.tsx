@@ -62,8 +62,8 @@ export function VoiceNarrationRow({
           <Mic size={16} />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-[13px] font-semibold text-foreground">{i18n.t('onboarding.voiceToggleTitle')}</p>
-          <p className="text-[11.5px] leading-snug text-muted-foreground">{i18n.t('onboarding.voiceToggleHint')}</p>
+          <p className="text-sm font-semibold text-foreground">{i18n.t('onboarding.voiceToggleTitle')}</p>
+          <p className="text-xs leading-snug text-muted-foreground">{i18n.t('onboarding.voiceToggleHint')}</p>
         </div>
         <Switch checked={enabled} label={i18n.t('onboarding.voiceToggleTitle')} onChange={toggle} />
       </div>
@@ -71,12 +71,12 @@ export function VoiceNarrationRow({
         <>
           {!sharesKey && (
             <div className="flex flex-col gap-2">
-              <p className="text-[11.5px] text-muted-foreground">{i18n.t('onboarding.voiceNeedsKey')}</p>
+              <p className="text-xs text-muted-foreground">{i18n.t('onboarding.voiceNeedsKey')}</p>
               <ProviderSelect
                 value={provider}
                 onChange={choose}
                 options={VOICE_PROVIDERS}
-                triggerClassName="h-10 w-full rounded-[9px] px-3 text-[12.5px]"
+                triggerClassName="h-10 w-full rounded-[9px] px-3 text-xs"
               />
               <ProviderKeyRow
                 key={provider}
@@ -98,7 +98,7 @@ export function VoiceNarrationRow({
               void localStorage.set({ voiceMicrophoneId: id });
             }}
             onRequestAccess={requestMicrophoneAccess}
-            triggerClassName="h-10 px-3 text-[12.5px]"
+            triggerClassName="h-10 px-3 text-xs"
           />
         </>
       )}

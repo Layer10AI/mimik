@@ -96,7 +96,7 @@ export function ExportPreviewModal({ open, onOpenChange, guide, steps, screensho
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="w-[96vw] max-w-[96vw] sm:max-w-[1180px] p-0 gap-0 overflow-hidden">
         <DialogHeader className="px-5 py-3.5 border-b border-border">
-          <DialogTitle className="text-[15px] font-bold">{i18n.t('exportPreview.title')}</DialogTitle>
+          <DialogTitle className="text-sm font-bold">{i18n.t('exportPreview.title')}</DialogTitle>
         </DialogHeader>
 
         <div className="flex h-[74vh] min-h-[420px]">
@@ -105,8 +105,8 @@ export function ExportPreviewModal({ open, onOpenChange, guide, steps, screensho
               {toggles.map(({ key, label, hint }) => (
                 <div key={key} className="flex items-start justify-between gap-3">
                   <div>
-                    <div className="text-[12px] font-semibold text-foreground">{label}</div>
-                    <div className="text-[10px] text-muted-foreground leading-snug">{hint}</div>
+                    <div className="text-xs font-semibold text-foreground">{label}</div>
+                    <div className="text-xs text-muted-foreground leading-snug">{hint}</div>
                   </div>
                   <div className="mt-0.5 flex shrink-0">
                     <Switch
@@ -120,7 +120,7 @@ export function ExportPreviewModal({ open, onOpenChange, guide, steps, screensho
             </div>
 
             <div className={`pt-3 border-t border-border ${options.screenshots ? '' : 'opacity-45'}`}>
-              <div className="text-[12px] font-semibold text-foreground mb-2">{i18n.t('exportPreview.imageScale')}</div>
+              <div className="text-xs font-semibold text-foreground mb-2">{i18n.t('exportPreview.imageScale')}</div>
               <div className="flex gap-1.5">
                 {IMAGE_SCALES.map((scale) => (
                   <button
@@ -128,7 +128,7 @@ export function ExportPreviewModal({ open, onOpenChange, guide, steps, screensho
                     type="button"
                     disabled={!options.screenshots}
                     onClick={() => update({ imageScale: scale })}
-                    className={`flex-1 px-2 py-1.5 rounded-lg border text-[11px] transition-colors disabled:cursor-not-allowed disabled:hover:border-border disabled:hover:text-muted-foreground ${
+                    className={`flex-1 px-2 py-1.5 rounded-lg border text-xs transition-colors disabled:cursor-not-allowed disabled:hover:border-border disabled:hover:text-muted-foreground ${
                       options.imageScale === scale
                         ? 'border-accent text-accent'
                         : 'border-border text-muted-foreground hover:border-accent hover:text-foreground'
@@ -142,16 +142,14 @@ export function ExportPreviewModal({ open, onOpenChange, guide, steps, screensho
 
             {video.supported && (
               <div className="pt-3 border-t border-border">
-                <div className="text-[12px] font-semibold text-foreground mb-2">
-                  {i18n.t('exportPreview.resolution')}
-                </div>
+                <div className="text-xs font-semibold text-foreground mb-2">{i18n.t('exportPreview.resolution')}</div>
                 <div className="flex gap-1.5">
                   {VIDEO_RESOLUTIONS.map((value) => (
                     <button
                       key={value}
                       type="button"
                       onClick={() => update({ resolution: value })}
-                      className={`flex-1 px-2 py-1.5 rounded-lg border text-[11px] transition-colors ${
+                      className={`flex-1 px-2 py-1.5 rounded-lg border text-xs transition-colors ${
                         options.resolution === value
                           ? 'border-accent text-accent'
                           : 'border-border text-muted-foreground hover:border-accent hover:text-foreground'
@@ -166,13 +164,13 @@ export function ExportPreviewModal({ open, onOpenChange, guide, steps, screensho
 
             {video.supported && (
               <div className="pt-3 border-t border-border">
-                <div className="text-[12px] font-semibold text-foreground mb-2">{i18n.t('exportPreview.audio')}</div>
+                <div className="text-xs font-semibold text-foreground mb-2">{i18n.t('exportPreview.audio')}</div>
                 <div className="flex gap-1.5">
                   <button
                     type="button"
                     aria-pressed={!voiceover}
                     onClick={() => update({ voiceover: false })}
-                    className={`flex-1 flex items-center justify-center gap-1.5 px-2 py-2 rounded-lg border text-[11px] leading-none transition-colors ${
+                    className={`flex-1 flex items-center justify-center gap-1.5 px-2 py-2 rounded-lg border text-xs leading-none transition-colors ${
                       voiceover
                         ? 'border-border text-muted-foreground hover:border-accent hover:text-foreground'
                         : 'border-accent text-accent'
@@ -185,7 +183,7 @@ export function ExportPreviewModal({ open, onOpenChange, guide, steps, screensho
                     aria-pressed={voiceover}
                     disabled={!voiceoverReady}
                     onClick={() => update({ voiceover: true })}
-                    className={`flex-1 flex items-center justify-center gap-1.5 px-2 py-2 rounded-lg border text-[11px] leading-none transition-colors disabled:opacity-45 disabled:cursor-not-allowed disabled:hover:border-border disabled:hover:text-muted-foreground ${
+                    className={`flex-1 flex items-center justify-center gap-1.5 px-2 py-2 rounded-lg border text-xs leading-none transition-colors disabled:opacity-45 disabled:cursor-not-allowed disabled:hover:border-border disabled:hover:text-muted-foreground ${
                       voiceover
                         ? 'border-accent text-accent'
                         : 'border-border text-muted-foreground hover:border-accent hover:text-foreground'
@@ -197,14 +195,14 @@ export function ExportPreviewModal({ open, onOpenChange, guide, steps, screensho
                 </div>
 
                 {!voiceoverReady && (
-                  <div className="mt-1.5 px-0.5 text-[10px] text-muted-foreground leading-snug">
+                  <div className="mt-1.5 px-0.5 text-xs text-muted-foreground leading-snug">
                     {i18n.t('exportPreview.voiceoverNoKey')}
                   </div>
                 )}
 
                 {voiceover && voiceoverError && (
                   <div
-                    className="mt-1.5 rounded-lg px-2.5 py-2 text-[10px] leading-snug text-destructive bg-destructive/10"
+                    className="mt-1.5 rounded-lg px-2.5 py-2 text-xs leading-snug text-destructive bg-destructive/10"
                     role="alert"
                   >
                     {i18n.t(VOICEOVER_SKIP_MESSAGES[voiceoverError.reason])}
@@ -214,14 +212,14 @@ export function ExportPreviewModal({ open, onOpenChange, guide, steps, screensho
             )}
 
             <div className="pt-3 border-t border-border">
-              <div className="text-[12px] font-semibold text-foreground mb-2">{i18n.t('exportPreview.gifQuality')}</div>
+              <div className="text-xs font-semibold text-foreground mb-2">{i18n.t('exportPreview.gifQuality')}</div>
               <div className="flex gap-1.5">
                 {GIF_QUALITIES.map((value) => (
                   <button
                     key={value}
                     type="button"
                     onClick={() => update({ gifQuality: value })}
-                    className={`flex-1 px-2 py-1.5 rounded-lg border text-[11px] transition-colors ${
+                    className={`flex-1 px-2 py-1.5 rounded-lg border text-xs transition-colors ${
                       options.gifQuality === value
                         ? 'border-accent text-accent'
                         : 'border-border text-muted-foreground hover:border-accent hover:text-foreground'
@@ -234,17 +232,17 @@ export function ExportPreviewModal({ open, onOpenChange, guide, steps, screensho
             </div>
 
             <div className="pt-3 border-t border-border">
-              <div className="text-[12px] font-semibold text-foreground">{i18n.t('exportPreview.bundle')}</div>
-              <div className="text-[10px] text-muted-foreground leading-snug mt-0.5">
+              <div className="text-xs font-semibold text-foreground">{i18n.t('exportPreview.bundle')}</div>
+              <div className="text-xs text-muted-foreground leading-snug mt-0.5">
                 {i18n.t('exportPreview.bundleHint')}
               </div>
 
               <div className="flex items-start justify-between gap-3 mt-3">
                 <div>
-                  <div className="text-[12px] font-semibold text-foreground">
+                  <div className="text-xs font-semibold text-foreground">
                     {i18n.t('exportPreview.bundleStripInputs')}
                   </div>
-                  <div className="text-[10px] text-muted-foreground leading-snug">
+                  <div className="text-xs text-muted-foreground leading-snug">
                     {i18n.t('exportPreview.bundleStripInputsHint')}
                   </div>
                 </div>
@@ -258,16 +256,14 @@ export function ExportPreviewModal({ open, onOpenChange, guide, steps, screensho
               </div>
 
               <div className="mt-3">
-                <div className="text-[12px] font-semibold text-foreground mb-2">
-                  {i18n.t('exportPreview.bundleUrls')}
-                </div>
+                <div className="text-xs font-semibold text-foreground mb-2">{i18n.t('exportPreview.bundleUrls')}</div>
                 <div className="flex gap-1.5">
                   {BUNDLE_URL_MODES.map((value) => (
                     <button
                       key={value}
                       type="button"
                       onClick={() => update({ bundleUrls: value })}
-                      className={`flex-1 px-2 py-1.5 rounded-lg border text-[11px] transition-colors ${
+                      className={`flex-1 px-2 py-1.5 rounded-lg border text-xs transition-colors ${
                         options.bundleUrls === value
                           ? 'border-accent text-accent'
                           : 'border-border text-muted-foreground hover:border-accent hover:text-foreground'
@@ -279,12 +275,12 @@ export function ExportPreviewModal({ open, onOpenChange, guide, steps, screensho
                 </div>
               </div>
 
-              <p className="text-[10px] text-muted-foreground leading-snug mt-3">
+              <p className="text-xs text-muted-foreground leading-snug mt-3">
                 {i18n.t('exportPreview.bundleRedactionNote')}
               </p>
 
               {typedStepCount > 0 && (
-                <p className="flex items-start gap-1.5 text-[10px] leading-snug mt-2 text-foreground">
+                <p className="flex items-start gap-1.5 text-xs leading-snug mt-2 text-foreground">
                   <TriangleAlert size={12} className="shrink-0 mt-px text-accent" />
                   <span>
                     {typedStepCount === 1
@@ -326,7 +322,7 @@ export function ExportPreviewModal({ open, onOpenChange, guide, steps, screensho
                     type="button"
                     aria-pressed={mode === key}
                     onClick={() => setMode(key)}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-[11px] transition-colors ${
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs transition-colors ${
                       mode === key
                         ? 'border-accent text-accent bg-secondary'
                         : 'border-border text-muted-foreground hover:border-accent hover:text-foreground'
@@ -343,7 +339,7 @@ export function ExportPreviewModal({ open, onOpenChange, guide, steps, screensho
               {mode === 'document' ? (
                 <>
                   {doc.rendering && (
-                    <div className="absolute top-3 right-3 z-10 flex items-center gap-1.5 text-[10px] text-muted-foreground bg-card border border-border rounded-full px-2.5 py-1">
+                    <div className="absolute top-3 right-3 z-10 flex items-center gap-1.5 text-xs text-muted-foreground bg-card border border-border rounded-full px-2.5 py-1">
                       <Loader2 size={11} className="animate-spin" />
                       {i18n.t('exportPreview.rendering')}
                     </div>
@@ -363,13 +359,13 @@ export function ExportPreviewModal({ open, onOpenChange, guide, steps, screensho
                   {video.deferred ? (
                     <div className="max-w-[340px] flex flex-col items-center gap-2 rounded-xl border border-border bg-card px-5 py-4 text-center">
                       <Video size={20} className="text-accent" />
-                      <div className="text-[12px] font-semibold text-foreground">
+                      <div className="text-xs font-semibold text-foreground">
                         {i18n.t('exportPreview.videoReady', [
                           String(steps.length),
                           String(Math.round((steps.length * STEP_SECONDS) / 60)),
                         ])}
                       </div>
-                      <div className="text-[11px] text-muted-foreground leading-snug">
+                      <div className="text-xs text-muted-foreground leading-snug">
                         {i18n.t('exportPreview.videoReadyHint')}
                       </div>
                       <Button size="sm" className="mt-1" onClick={video.request}>
@@ -378,10 +374,8 @@ export function ExportPreviewModal({ open, onOpenChange, guide, steps, screensho
                     </div>
                   ) : video.error ? (
                     <div className="max-w-[320px] rounded-xl border border-border bg-card px-4 py-3 text-center">
-                      <div className="text-[12px] font-semibold text-foreground">
-                        {i18n.t('exportPreview.videoFailed')}
-                      </div>
-                      <div className="mt-1 text-[11px] text-muted-foreground leading-snug">{video.error}</div>
+                      <div className="text-xs font-semibold text-foreground">{i18n.t('exportPreview.videoFailed')}</div>
+                      <div className="mt-1 text-xs text-muted-foreground leading-snug">{video.error}</div>
                     </div>
                   ) : video.url ? (
                     <Suspense fallback={null}>

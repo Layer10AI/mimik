@@ -104,7 +104,7 @@ export function ColorPicker({ value, allowNone, presets = SHAPE_COLORS, onChange
         }}
         onBlur={() => setDraft(value)}
         spellCheck={false}
-        className="h-7 w-full text-[11px] uppercase"
+        className="h-7 w-full text-xs uppercase"
       />
     </div>
   );

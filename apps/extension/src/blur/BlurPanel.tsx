@@ -72,7 +72,7 @@ export function BlurPanel({ initial }: { initial: Record<PresetKey, boolean> }) 
                   type="button"
                   aria-pressed={presets[key]}
                   onClick={() => apply({ ...presets, [key]: !presets[key] })}
-                  className={`rounded-full px-2.5 py-1 text-[11px] leading-[1.4] font-semibold transition-colors ${
+                  className={`rounded-full px-2.5 py-1 text-[12px] leading-[1.4] font-semibold transition-colors ${
                     presets[key]
                       ? 'bg-primary text-primary-foreground'
                       : 'bg-secondary text-foreground hover:bg-lavender'
@@ -98,7 +98,7 @@ export function BlurPanel({ initial }: { initial: Record<PresetKey, boolean> }) 
         <button
           type="button"
           onClick={() => emit('mimik-blur:reset')}
-          className="self-center py-1 text-[11px] font-semibold text-muted-foreground transition-colors hover:text-foreground"
+          className="self-center py-1 text-[12px] font-semibold text-muted-foreground transition-colors hover:text-foreground"
         >
           {i18n.t('blurPanel.resetAll')}
         </button>

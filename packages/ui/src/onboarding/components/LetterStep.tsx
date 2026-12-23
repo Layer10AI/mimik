@@ -8,7 +8,7 @@ import { StepNav } from './StepNav';
 
 const REPO_URL = 'https://github.com/westpoint-io/mimik';
 const SLOT = '[[slot]]';
-const PARAGRAPH = 'text-[13.5px] leading-relaxed text-foreground/80';
+const PARAGRAPH = 'text-sm leading-relaxed text-foreground/80';
 const LINK = 'font-semibold text-foreground underline underline-offset-[3px]';
 const ASKS = [
   ['✍️', 'onboarding.letterAskWrite'],
@@ -47,9 +47,7 @@ export function LetterStep({
         <div className="mx-auto">
           <MascotIcon size={84} />
         </div>
-        <h1 className="text-center text-[23px] font-bold text-foreground">
-          {heading ?? i18n.t('onboarding.letterHello')}
-        </h1>
+        <h1 className="text-center text-xl font-bold text-foreground">{heading ?? i18n.t('onboarding.letterHello')}</h1>
         <p className={PARAGRAPH}>
           {withSlot(
             'onboarding.letterThanks',
@@ -60,8 +58,8 @@ export function LetterStep({
         {client() === 'extension' && (
           <div className="flex flex-wrap items-center gap-3.5 rounded-[14px] bg-gradient-to-br from-secondary to-lavender/50 p-4">
             <div className="min-w-[200px] flex-1">
-              <p className="text-[15px] font-bold text-foreground">{i18n.t('onboarding.letterNewsTitle')}</p>
-              <p className="text-[12.5px] text-foreground/80">{i18n.t('onboarding.letterNewsBody')}</p>
+              <p className="text-sm font-bold text-foreground">{i18n.t('onboarding.letterNewsTitle')}</p>
+              <p className="text-xs text-foreground/80">{i18n.t('onboarding.letterNewsBody')}</p>
             </div>
             <Button onClick={() => void tabs.create(`${REPO_URL}/releases/latest`)} className="rounded-[10px]">
               {i18n.t('onboarding.letterNewsAction')}
@@ -69,15 +67,15 @@ export function LetterStep({
             </Button>
           </div>
         )}
-        <h2 className="mt-1.5 text-[15px] font-bold text-foreground">{i18n.t('onboarding.letterPromiseTitle')}</h2>
+        <h2 className="mt-1.5 text-sm font-bold text-foreground">{i18n.t('onboarding.letterPromiseTitle')}</h2>
         <p className={`${PARAGRAPH} border-l-[3px] border-primary py-1 pl-3`}>{i18n.t('onboarding.letterPromise')}</p>
-        <h2 className="mt-1.5 text-[15px] font-bold text-foreground">{i18n.t('onboarding.letterAskTitle')}</h2>
+        <h2 className="mt-1.5 text-sm font-bold text-foreground">{i18n.t('onboarding.letterAskTitle')}</h2>
         <p className={PARAGRAPH}>{i18n.t('onboarding.letterAskIntro')}</p>
         <ul className="flex flex-col gap-2">
           {ASKS.map(([emoji, key]) => (
             <li
               key={key}
-              className="flex items-start gap-2.5 rounded-[10px] border border-lavender/60 bg-background px-3 py-2.5 text-[13px] text-foreground"
+              className="flex items-start gap-2.5 rounded-[10px] border border-lavender/60 bg-background px-3 py-2.5 text-sm text-foreground"
             >
               <span className="text-base leading-tight">{emoji}</span>
               <span>{i18n.t(key)}</span>
@@ -90,7 +88,7 @@ export function LetterStep({
             link('https://github.com/sponsors/westpoint-io', 'onboarding.letterSponsorLink'),
           )}
         </p>
-        <p className="text-[13px] text-foreground/80">
+        <p className="text-sm text-foreground/80">
           {i18n.t('onboarding.letterSignoff')}
           <span className="mt-1.5 flex items-center gap-2 font-semibold text-foreground">
             <svg viewBox="0 0 32 32" width="24" height="24" role="img" aria-label="Westpoint" className="shrink-0">

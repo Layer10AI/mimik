@@ -12,10 +12,7 @@ interface SegmentedProps<T> {
 export function Segmented<T>({ label, value, options, onChange }: SegmentedProps<T>) {
   return (
     <TooltipProvider>
-      <fieldset
-        aria-label={label}
-        className="flex shrink-0 gap-[3px] self-start rounded-[10px] border border-border bg-card p-[3px]"
-      >
+      <fieldset aria-label={label} className="flex shrink-0 gap-[3px] self-start rounded-xl bg-secondary p-[3px]">
         {options.map((option) => {
           const active = option.value === value;
           const button = (
@@ -25,9 +22,9 @@ export function Segmented<T>({ label, value, options, onChange }: SegmentedProps
               aria-pressed={active}
               aria-label={option.logo ? option.label : undefined}
               onClick={() => onChange(option.value)}
-              className={`flex h-8 items-center gap-1.5 rounded-lg text-[12.5px] font-semibold transition-colors ${
+              className={`flex h-8 items-center gap-1.5 rounded-[9px] text-sm font-medium transition-colors ${
                 option.logo ? 'w-9 justify-center' : 'px-3'
-              } ${active ? 'bg-primary text-primary-foreground' : 'text-foreground hover:bg-secondary'}`}
+              } ${active ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}
             >
               {option.logo ?? (
                 <>

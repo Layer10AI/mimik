@@ -155,7 +155,7 @@ export function useAskAi(value: string, onReplace: (next: string) => void, enabl
             style={{ top: anchor.top, left: anchor.left, width: PANEL_WIDTH }}
             className="fixed z-[2147483000] rounded-lg border border-border bg-card shadow-lg overflow-hidden"
           >
-            <p className="px-2.5 pt-2 pb-1.5 text-[11px] leading-snug text-muted-foreground border-b border-border">
+            <p className="px-2.5 pt-2 pb-1.5 text-xs leading-snug text-muted-foreground border-b border-border">
               <span className="line-clamp-2">{active.core}</span>
             </p>
             {result === null ? (
@@ -174,12 +174,12 @@ export function useAskAi(value: string, onReplace: (next: string) => void, enabl
                       }
                     }}
                     placeholder={i18n.t('editor.rewritePlaceholder')}
-                    className="flex-1 min-w-0 bg-transparent p-0 text-[12px] text-foreground placeholder:text-muted-foreground/60 focus:outline-none disabled:opacity-50"
+                    className="flex-1 min-w-0 bg-transparent p-0 text-xs text-foreground placeholder:text-muted-foreground/60 focus:outline-none disabled:opacity-50"
                   />
                   {busy ? (
                     <Loader2 size={12} className="shrink-0 animate-spin text-accent" />
                   ) : (
-                    <span className="shrink-0 text-[10px] text-muted-foreground">{i18n.t('editor.rewriteEnter')}</span>
+                    <span className="shrink-0 text-xs text-muted-foreground">{i18n.t('editor.rewriteEnter')}</span>
                   )}
                 </div>
                 <div className="py-1">
@@ -189,7 +189,7 @@ export function useAskAi(value: string, onReplace: (next: string) => void, enabl
                       type="button"
                       disabled={busy}
                       onClick={() => void run(active, REWRITE_PRESETS[preset])}
-                      className="w-full px-2.5 py-1.5 text-left text-[12px] text-foreground hover:bg-secondary disabled:opacity-50"
+                      className="w-full px-2.5 py-1.5 text-left text-xs text-foreground hover:bg-secondary disabled:opacity-50"
                     >
                       {i18n.t(PRESET_LABEL_KEYS[preset])}
                     </button>
@@ -198,21 +198,21 @@ export function useAskAi(value: string, onReplace: (next: string) => void, enabl
               </>
             ) : (
               <>
-                <p className="px-2.5 py-2 text-[12px] leading-snug text-foreground whitespace-pre-wrap border-b border-border">
+                <p className="px-2.5 py-2 text-xs leading-snug text-foreground whitespace-pre-wrap border-b border-border">
                   {result}
                 </p>
                 <div className="flex items-center gap-1 px-2 py-1.5">
                   <button
                     type="button"
                     onClick={replace}
-                    className="rounded-md bg-accent px-2 py-1 text-[11px] font-medium text-primary-foreground hover:bg-deep"
+                    className="rounded-md bg-accent px-2 py-1 text-xs font-medium text-primary-foreground hover:bg-deep"
                   >
                     {i18n.t('editor.rewriteReplace')}
                   </button>
                   <button
                     type="button"
                     onClick={reset}
-                    className="rounded-md px-2 py-1 text-[11px] font-medium text-muted-foreground hover:bg-secondary"
+                    className="rounded-md px-2 py-1 text-xs font-medium text-muted-foreground hover:bg-secondary"
                   >
                     {i18n.t('editor.rewriteDiscard')}
                   </button>
@@ -234,7 +234,7 @@ export function useAskAi(value: string, onReplace: (next: string) => void, enabl
             onClick={open}
             aria-disabled={!value.trim()}
             aria-label={i18n.t('editor.rewriteAskAi')}
-            className={`p-1 rounded-md transition-colors aria-disabled:opacity-40 aria-disabled:cursor-not-allowed ${active ? 'text-accent' : 'text-border hover:text-accent'}`}
+            className={`flex size-9 items-center justify-center rounded-lg transition-colors aria-disabled:opacity-40 aria-disabled:cursor-not-allowed ${active ? 'text-accent' : 'text-muted-foreground hover:text-accent'}`}
           >
             <Wand2 size={14} />
           </button>

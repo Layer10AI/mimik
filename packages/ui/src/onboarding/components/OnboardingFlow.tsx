@@ -35,7 +35,7 @@ export function OnboardingFlow({
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
-      <header className="flex items-center gap-2 px-6 pt-5 text-[17px] font-bold">
+      <header className="flex items-center gap-2 px-6 pt-5 text-lg font-bold">
         <MascotIcon size={32} />
         {i18n.t('app.name')}
       </header>

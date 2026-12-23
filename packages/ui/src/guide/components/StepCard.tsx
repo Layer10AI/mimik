@@ -1,19 +1,19 @@
 import { splitAtShortcut } from '@mimik/core/capture/split-at-shortcut';
 import { i18n } from '@mimik/core/env';
-import { replaceScreenshot, restoreNarratedDescription } from '@mimik/core/guides/service';
+import { restoreNarratedDescription } from '@mimik/core/guides/service';
 import type { Screenshot, Step } from '@mimik/core/guides/types';
 import { logger } from '@mimik/core/logger';
-import { imageDimensions, renderScreenshot } from '@mimik/core/screenshot/render';
+import { renderScreenshot } from '@mimik/core/screenshot/render';
 import { Check, Copy, Loader2, Trash2, Undo2 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useAskAi } from '../../ai/hooks/use-ask-ai';
 import { ConfirmDialog } from '../../common/components/ConfirmDialog';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../components/ui/tooltip';
 import { useCardDrag } from '../hooks/use-card-drag';
+import { useSeen } from '../hooks/use-seen';
 import type { DragHandleProps } from '../types';
 import { DragGrip } from './DragGrip';
-import { ImagePlaceholder } from './ImagePlaceholder';
-import { ScreenshotView } from './ScreenshotView';
+import { StepPicture } from './StepPicture';
 import { StepSourceBadge } from './StepSourceBadge';
 
 interface StepCardProps {
@@ -52,6 +52,8 @@ export function StepCard({
   const [copied, setCopied] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const cardDrag = useCardDrag(dragHandleProps);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const seen = useSeen(cardRef);
 
   useEffect(() => {
     setDescription(step.description);
@@ -97,11 +99,6 @@ export function StepCard({
     }
   };
 
-  const handleUpload = async (file: File) => {
-    await replaceScreenshot(step.id, file, await imageDimensions(file));
-    onChanged?.();
-  };
-
   const handleDragOver = (e: React.DragEvent) => {
     e.preventDefault();
     setDragOver(true);
@@ -110,6 +107,7 @@ export function StepCard({
 
   return (
     <div
+      ref={cardRef}
       {...cardDrag}
       onDragOver={handleDragOver}
       onDragLeave={() => setDragOver(false)}
@@ -117,45 +115,29 @@ export function StepCard({
         setDragOver(false);
         dragHandleProps?.onDragEnd();
       }}
-      className={`rounded-xl mb-3 overflow-hidden transition-shadow border border-border bg-card ${dragOver ? 'ring-2 ring-accent' : ''}`}
+      className={`rounded-[14px] ${dragOver ? 'ring-2 ring-accent ring-offset-8 ring-offset-card' : ''}`}
     >
-      {screenshot ? (
-        <ScreenshotView
-          screenshot={screenshot}
-          alt={`Step ${number} screenshot`}
-          className="!rounded-none !border-0"
-          crop
-          frameRatio={frameRatio}
-          readOnly={readOnly}
-          onOpenEditor={!readOnly && onOpenEditor ? (tool) => onOpenEditor(step.id, tool) : undefined}
-          onChanged={onChanged}
-        />
-      ) : (
-        <ImagePlaceholder
-          label={i18n.t('editor.noScreenshot')}
-          ratio={placeholderRatio}
-          className="w-full !rounded-none border-x-0 border-t-0"
-          onUpload={readOnly ? undefined : handleUpload}
-        />
-      )}
-
-      <div className="px-3 pt-2 pb-2">
-        <div className="flex items-center gap-2">
-          {dragHandleProps && <DragGrip />}
-          <span className="flex items-center justify-center w-[22px] h-[22px] rounded-full text-[11px] font-bold shrink-0 bg-primary text-primary-foreground">
-            {number}
+      <div className="mb-3 flex items-start gap-3">
+        {dragHandleProps && (
+          <span className="flex h-9 items-center">
+            <DragGrip />
           </span>
+        )}
+        <span className="mt-1 flex h-7 min-w-7 shrink-0 items-center justify-center rounded-lg bg-secondary px-1.5 text-sm font-bold tabular-nums text-foreground">
+          {number}
+        </span>
+        <div className="min-w-0 flex-1 pt-[5px]">
           {step.aiPending ? (
-            <span className="flex items-center gap-1.5 text-[13px] font-medium leading-snug flex-1 text-muted-foreground">
-              <Loader2 size={13} className="animate-spin" />
+            <span className="flex items-center gap-1.5 text-lg font-semibold leading-snug text-muted-foreground">
+              <Loader2 size={18} className="animate-spin" />
               {i18n.t('editor.writingStepDescription')}
             </span>
           ) : readOnly ? (
-            <p className="text-[13px] font-medium leading-snug flex-1 text-foreground whitespace-pre-wrap">
+            <p className="text-lg font-semibold leading-snug text-foreground whitespace-pre-wrap break-words">
               {shortcut ? (
                 <>
                   {shortcut[0]}
-                  <kbd className="rounded-[5px] border border-border bg-card px-1.5 py-px font-[inherit] text-[0.85em] font-semibold whitespace-nowrap">
+                  <kbd className="rounded-md border border-border bg-background px-1.5 py-px font-[inherit] text-[0.85em] font-semibold whitespace-nowrap">
                     {shortcut[1]}
                   </kbd>
                   {shortcut[2]}
@@ -166,62 +148,83 @@ export function StepCard({
             </p>
           ) : (
             <textarea
-              className="w-full text-[13px] font-medium resize-none outline-none border-0 bg-transparent p-0 leading-snug flex-1 text-foreground"
+              className="block w-full text-lg font-semibold resize-none overflow-hidden outline-none border-0 bg-transparent p-0 leading-snug text-foreground"
               value={description}
               rows={1}
+              ref={(el) => {
+                if (el) {
+                  el.style.height = '0';
+                  el.style.height = `${el.scrollHeight}px`;
+                }
+              }}
               onChange={(e) => setDescription(e.target.value)}
               onSelect={askAi.onSelect}
               onBlur={handleDescriptionBlur}
             />
           )}
+          {!step.aiPending && step.descriptionSource && (
+            <div className="mt-1.5">
+              <StepSourceBadge source={step.descriptionSource} />
+            </div>
+          )}
         </div>
-        <div className="flex items-center justify-between gap-2 mt-1">
-          {step.aiPending ? <span /> : <StepSourceBadge source={step.descriptionSource} />}
-          <div className="flex items-center gap-0.5">
-            {canRestoreSpoken && (
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <button
-                    onClick={() => void handleRestoreSpoken()}
-                    aria-label={i18n.t('editor.restoreSpoken')}
-                    className="p-1 rounded-md transition-colors text-border hover:text-success"
-                  >
-                    <Undo2 size={13} />
-                  </button>
-                </TooltipTrigger>
-                <TooltipContent>{i18n.t('editor.restoreSpoken')}</TooltipContent>
-              </Tooltip>
-            )}
-            {askAi.trigger}
-            {screenshot && (
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <button
-                    onClick={handleCopy}
-                    className={`p-1 rounded-md transition-colors ${copied ? 'text-success' : 'text-border hover:text-success'}`}
-                  >
-                    {copied ? <Check size={13} /> : <Copy size={13} />}
-                  </button>
-                </TooltipTrigger>
-                <TooltipContent>{i18n.t('editor.copyScreenshot')}</TooltipContent>
-              </Tooltip>
-            )}
-            {!readOnly && (
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <button
-                    onClick={() => setConfirmDelete(true)}
-                    className="p-1 rounded-md transition-colors text-border hover:text-destructive"
-                  >
-                    <Trash2 size={13} />
-                  </button>
-                </TooltipTrigger>
-                <TooltipContent>{i18n.t('recording.deleteStep')}</TooltipContent>
-              </Tooltip>
-            )}
-          </div>
+        <div className="flex shrink-0 items-center gap-0.5">
+          {canRestoreSpoken && (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button
+                  onClick={() => void handleRestoreSpoken()}
+                  aria-label={i18n.t('editor.restoreSpoken')}
+                  className="flex size-9 items-center justify-center rounded-lg transition-colors hover:bg-secondary text-muted-foreground hover:text-success"
+                >
+                  <Undo2 size={18} strokeWidth={1.75} />
+                </button>
+              </TooltipTrigger>
+              <TooltipContent>{i18n.t('editor.restoreSpoken')}</TooltipContent>
+            </Tooltip>
+          )}
+          {askAi.trigger}
+          {screenshot && (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button
+                  onClick={handleCopy}
+                  aria-label={i18n.t('editor.copyScreenshot')}
+                  className={`flex size-9 items-center justify-center rounded-lg transition-colors hover:bg-secondary ${copied ? 'text-success' : 'text-muted-foreground hover:text-success'}`}
+                >
+                  {copied ? <Check size={18} strokeWidth={1.75} /> : <Copy size={18} strokeWidth={1.75} />}
+                </button>
+              </TooltipTrigger>
+              <TooltipContent>{i18n.t('editor.copyScreenshot')}</TooltipContent>
+            </Tooltip>
+          )}
+          {!readOnly && (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button
+                  onClick={() => setConfirmDelete(true)}
+                  aria-label={i18n.t('recording.deleteStep')}
+                  className="flex size-9 items-center justify-center rounded-lg transition-colors hover:bg-secondary text-muted-foreground hover:text-destructive"
+                >
+                  <Trash2 size={18} strokeWidth={1.75} />
+                </button>
+              </TooltipTrigger>
+              <TooltipContent>{i18n.t('recording.deleteStep')}</TooltipContent>
+            </Tooltip>
+          )}
         </div>
       </div>
+      <StepPicture
+        step={step}
+        number={number}
+        screenshot={screenshot}
+        near={seen}
+        placeholderRatio={placeholderRatio}
+        frameRatio={frameRatio}
+        readOnly={readOnly}
+        onOpenEditor={onOpenEditor}
+        onChanged={onChanged}
+      />
       <ConfirmDialog
         open={confirmDelete}
         heading={i18n.t('editor.deleteThisStep')}

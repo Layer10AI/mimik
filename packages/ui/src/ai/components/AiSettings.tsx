@@ -49,7 +49,7 @@ export function AiSettings({ keys, onOpenKeys, onChange }: AiSettingsProps) {
       hint={i18n.t('settings.aiDescriptionsHint')}
     >
       <div>
-        <span className="block text-[11px] font-semibold text-foreground mb-1.5">{i18n.t('settings.aiUseFor')}</span>
+        <span className="block text-xs font-semibold text-foreground mb-1.5">{i18n.t('settings.aiUseFor')}</span>
         <div className="space-y-2">
           <Checkbox
             checked={forSteps}
@@ -68,7 +68,7 @@ export function AiSettings({ keys, onOpenKeys, onChange }: AiSettingsProps) {
 
       <div className={`space-y-3 transition-opacity ${unused ? 'opacity-45' : ''}`}>
         <div>
-          <label className="block text-[11px] font-semibold text-foreground mb-1">{i18n.t('settings.provider')}</label>
+          <label className="block text-xs font-semibold text-foreground mb-1">{i18n.t('settings.provider')}</label>
           <ProviderSelect
             value={provider}
             onChange={setProvider}
@@ -81,7 +81,7 @@ export function AiSettings({ keys, onOpenKeys, onChange }: AiSettingsProps) {
         </div>
 
         <div>
-          <label className="block text-[11px] font-semibold text-foreground mb-1">{i18n.t('settings.model')}</label>
+          <label className="block text-xs font-semibold text-foreground mb-1">{i18n.t('settings.model')}</label>
           {models.length > 0 && (
             <Select value={usingCustomModel ? CUSTOM_MODEL_VALUE : model} onValueChange={setModel}>
               <SelectTrigger className="h-8">
@@ -102,15 +102,13 @@ export function AiSettings({ keys, onOpenKeys, onChange }: AiSettingsProps) {
               onChange={(e) => setModel(e.target.value)}
               placeholder={defaultModel || 'llama3.2'}
               aria-label={i18n.t('settings.modelCustom')}
-              className={`${models.length > 0 ? 'mt-1.5 ' : ''}h-8 text-[13px] rounded-lg border-border`}
+              className={`${models.length > 0 ? 'mt-1.5 ' : ''}h-8 text-sm rounded-lg border-border`}
             />
           )}
         </div>
 
         <div>
-          <label className="block text-[11px] font-semibold text-foreground mb-1">
-            {i18n.t('settings.aiLanguage')}
-          </label>
+          <label className="block text-xs font-semibold text-foreground mb-1">{i18n.t('settings.aiLanguage')}</label>
           <Select value={language} onValueChange={(v) => setLanguage(v as AILanguageCode)}>
             <SelectTrigger className="h-8">
               <SelectValue />
@@ -127,7 +125,7 @@ export function AiSettings({ keys, onOpenKeys, onChange }: AiSettingsProps) {
       </div>
 
       {unused && (
-        <p className="rounded-lg bg-secondary px-2.5 py-2 text-[11px] leading-relaxed text-muted-foreground">
+        <p className="rounded-lg bg-secondary px-2.5 py-2 text-xs leading-relaxed text-muted-foreground">
           {i18n.t('settings.aiUnusedNote')}
         </p>
       )}

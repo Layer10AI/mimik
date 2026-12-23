@@ -16,7 +16,7 @@ import { StepNav } from './StepNav';
 import { VoiceNarrationRow } from './VoiceNarrationRow';
 import { WritingChoice } from './WritingChoice';
 
-const FIELD = 'h-10 w-full rounded-[9px] px-3 text-[12.5px]';
+const FIELD = 'h-10 w-full rounded-[9px] px-3 text-xs';
 
 interface WriteStepsStepProps extends StepProps {
   validate: ValidateKey;
@@ -107,7 +107,7 @@ export function WriteStepsStep({
                 validate={validate}
               />
             )}
-            <p className="text-center text-[11.5px] text-muted-foreground">{i18n.t('onboarding.keyPrivacy')}</p>
+            <p className="text-center text-xs text-muted-foreground">{i18n.t('onboarding.keyPrivacy')}</p>
             {voice && (
               <VoiceNarrationRow
                 aiProvider={provider}

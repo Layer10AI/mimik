@@ -71,8 +71,13 @@ capture code in core, also run the desktop checks (under `xvfb-run` on Linux).
 - **No comments in source**, except pragmas and directives the toolchain reads.
 - **Every user-facing string goes through i18n** and gets a translation in every file under
   `packages/locales/`.
-- **Colours:** the interface is navy and lavender, with tokens in `packages/ui/src/global.css`. The
-  indigo `#4F46E5` is only for marks drawn over other people's pixels and for the mascot.
+- **Colours:** tokens are in `packages/ui/src/theme.css`, one palette per build. The interface is navy
+  and lavender; the store build (`data-brand="valuescout"`) is brown and rust. Use the tokens, never a
+  hex value. The indigo `#4F46E5` (rust `#B4461B` in the store build) is only for marks drawn over
+  other people's pixels and for the mascot.
+- **Type:** the interface uses Onest at Tailwind's named sizes. Only the onboarding
+  pictures and in-page UI, where `rem` follows the host page, set pixel sizes. Exports and text
+  drawn on screenshots use Poppins.
 - **Baseline snapshots** (`blur-baseline`, `naming-baseline`) pin what Smart Blur hides and how
   steps are named. Re-record them with `vitest -u` only for a deliberate change in behaviour.
 - **Privacy invariants:**
