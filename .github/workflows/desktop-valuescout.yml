@@ -129,7 +129,7 @@ jobs:
         run: |
           cd apps/desktop/dist/valuescout
           ls -1 ./*.AppImage ./*.deb
-          dpkg-deb --field ./*.deb Package Version Maintainer Vendor Description | tee details.txt
+          dpkg-deb --field ./*.deb Package Version Maintainer Vendor Homepage Description | tee details.txt
           sudo apt-get install -y ./*.deb
           cat /usr/share/applications/valuescout-show-me.desktop | tee -a details.txt
           grep -q 'Maintainer: Layer10' details.txt
