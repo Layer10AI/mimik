@@ -78,7 +78,7 @@ jobs:
           }
           Get-ChildItem HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall | Get-ItemProperty | Where-Object DisplayName -like '*Show-me*' | Format-List DisplayName, Publisher
           Start-Process $exe.FullName -ArgumentList '--remote-debugging-port=9333'
-          node apps/desktop/scripts/check-installed.mjs
+          node apps/desktop/scripts/check-installed.mjs 9333
           Get-Process 'ValueScout Show-me' | Stop-Process -Force
 
   linux:
@@ -136,9 +136,9 @@ jobs:
           if grep -iE 'westpoint|mimik' details.txt | grep -v 'application/x-mimik'; then exit 1; fi
           cd "$GITHUB_WORKSPACE"
           xvfb-run -a valuescout-show-me --remote-debugging-port=9333 > app.log 2>&1 &
-          node apps/desktop/scripts/check-installed.mjs || { tail -30 app.log; exit 1; }
+          node apps/desktop/scripts/check-installed.mjs 9333 || { tail -30 app.log; exit 1; }
           pkill -f valuescout-show-me || true
-          sleep 2
+          timeout 30 sh -c 'while pgrep -f "[/]opt/ValueScout" > /dev/null; do sleep 1; done'
           chmod +x apps/desktop/dist/valuescout/*.AppImage
-          APPIMAGE_EXTRACT_AND_RUN=1 xvfb-run -a apps/desktop/dist/valuescout/*.AppImage --remote-debugging-port=9333 > app.log 2>&1 &
-          node apps/desktop/scripts/check-installed.mjs || { tail -30 app.log; exit 1; }
+          APPIMAGE_EXTRACT_AND_RUN=1 xvfb-run -a apps/desktop/dist/valuescout/*.AppImage --remote-debugging-port=9334 > app.log 2>&1 &
+          node apps/desktop/scripts/check-installed.mjs 9334 || { tail -30 app.log; exit 1; }
