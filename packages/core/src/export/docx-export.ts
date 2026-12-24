@@ -19,6 +19,7 @@ import {
   VerticalAlign,
   WidthType,
 } from 'docx';
+import { BRAND_PALETTE } from '@/core/brand-palette';
 import { i18n } from '@/core/env';
 import { type Branding, dataUrlToBytes, fitLogo, loadBranding } from '@/core/export/branding';
 import { type ExportOptions, IMAGE_SCALE_FACTORS, loadExportOptions } from '@/core/export/options';
@@ -54,7 +55,7 @@ const CALLOUT_BAR_SIZE = 18;
 const CALLOUT_PAD_X_MM = 3;
 const CALLOUT_PAD_Y_MM = 2;
 
-const INK = '1E1B4B';
+const INK = BRAND_PALETTE.ink.slice(1);
 const MUTED = '6B7280';
 const HAIR = 'E5E7EB';
 

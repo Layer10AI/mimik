@@ -1,9 +1,13 @@
 import { createOverlayRoot } from '@/core/capture/dom/overlay-root';
+import { scoutMarkup } from '@/core/scout-markup';
+import { SCOUT_COLOR, SCOUT_FACES } from '@/core/scout-shapes';
+import { valuescoutStoreBuild } from '@/core/store-build';
 import { svgElement } from './dom/svg-element';
 
 const ANIMATION_DURATION_MS = 4000;
 const FILL_DURATION = '2s';
 const FILL_DELAY = '0.5s';
+const SCOUT_WINK_EYE = SCOUT_FACES.happy.eyes[1];
 
 const STYLES = `
   :host {
@@ -48,6 +52,10 @@ const STYLES = `
     animation: wink 0.45s ease 2.8s;
   }
 
+  .wink-eye.scout {
+    transform-origin: 94px 32px;
+  }
+
   @keyframes bounceSquash {
     0%   { transform: translateY(-80px) scaleY(1.1) scaleX(0.9); opacity: 0; }
     25%  { transform: translateY(10px) scaleY(0.85) scaleX(1.12); opacity: 1; }
@@ -67,6 +75,24 @@ const STYLES = `
 `;
 
 function buildMascotSVG(): string {
+  const ghost = valuescoutStoreBuild
+    ? `<g transform="translate(20 50)">${scoutMarkup('#1F1916', '#1F1916', '#463E38')}</g>`
+    : `
+      <rect x="30" y="95" width="140" height="68" rx="5" fill="#0F0E2A"/>
+      <path d="M30 95 L30 80 Q30 60, 100 60 Q170 60, 170 80 L170 95 Z" fill="#0F0E2A"/>
+      <rect x="30" y="93" width="140" height="3" fill="#252360"/>
+      <path d="M68 122 Q76 112 84 122" stroke="#252360" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M116 122 Q124 112 132 122" stroke="#252360" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M84 138 Q100 148 116 138" stroke="#252360" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+  const figure = valuescoutStoreBuild
+    ? `<g transform="translate(20 50)">${scoutMarkup(SCOUT_COLOR.head, SCOUT_COLOR.face, SCOUT_COLOR.face).replace(`d="${SCOUT_WINK_EYE}"`, `class="wink-eye scout" d="${SCOUT_WINK_EYE}"`)}</g>`
+    : `
+      <rect x="30" y="95" width="140" height="68" rx="5" fill="#1E1B4B"/>
+      <path d="M30 95 L30 80 Q30 60, 100 60 Q170 60, 170 80 L170 95 Z" fill="#3730A3"/>
+      <rect x="30" y="93" width="140" height="3" fill="#C7D2FE"/>
+      <path d="M68 122 Q76 112 84 122" stroke="#C7D2FE" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path class="wink-eye" d="M116 122 Q124 112 132 122" stroke="#C7D2FE" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M84 138 Q100 148 116 138" stroke="#C7D2FE" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 50 160 120" width="200" height="150">
     <defs>
       <mask id="riseMask">
@@ -76,22 +102,8 @@ function buildMascotSVG(): string {
         </rect>
       </mask>
     </defs>
-    <g opacity="0.3">
-      <rect x="30" y="95" width="140" height="68" rx="5" fill="#0F0E2A"/>
-      <path d="M30 95 L30 80 Q30 60, 100 60 Q170 60, 170 80 L170 95 Z" fill="#0F0E2A"/>
-      <rect x="30" y="93" width="140" height="3" fill="#252360"/>
-      <path d="M68 122 Q76 112 84 122" stroke="#252360" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <path d="M116 122 Q124 112 132 122" stroke="#252360" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <path d="M84 138 Q100 148 116 138" stroke="#252360" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-    </g>
-    <g mask="url(#riseMask)">
-      <rect x="30" y="95" width="140" height="68" rx="5" fill="#1E1B4B"/>
-      <path d="M30 95 L30 80 Q30 60, 100 60 Q170 60, 170 80 L170 95 Z" fill="#3730A3"/>
-      <rect x="30" y="93" width="140" height="3" fill="#C7D2FE"/>
-      <path d="M68 122 Q76 112 84 122" stroke="#C7D2FE" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <path class="wink-eye" d="M116 122 Q124 112 132 122" stroke="#C7D2FE" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <path d="M84 138 Q100 148 116 138" stroke="#C7D2FE" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-    </g>
+    <g opacity="0.3">${ghost}</g>
+    <g mask="url(#riseMask)">${figure}</g>
   </svg>`;
 }
 

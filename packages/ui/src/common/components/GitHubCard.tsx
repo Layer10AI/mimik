@@ -1,4 +1,5 @@
 import { i18n } from '@mimik/core/env';
+import { valuescoutStoreBuild } from '@mimik/core/store-build';
 import { Bug, Star } from 'lucide-react';
 import { Button } from '../../components/ui/button';
 import { tabs } from '../../env';
@@ -7,6 +8,7 @@ import { MascotIcon } from './MascotIcon';
 const REPO_URL = 'https://github.com/westpoint-io/mimik';
 
 export function GitHubCard() {
+  if (valuescoutStoreBuild) return null;
   return (
     <div className="flex items-center gap-3.5 rounded-xl border border-border bg-card p-3.5">
       <span className="flex size-14 shrink-0 items-center justify-center rounded-[14px] bg-secondary">

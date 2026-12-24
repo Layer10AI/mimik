@@ -1,4 +1,8 @@
+import { valuescoutStoreBuild } from '@mimik/core/store-build';
+import { ScoutMascot } from '../../common/components/ScoutMascot';
+
 export function StarredMascot() {
+  if (valuescoutStoreBuild) return <ScoutMascot size={96} lively />;
   return (
     <svg viewBox="0 0 200 200" className="w-24 h-24">
       <style>{`

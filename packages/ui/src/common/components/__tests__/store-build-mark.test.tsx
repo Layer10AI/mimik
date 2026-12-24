@@ -29,4 +29,24 @@ describe('mascots in the ValueScout Show-me store build', () => {
       expect(html).not.toContain('mascot-crown-split');
     }
   });
+
+  it.each(['NoGuidesMascot', 'StarredMascot', 'TrashMascot'])('the empty library shows %s as Scout', async (name) => {
+    const html = async (store: boolean) => {
+      vi.resetModules();
+      vi.stubGlobal('__VALUESCOUT_STORE__', store);
+      const module = await import(`../../../library/components/${name}.tsx`);
+      const Mascot = module[name] as () => React.JSX.Element;
+      return render(<Mascot />).container.innerHTML;
+    };
+    expect(await html(true)).toContain(scoutHead);
+    expect(await html(true)).not.toMatch(/4F46E5|1E1B4B/);
+    expect(await html(false)).toContain('#4F46E5');
+  });
+
+  it('drops the GitHub card', async () => {
+    vi.stubGlobal('__VALUESCOUT_STORE__', true);
+    vi.resetModules();
+    const { GitHubCard } = await import('../GitHubCard');
+    expect(render(<GitHubCard />).container.innerHTML).toBe('');
+  });
 });

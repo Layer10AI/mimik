@@ -1,4 +1,5 @@
 import { client, i18n, localStorage } from '@mimik/core/env';
+import { valuescoutStoreBuild } from '@mimik/core/store-build';
 import { FileText, MousePointerClick } from 'lucide-react';
 import { type ReactNode, useEffect, useState } from 'react';
 import { MascotIcon } from '../../common/components/MascotIcon';
@@ -66,8 +67,8 @@ export function ReadyStep({ aside, onNext }: { aside: ReactNode; onNext: () => v
         </OnboardingCard>
         {aside}
       </div>
-      <StarCard />
-      <StepNav onNext={onNext} />
+      {!valuescoutStoreBuild && <StarCard />}
+      <StepNav onNext={onNext} nextLabel={valuescoutStoreBuild ? i18n.t('onboarding.openMimik') : undefined} />
     </>
   );
 }

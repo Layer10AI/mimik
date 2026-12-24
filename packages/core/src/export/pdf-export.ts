@@ -1,4 +1,5 @@
 import { jsPDF } from 'jspdf';
+import { BRAND_PALETTE } from '@/core/brand-palette';
 import { i18n } from '@/core/env';
 import { fitLogo, loadBranding } from '@/core/export/branding';
 import { type ExportOptions, IMAGE_SCALE_FACTORS, loadExportOptions } from '@/core/export/options';
@@ -72,7 +73,7 @@ const CALLOUT_PAD_Y = 4;
 const CALLOUT_BAR_W = 2;
 const CALLOUT_RADIUS = 2;
 
-const INK: [number, number, number] = [30, 27, 75];
+const INK = hexToRgb(BRAND_PALETTE.ink)!;
 const MUTED: [number, number, number] = [107, 114, 128];
 const HAIR: [number, number, number] = [229, 231, 235];
 const PAPER: [number, number, number] = [255, 255, 255];
@@ -129,7 +130,7 @@ export async function exportGuideAsPDF(
   const numbers = stepNumbers(steps);
   const domain = extractDomain(steps);
   const brand = await loadBranding();
-  const accent = hexToRgb(brand.accent) ?? [30, 27, 75];
+  const accent = hexToRgb(brand.accent) ?? INK;
   const logo = brand.logo ? fitLogo(brand.logo, LOGO_MAX_W, LOGO_MAX_H) : null;
   const headLogo = !opts.cover && brand.logo ? fitLogo(brand.logo, HEAD_LOGO_W, HEAD_LOGO_H) : null;
   const headRight = headLogo ? RIGHT - headLogo.width - 4 : RIGHT;

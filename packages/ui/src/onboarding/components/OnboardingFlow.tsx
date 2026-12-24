@@ -1,4 +1,5 @@
 import { i18n } from '@mimik/core/env';
+import { valuescoutStoreBuild } from '@mimik/core/store-build';
 import { type ReactNode, useState } from 'react';
 import type { ValidateKey } from '../../ai/types';
 import { MascotIcon } from '../../common/components/MascotIcon';
@@ -55,8 +56,8 @@ export function OnboardingFlow({
           />
         )}
         {step === 2 && <MakeItYoursStep onNext={next} onBack={back} extraRows={extraRows} />}
-        {step === 3 && <ReadyStep aside={readyAside} onNext={next} />}
-        {step === 4 && <LetterStep onFinish={onFinish} />}
+        {step === 3 && <ReadyStep aside={readyAside} onNext={valuescoutStoreBuild ? onFinish : next} />}
+        {!valuescoutStoreBuild && step === 4 && <LetterStep onFinish={onFinish} />}
       </main>
     </div>
   );

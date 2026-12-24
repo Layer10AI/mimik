@@ -1,12 +1,14 @@
 import { i18n } from '#imports';
 import { REDACT_ATTR } from '@/core/blur/redactor';
 import { PICKED_CLASS } from '@/core/blur/styles';
+import { BRAND_PALETTE } from '@/core/brand-palette';
 import { isMimikElement } from '@/core/capture/dom/element-utils';
 import { createOverlayRoot } from '@/core/capture/dom/overlay-root';
 import { svgElement } from '@/core/capture/dom/svg-element';
+import { valuescoutStoreBuild } from '@/core/store-build';
 import { HoverRing } from '@/lib/hover-ring';
 
-const RING_COLOR = '#7C3AED';
+const RING_COLOR = valuescoutStoreBuild ? '#B4461B' : '#7C3AED';
 
 const STYLES = `
   :host {
@@ -22,7 +24,7 @@ const STYLES = `
     right: 0;
     background: rgba(255, 255, 255, 0.97);
     backdrop-filter: blur(8px);
-    border-top: 1px solid #C7D2FE;
+    border-top: 1px solid ${BRAND_PALETTE.soft};
     padding: 10px 18px;
     display: flex;
     align-items: center;
@@ -36,9 +38,9 @@ const STYLES = `
     gap: 8px;
     font-size: 12px;
     font-weight: 500;
-    color: #1E1B4B;
+    color: ${BRAND_PALETTE.ink};
   }
-  .bar-left svg { color: #7C3AED; }
+  .bar-left svg { color: ${RING_COLOR}; }
   .bar-done {
     padding: 6px 16px;
     border-radius: 8px;
@@ -47,8 +49,8 @@ const STYLES = `
     border: none;
     cursor: pointer;
     font-family: inherit;
-    background: #1E1B4B;
-    color: #C7D2FE;
+    background: ${BRAND_PALETTE.ink};
+    color: ${BRAND_PALETTE.soft};
   }
 `;
 

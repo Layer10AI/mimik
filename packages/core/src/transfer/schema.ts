@@ -7,7 +7,7 @@ import type {
   ScreenshotBounds,
   Step,
 } from '@/core/guides/types';
-import type { Annotation, ScreenshotEdits } from '@/core/screenshot/types';
+import { type Annotation, DEFAULT_TARGET_COLOR, type ScreenshotEdits } from '@/core/screenshot/types';
 
 export const BUNDLE_VERSION = 1;
 
@@ -170,7 +170,7 @@ function edits(value: unknown): ScreenshotEdits | undefined {
     if (rect && isObject(value.target)) {
       result.target = {
         ...rect,
-        color: str((value.target as Record<string, unknown>).color) ?? '#4F46E5',
+        color: str((value.target as Record<string, unknown>).color) ?? DEFAULT_TARGET_COLOR,
         border: oneOf((value.target as Record<string, unknown>).border, ['dashed', 'solid'] as const) ?? 'dashed',
       };
     }

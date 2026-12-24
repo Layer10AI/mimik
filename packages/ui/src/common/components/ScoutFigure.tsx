@@ -5,7 +5,7 @@ import {
   SCOUT_HEAD,
   SCOUT_LAYERS,
   type ScoutPose,
-} from '../lib/scout-shapes';
+} from '@mimik/core/scout-shapes';
 
 const still = 'motion-reduce:animate-none';
 
