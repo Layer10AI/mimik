@@ -49,7 +49,7 @@ export function GuideZoom({ guideId, onDone }: { guideId: string; onDone: () => 
     >
       <SelectTrigger
         aria-label={i18n.t('desktop.zoomLevel')}
-        className="h-8 w-auto gap-1.5 rounded-lg border-border bg-card px-3 text-[13px] font-medium text-foreground hover:bg-secondary hover:text-accent"
+        className="h-10 min-h-10 w-auto gap-1.5 rounded-lg border-transparent bg-transparent px-3 text-sm font-medium text-foreground hover:bg-secondary"
       >
         <ZoomIn size={14} />
         <span className="@max-[960px]:hidden">{i18n.t('desktop.zoomGuide')}</span>

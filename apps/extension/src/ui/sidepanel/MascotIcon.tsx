@@ -1,4 +1,5 @@
-import { ScoutMascot, valuescoutStoreBuild } from '@mimik/ui';
+import { ScoutMascot } from '@mimik/ui';
+import { valuescoutStoreBuild } from '@/core/store-build';
 
 export function MascotIcon({ size = 44 }: { size?: number }) {
   if (valuescoutStoreBuild) return <ScoutMascot size={size} />;

@@ -94,12 +94,17 @@ export function GuideEditor({ guideId, onBack, onGuideMe }: GuideEditorProps) {
   const domain = getMostCommonDomain(data.steps);
 
   return (
-    <div className="min-h-screen bg-card flex flex-col">
-      <div className="px-4 pt-3 pb-2">
-        <div className="flex items-center gap-2">
+    <div className="min-h-dvh bg-card flex flex-col">
+      <div className="sticky top-0 z-20 border-b border-border bg-card px-3 py-2.5">
+        <div className="flex items-center gap-1">
           <Tooltip>
             <TooltipTrigger asChild>
-              <button onClick={onBack} className="shrink-0 p-1 rounded text-purple hover:text-foreground">
+              <button
+                type="button"
+                onClick={onBack}
+                aria-label={i18n.t('editor.backToLibrary')}
+                className="flex size-10 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+              >
                 <ArrowLeft size={18} />
               </button>
             </TooltipTrigger>
@@ -109,20 +114,19 @@ export function GuideEditor({ guideId, onBack, onGuideMe }: GuideEditorProps) {
           <div className="flex-1 min-w-0">
             <Tooltip>
               <TooltipTrigger asChild>
-                <h2 className="text-[13px] font-bold truncate text-foreground leading-tight">{data.guide.title}</h2>
+                <h2 className="text-base font-semibold truncate text-foreground leading-tight">{data.guide.title}</h2>
               </TooltipTrigger>
               <TooltipContent align="start">{data.guide.title}</TooltipContent>
             </Tooltip>
-            <div className="flex items-center gap-1.5 text-[10px] text-muted-foreground leading-tight">
-              <span>
+            <div className="flex items-center gap-1.5 text-sm text-muted-foreground leading-tight">
+              <span className="shrink-0 whitespace-nowrap">
                 {actionCount !== 1
                   ? i18n.t('guide.stepCountPlural', [String(actionCount)])
                   : i18n.t('guide.stepCount', [String(actionCount)])}
               </span>
               {domain && (
                 <>
-                  <span className="text-border">·</span>
-                  <FaviconImg domain={domain} size={10} className="rounded-full" />
+                  <FaviconImg domain={domain} size={14} className="ml-1.5" />
                   <span className="truncate">{domain}</span>
                 </>
               )}
@@ -144,9 +148,9 @@ export function GuideEditor({ guideId, onBack, onGuideMe }: GuideEditorProps) {
                       }}
                       aria-disabled={!replayable}
                       aria-label={label}
-                      className="shrink-0 p-1.5 rounded-md transition-colors text-purple hover:text-accent hover:bg-secondary aria-disabled:opacity-30 aria-disabled:cursor-not-allowed aria-disabled:hover:text-purple aria-disabled:hover:bg-transparent"
+                      className="shrink-0 flex size-10 items-center justify-center rounded-lg transition-colors text-foreground hover:text-accent hover:bg-secondary aria-disabled:opacity-30 aria-disabled:cursor-not-allowed aria-disabled:hover:text-foreground aria-disabled:hover:bg-transparent"
                     >
-                      <Play size={15} />
+                      <Play size={18} strokeWidth={1.75} />
                     </button>
                   </TooltipTrigger>
                   <TooltipContent>{label}</TooltipContent>
@@ -158,9 +162,9 @@ export function GuideEditor({ guideId, onBack, onGuideMe }: GuideEditorProps) {
             <TooltipTrigger asChild>
               <button
                 onClick={() => openInFullView(guideId)}
-                className="shrink-0 flex items-center gap-1 rounded-lg border border-border px-2 py-1 text-[11px] font-semibold text-purple transition-colors hover:border-accent hover:text-accent"
+                className="shrink-0 flex items-center h-10 gap-1.5 rounded-lg bg-secondary px-3 text-sm font-semibold text-foreground transition-colors hover:bg-lavender"
               >
-                <Maximize2 size={12} />
+                <Maximize2 size={16} />
                 {i18n.t('editor.openInDashboard')}
               </button>
             </TooltipTrigger>
@@ -169,7 +173,7 @@ export function GuideEditor({ guideId, onBack, onGuideMe }: GuideEditorProps) {
         </div>
       </div>
 
-      <div className="px-4 pt-1 pb-4 flex-1 flex flex-col">
+      <div className="flex flex-1 flex-col gap-8 px-4 pt-5 pb-8">
         {data.steps.length === 0 ? (
           <EmptyGuideState />
         ) : (

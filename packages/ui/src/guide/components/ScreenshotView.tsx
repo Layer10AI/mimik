@@ -20,6 +20,7 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from '../../components/ui/popover';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../components/ui/tooltip';
 import { renderKey } from '../lib/render-key';
+import { takeRenderTurn } from '../lib/take-render-turn';
 import { withFullViewport } from '../lib/with-full-viewport';
 import { ImagePlaceholder } from './ImagePlaceholder';
 import { ReplaceImageDialog } from './ReplaceImageDialog';
@@ -55,7 +56,7 @@ const FRAME_EASING = 'cubic-bezier(0.22, 1, 0.36, 1)';
 const FRAME_TRANSITION = `width 0.4s ${FRAME_EASING}, height 0.4s ${FRAME_EASING}, left 0.4s ${FRAME_EASING}, top 0.4s ${FRAME_EASING}`;
 const FRAME_RATIO_EPSILON = 0.01;
 const RENDERED = new Map<string, string>();
-const RENDERED_LIMIT = 48;
+const RENDERED_LIMIT = 144;
 
 export function ScreenshotView({
   screenshot,
@@ -127,7 +128,8 @@ export function ScreenshotView({
     };
 
     (async () => {
-      const blob = await renderScreenshot(withFullViewport(current));
+      const blob = await takeRenderTurn(async () => (cancelled ? null : renderScreenshot(withFullViewport(current))));
+      if (!blob) return;
       const newUrl = URL.createObjectURL(blob);
 
       if (cancelled) {
@@ -397,7 +399,7 @@ export function ScreenshotView({
                   <button
                     type="button"
                     onClick={(e) => e.stopPropagation()}
-                    className="flex items-center justify-center h-7 px-2 rounded-md border border-border bg-card/90 text-foreground backdrop-blur-sm text-[10px] font-semibold tracking-wide transition-colors hover:bg-secondary hover:text-accent"
+                    className="flex items-center justify-center h-9 px-2.5 rounded-lg bg-card text-foreground shadow-md text-xs font-semibold transition-colors hover:bg-secondary hover:text-accent"
                   >
                     {i18n.t('screenshotView.altButton')}
                   </button>
@@ -424,7 +426,7 @@ export function ScreenshotView({
                     type="button"
                     onClick={(e) => e.stopPropagation()}
                     aria-label={i18n.t('screenshotView.editMenu')}
-                    className="flex items-center justify-center w-7 h-7 rounded-md border border-border bg-card/90 text-foreground backdrop-blur-sm transition-colors hover:bg-secondary hover:text-accent"
+                    className="flex items-center justify-center size-9 rounded-lg bg-card text-foreground shadow-md transition-colors hover:bg-secondary hover:text-accent"
                   >
                     <Pencil size={14} />
                   </button>
@@ -475,7 +477,7 @@ export function ScreenshotView({
         </div>
       )}
       {!readOnly && saved && (
-        <span className="absolute bottom-2 left-1/2 -translate-x-1/2 z-10 flex items-center px-2.5 h-7 rounded-md text-[10px] font-semibold bg-primary text-primary-foreground shadow-sm">
+        <span className="absolute bottom-2 left-1/2 -translate-x-1/2 z-10 flex items-center px-2.5 h-7 rounded-md text-xs font-semibold bg-primary text-primary-foreground shadow-sm">
           {i18n.t('screenshotView.saved')}
         </span>
       )}
@@ -491,9 +493,9 @@ export function ScreenshotView({
                     handleZoom(ZOOM_IN_FACTOR);
                   }}
                   aria-label={i18n.t('screenshotView.zoomIn')}
-                  className="flex items-center justify-center w-7 h-7 rounded-md border border-border bg-card/90 text-foreground backdrop-blur-sm transition-colors hover:bg-secondary hover:text-accent"
+                  className="flex items-center justify-center size-9 rounded-lg bg-card text-foreground shadow-md transition-colors hover:bg-secondary hover:text-accent"
                 >
-                  <ZoomIn size={14} />
+                  <ZoomIn size={18} strokeWidth={1.75} />
                 </button>
               </TooltipTrigger>
               <TooltipContent>{i18n.t('screenshotView.zoomIn')}</TooltipContent>
@@ -507,9 +509,9 @@ export function ScreenshotView({
                     handleZoom(ZOOM_OUT_FACTOR);
                   }}
                   aria-label={i18n.t('screenshotView.zoomOut')}
-                  className="flex items-center justify-center w-7 h-7 rounded-md border border-border bg-card/90 text-foreground backdrop-blur-sm transition-colors hover:bg-secondary hover:text-accent"
+                  className="flex items-center justify-center size-9 rounded-lg bg-card text-foreground shadow-md transition-colors hover:bg-secondary hover:text-accent"
                 >
-                  <ZoomOut size={14} />
+                  <ZoomOut size={18} strokeWidth={1.75} />
                 </button>
               </TooltipTrigger>
               <TooltipContent>{i18n.t('screenshotView.zoomOut')}</TooltipContent>

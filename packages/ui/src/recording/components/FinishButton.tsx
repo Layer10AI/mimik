@@ -18,9 +18,9 @@ export function FinishButton({ id, disabled, onClick }: FinishButtonProps) {
           onClick={onClick}
           disabled={disabled}
           aria-label={i18n.t('recording.finishRecording')}
-          className="h-9 min-w-0 flex-1 rounded-full text-[13px] font-semibold"
+          className="h-11 min-w-0 flex-1 rounded-xl"
         >
-          <Check size={16} strokeWidth={3} />
+          <Check size={16} strokeWidth={2.5} />
           <span className="truncate">{i18n.t('recording.finish')}</span>
         </Button>
       </TooltipTrigger>

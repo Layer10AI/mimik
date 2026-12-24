@@ -18,14 +18,14 @@ export function MicrophoneAccessRow({ refused, hint, action, external = false, o
         <Icon size={15} className={refused ? 'text-destructive' : 'text-accent'} />
       </span>
       <div className="min-w-0 flex-1">
-        <p className="text-[12px] font-semibold text-foreground">{i18n.t('settings.microphoneAccess')}</p>
-        <p className="text-[11px] leading-snug text-muted-foreground">{hint}</p>
+        <p className="text-xs font-semibold text-foreground">{i18n.t('settings.microphoneAccess')}</p>
+        <p className="text-xs leading-snug text-muted-foreground">{hint}</p>
       </div>
       <Button
         size="sm"
         variant={refused ? 'outline' : 'default'}
         onClick={onRequest}
-        className="h-7 shrink-0 rounded-lg text-[11px]"
+        className="h-7 shrink-0 rounded-lg text-xs"
       >
         {external && <ExternalLink size={12} />}
         {action}

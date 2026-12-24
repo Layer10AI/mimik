@@ -18,7 +18,7 @@ export function StatusBadge({ status }: { status: MicrophoneStatus }) {
   const Icon = status === 'allowed' ? Check : status === 'blocked' ? MicOff : Mic;
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-semibold ${STATUS_STYLES[status]}`}
+      className={`inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-xs font-semibold ${STATUS_STYLES[status]}`}
     >
       <Icon size={9} />
       {i18n.t(STATUS_LABELS[status])}

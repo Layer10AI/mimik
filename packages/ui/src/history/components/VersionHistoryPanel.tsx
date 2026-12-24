@@ -137,32 +137,32 @@ export function VersionHistoryPanel({
                   }
                 }}
                 onBlur={() => void commitRename(snapshot)}
-                className="w-full text-[12px] font-semibold text-foreground bg-card border border-accent rounded px-1.5 py-0.5 focus:outline-none"
+                className="w-full text-xs font-semibold text-foreground bg-card border border-accent rounded px-1.5 py-0.5 focus:outline-none"
               />
             ) : (
               <button
                 type="button"
                 aria-pressed={active}
                 onClick={() => onSelect(active ? null : snapshot)}
-                className={`block w-full text-left text-[12px] ${
+                className={`block w-full text-left text-xs ${
                   active ? 'font-semibold text-foreground' : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
                 <span className="block truncate">{snapshot.name || formatDateTime(snapshot.createdAt)}</span>
                 {snapshot.name && (
-                  <span className="block text-[10px] font-normal text-muted-foreground mt-0.5">
+                  <span className="block text-xs font-normal text-muted-foreground mt-0.5">
                     {formatDateTime(snapshot.createdAt)}
                   </span>
                 )}
               </button>
             )}
-            {summary && <p className="text-[10px] text-muted-foreground mt-0.5">{summary}</p>}
+            {summary && <p className="text-xs text-muted-foreground mt-0.5">{summary}</p>}
             {active && (
               <button
                 type="button"
                 disabled={history.restoring}
                 onClick={() => void handleRestore(snapshot)}
-                className="inline-flex items-center gap-1.5 mt-2 text-[11px] font-semibold text-accent disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 mt-2 text-xs font-semibold text-accent disabled:opacity-50"
               >
                 <RotateCcw size={11} />
                 {i18n.t('history.restore')}
@@ -201,19 +201,19 @@ export function VersionHistoryPanel({
         >
           <X size={14} />
         </button>
-        <span className="text-[13px] font-semibold text-foreground">{i18n.t('history.title')}</span>
+        <span className="text-sm font-semibold text-foreground">{i18n.t('history.title')}</span>
       </div>
 
       {history.error && (
-        <p role="alert" className="text-[11px] text-destructive py-2">
+        <p role="alert" className="text-xs text-destructive py-2">
           {history.error}
         </p>
       )}
 
       {history.loading ? (
-        <p className="text-[11px] text-muted-foreground py-2">{i18n.t('common.loading')}</p>
+        <p className="text-xs text-muted-foreground py-2">{i18n.t('common.loading')}</p>
       ) : snapshots.length === 0 ? (
-        <p className="text-[11px] text-muted-foreground py-2">{i18n.t('history.empty')}</p>
+        <p className="text-xs text-muted-foreground py-2">{i18n.t('history.empty')}</p>
       ) : (
         <>
           <div className="flex items-center gap-1 pb-1">
@@ -245,17 +245,17 @@ export function VersionHistoryPanel({
                 type="button"
                 aria-pressed={selectedId === null}
                 onClick={() => onSelect(null)}
-                className={`block w-full text-left text-[12px] ${
+                className={`block w-full text-left text-xs ${
                   selectedId === null ? 'font-semibold text-foreground' : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
                 {i18n.t('history.current')}
               </button>
-              {currentSummary && <p className="text-[11px] text-muted-foreground mt-0.5">{currentSummary}</p>}
+              {currentSummary && <p className="text-xs text-muted-foreground mt-0.5">{currentSummary}</p>}
             </div>
             {namedOnly ? (
               named.length === 0 ? (
-                <p className="text-[11px] text-muted-foreground py-2 pl-5">{i18n.t('history.emptyNamed')}</p>
+                <p className="text-xs text-muted-foreground py-2 pl-5">{i18n.t('history.emptyNamed')}</p>
               ) : (
                 named.map(entry)
               )
@@ -269,7 +269,7 @@ export function VersionHistoryPanel({
                       type="button"
                       aria-expanded={expanded.has(row.snapshots[0]!.id)}
                       onClick={() => toggle(row.snapshots[0]!.id)}
-                      className="flex items-center gap-1 py-2 text-[11px] text-muted-foreground hover:text-foreground"
+                      className="flex items-center gap-1 py-2 text-xs text-muted-foreground hover:text-foreground"
                     >
                       <ChevronRight
                         size={11}

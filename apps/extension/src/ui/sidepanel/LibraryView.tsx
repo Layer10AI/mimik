@@ -1,12 +1,4 @@
-import {
-  FaviconImg,
-  formatRelativeTime,
-  ScoutMascot,
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-  valuescoutStoreBuild,
-} from '@mimik/ui';
+import { FaviconImg, formatRelativeTime, ScoutMascot, Tooltip, TooltipContent, TooltipTrigger } from '@mimik/ui';
 import { LayoutDashboard, Star, Trash2 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { i18n } from '#imports';
@@ -19,6 +11,7 @@ import {
   toggleStar,
 } from '@/core/guides/service';
 import type { Guide } from '@/core/guides/types';
+import { valuescoutStoreBuild } from '@/core/store-build';
 import { openDashboard } from './lib/open-dashboard';
 
 interface LibraryViewProps {
@@ -137,17 +130,17 @@ export function LibraryView({ onOpen, searchQuery = '' }: LibraryViewProps) {
             <path d="M90 138 Q100 146 110 138" stroke="#C7D2FE" strokeWidth="2.5" fill="none" strokeLinecap="round" />
           </svg>
         )}
-        <p className="text-sm font-medium text-foreground mt-3">{i18n.t('library.noGuidesTitle')}</p>
-        <p className="text-xs mt-1 text-purple">{i18n.t('library.noGuidesSub')}</p>
+        <p className="text-lg font-semibold text-foreground mt-4">{i18n.t('library.noGuidesTitle')}</p>
+        <p className="text-sm mt-1 text-muted-foreground">{i18n.t('library.noGuidesSub')}</p>
         <button
           type="button"
           onClick={() => void openDashboard()}
-          className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-foreground px-3 py-1.5 rounded-lg border border-border bg-card hover:border-violet hover:text-purple transition-colors"
+          className="mt-4 inline-flex items-center gap-1.5 h-10 text-sm font-semibold text-foreground px-4 rounded-lg bg-secondary hover:bg-lavender transition-colors"
         >
-          <LayoutDashboard size={13} />
+          <LayoutDashboard size={16} />
           {i18n.t('library.openDashboard')}
         </button>
-        <p className="text-[11px] mt-2 text-muted-foreground">{i18n.t('library.openDashboardHint')}</p>
+        <p className="text-sm mt-2 text-pretty text-muted-foreground">{i18n.t('library.openDashboardHint')}</p>
       </div>
     );
   }
@@ -161,30 +154,28 @@ export function LibraryView({ onOpen, searchQuery = '' }: LibraryViewProps) {
   }
 
   return (
-    <div className="flex flex-col gap-2 px-1 pb-4">
+    <div className="flex flex-col -mx-2 pb-4">
       {filtered.map((guide) => {
         const isEmpty = guide.stepIds.length === 0;
         return (
           <div
             key={guide.id}
-            className="flex items-start gap-3 px-3.5 py-2.5 rounded-xl cursor-pointer group transition-all bg-card border border-border hover:border-violet hover:shadow-sm"
+            className="flex items-center gap-3 rounded-xl py-1.5 pr-1 pl-3 cursor-pointer group transition-colors hover:bg-background"
             onClick={() => onOpen(guide.id)}
           >
-            <div className="w-7 h-7 mt-0.5 rounded-full flex items-center justify-center shrink-0 overflow-hidden">
+            <div className="size-7 flex items-center justify-center shrink-0 overflow-hidden">
               <FaviconImg domain={guide.domain} size={20} />
             </div>
 
             <div className="flex-1 min-w-0">
-              <p className={`text-[13px] font-medium truncate ${isEmpty ? 'text-[#8B92A8]' : 'text-foreground'}`}>
+              <p className={`text-sm font-medium truncate ${isEmpty ? 'text-muted-foreground' : 'text-foreground'}`}>
                 {guide.title}
               </p>
-              {guide.description && (
-                <p className="text-[11px] mt-0.5 text-muted-foreground line-clamp-1">{guide.description}</p>
-              )}
-              <div className="flex items-center gap-2 mt-0.5">
-                <span className="text-[10px] text-[#8B92A8]">{formatRelativeTime(guide.updatedAt)}</span>
+              {guide.description && <p className="text-sm text-muted-foreground line-clamp-1">{guide.description}</p>}
+              <div className="mt-0.5 flex items-center gap-3 text-sm tabular-nums text-muted-foreground">
+                <span className="truncate">{formatRelativeTime(guide.updatedAt)}</span>
                 {guide.stepIds.length > 0 && (
-                  <span className="text-[9px] font-semibold text-muted-foreground bg-secondary px-2 py-0.5 rounded-full leading-none">
+                  <span className="shrink-0">
                     {guide.stepIds.length !== 1
                       ? i18n.t('guide.stepCountPlural', [String(guide.stepIds.length)])
                       : i18n.t('guide.stepCount', [String(guide.stepIds.length)])}
@@ -193,14 +184,15 @@ export function LibraryView({ onOpen, searchQuery = '' }: LibraryViewProps) {
               </div>
             </div>
 
-            <div className="flex items-center gap-0.5 shrink-0">
+            <div className="flex items-center shrink-0">
               <Tooltip>
                 <TooltipTrigger asChild>
                   <button
                     onClick={(e) => handleStar(e, guide.id)}
-                    className={`p-1.5 rounded-lg transition-all hover:text-accent ${guide.starred ? 'text-accent' : 'text-border'}`}
+                    aria-label={guide.starred ? i18n.t('common.unstar') : i18n.t('common.star')}
+                    className={`flex size-9 items-center justify-center rounded-lg transition-colors hover:bg-secondary hover:text-accent ${guide.starred ? 'text-accent' : 'text-muted-foreground'}`}
                   >
-                    <Star size={13} fill={guide.starred ? 'currentColor' : 'none'} />
+                    <Star size={16} strokeWidth={1.75} fill={guide.starred ? 'currentColor' : 'none'} />
                   </button>
                 </TooltipTrigger>
                 <TooltipContent>{guide.starred ? i18n.t('common.unstar') : i18n.t('common.star')}</TooltipContent>
@@ -209,9 +201,10 @@ export function LibraryView({ onOpen, searchQuery = '' }: LibraryViewProps) {
                 <TooltipTrigger asChild>
                   <button
                     onClick={(e) => handleDelete(e, guide.id)}
-                    className="p-1.5 rounded-lg transition-all text-border hover:text-destructive"
+                    className="flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-destructive"
+                    aria-label={i18n.t('library.moveToTrash')}
                   >
-                    <Trash2 size={13} />
+                    <Trash2 size={16} strokeWidth={1.75} />
                   </button>
                 </TooltipTrigger>
                 <TooltipContent>{i18n.t('library.moveToTrash')}</TooltipContent>

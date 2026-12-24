@@ -32,8 +32,8 @@ export function KeyStatusPill({
   if (!status) return null;
   const pill = PILLS[status];
   const look = compact
-    ? `items-center gap-1 text-[10.5px] font-semibold leading-4 ${COMPACT[pill.tone]}`
-    : `inline-flex h-[22px] shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[11px] font-semibold ${pill.tone}`;
+    ? `items-center gap-1 text-xs font-semibold leading-4 ${COMPACT[pill.tone]}`
+    : `inline-flex h-[22px] shrink-0 items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold ${pill.tone}`;
   return (
     <span role="status" className={`${look} ${className}`}>
       {status === 'checking' && <Loader2 size={11} className="animate-spin" />}

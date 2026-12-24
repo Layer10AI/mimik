@@ -32,7 +32,7 @@ export function CaptureTabDialog({ open, inserting, onCancel, onStart }: Capture
         </DialogHeader>
         <div className="max-h-[240px] overflow-y-auto flex flex-col gap-1.5">
           {tabs.length === 0 ? (
-            <p className="text-[13px] text-muted-foreground py-2">{i18n.t('capture.noRecordableTabs')}</p>
+            <p className="text-sm text-muted-foreground py-2">{i18n.t('capture.noRecordableTabs')}</p>
           ) : (
             tabs.map((tab) => (
               <button
@@ -49,7 +49,7 @@ export function CaptureTabDialog({ open, inserting, onCancel, onStart }: Capture
                 ) : (
                   <Globe size={16} className="shrink-0 text-muted-foreground" />
                 )}
-                <span className="text-[13px] text-foreground truncate">{tab.title}</span>
+                <span className="text-sm text-foreground truncate">{tab.title}</span>
               </button>
             ))
           )}

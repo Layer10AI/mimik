@@ -43,10 +43,21 @@ import { TopBar } from '../TopBar';
 
 const route = { page: 'guide', guideId: 'g1' } as const;
 
-function duplicateButton(): HTMLButtonElement {
-  const btn = screen.getAllByRole('button').find((b) => /duplicat|duplicar|副本|dupliz/i.test(b.textContent ?? ''));
-  if (!btn) throw new Error('Duplicate button not rendered');
-  return btn as HTMLButtonElement;
+const DUPLICATE = /duplicat|duplicar|副本|dupliz/i;
+
+function openMenu() {
+  if (!screen.queryByRole('menu')) {
+    fireEvent.keyDown(screen.getByRole('button', { name: /more ?actions/i }), { key: 'Enter' });
+  }
+}
+
+function duplicateItem(): HTMLElement {
+  openMenu();
+  return screen.getByRole('menuitem', { name: DUPLICATE });
+}
+
+function duplicateDisabled(): boolean {
+  return duplicateItem().getAttribute('aria-disabled') === 'true';
 }
 
 async function settleMicrotasks() {
@@ -69,7 +80,7 @@ describe('TopBar duplicate', () => {
   it('navigates into the copy it just made', async () => {
     render(<TopBar route={route} />);
 
-    fireEvent.click(duplicateButton());
+    fireEvent.click(duplicateItem());
     await settleMicrotasks();
 
     expect(duplicateGuide).toHaveBeenCalledWith('g1');
@@ -79,28 +90,28 @@ describe('TopBar duplicate', () => {
   it('makes one copy from a fast multi-click, not a chain of copies of copies', async () => {
     render(<TopBar route={route} />);
 
-    fireEvent.click(duplicateButton());
+    fireEvent.click(duplicateItem());
     await settleMicrotasks();
-    fireEvent.click(duplicateButton());
-    fireEvent.click(duplicateButton());
+    fireEvent.click(duplicateItem());
+    fireEvent.click(duplicateItem());
     await settleMicrotasks();
 
     expect(duplicateGuide).toHaveBeenCalledTimes(1);
   });
 
-  it('keeps the button disabled across the navigation, then releases it', async () => {
+  it('keeps the item disabled across the navigation, then releases it', async () => {
     render(<TopBar route={route} />);
 
-    fireEvent.click(duplicateButton());
+    fireEvent.click(duplicateItem());
     await settleMicrotasks();
-    expect(duplicateButton().disabled).toBe(true);
+    expect(duplicateDisabled()).toBe(true);
 
     await act(async () => {
       vi.advanceTimersByTime(700);
     });
-    expect(duplicateButton().disabled).toBe(false);
+    expect(duplicateDisabled()).toBe(false);
 
-    fireEvent.click(duplicateButton());
+    fireEvent.click(duplicateItem());
     await settleMicrotasks();
     expect(duplicateGuide).toHaveBeenCalledTimes(2);
   });
@@ -109,11 +120,11 @@ describe('TopBar duplicate', () => {
     duplicateGuide.mockRejectedValue(new Error('boom'));
     render(<TopBar route={route} />);
 
-    fireEvent.click(duplicateButton());
+    fireEvent.click(duplicateItem());
     await settleMicrotasks();
 
     expect(navigate).not.toHaveBeenCalled();
-    expect(duplicateButton().disabled).toBe(false);
+    expect(duplicateDisabled()).toBe(false);
     expect(screen.getByRole('alert')).toBeTruthy();
   });
 
@@ -121,7 +132,7 @@ describe('TopBar duplicate', () => {
     duplicateGuide.mockResolvedValue(null);
     render(<TopBar route={route} />);
 
-    fireEvent.click(duplicateButton());
+    fireEvent.click(duplicateItem());
     await settleMicrotasks();
 
     expect(navigate).not.toHaveBeenCalled();
@@ -132,7 +143,7 @@ describe('TopBar duplicate', () => {
     duplicateGuide.mockRejectedValue(new Error('boom'));
     const { rerender } = render(<TopBar route={route} />);
 
-    fireEvent.click(duplicateButton());
+    fireEvent.click(duplicateItem());
     await settleMicrotasks();
     expect(screen.getByRole('alert')).toBeTruthy();
 
@@ -145,7 +156,7 @@ describe('TopBar duplicate', () => {
     duplicateGuide.mockRejectedValue(new Error('boom'));
     const { rerender } = render(<TopBar route={route} />);
 
-    fireEvent.click(duplicateButton());
+    fireEvent.click(duplicateItem());
     await settleMicrotasks();
     expect(screen.getByRole('alert')).toBeTruthy();
 
@@ -159,12 +170,12 @@ describe('TopBar duplicate', () => {
     duplicateGuide.mockRejectedValueOnce(new Error('boom'));
     render(<TopBar route={route} />);
 
-    fireEvent.click(duplicateButton());
+    fireEvent.click(duplicateItem());
     await settleMicrotasks();
     expect(screen.getByRole('alert')).toBeTruthy();
 
     duplicateGuide.mockResolvedValue('copy-1');
-    fireEvent.click(duplicateButton());
+    fireEvent.click(duplicateItem());
     await settleMicrotasks();
 
     expect(screen.queryByRole('alert')).toBeNull();

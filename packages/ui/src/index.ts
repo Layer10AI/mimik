@@ -18,7 +18,6 @@ export { Switch } from './common/components/Switch';
 export { UpdateNotice } from './common/components/UpdateNotice';
 export { useSavedFlash } from './common/hooks/use-saved-flash';
 export { formatRelativeTime } from './common/lib/format-relative-time';
-export { valuescoutStoreBuild } from './common/lib/store-build';
 export { Button } from './components/ui/button';
 export {
   Dialog,

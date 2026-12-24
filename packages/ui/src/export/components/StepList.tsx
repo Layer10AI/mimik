@@ -33,7 +33,7 @@ export function StepList({
         <span className="text-xs font-bold text-foreground">
           {i18n.t('videoPlayer.stepCount', [String(chapters.length)])}
         </span>
-        <span className="font-mono text-[10px] tabular-nums text-muted-foreground">
+        <span className="font-mono text-xs tabular-nums text-muted-foreground">
           {formatClock(chapters[chapters.length - 1]?.end ?? 0)}
         </span>
       </div>
@@ -48,20 +48,20 @@ export function StepList({
             }`}
           >
             <span
-              className={`mt-px flex size-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${
+              className={`mt-px flex size-5 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
                 i === index ? 'bg-primary text-primary-foreground' : 'bg-secondary text-foreground'
               }`}
             >
               {i + 1}
             </span>
             <span className="flex min-w-0 flex-1 flex-col gap-1">
-              <span className="text-[11.5px] leading-snug text-foreground">{chapter.title}</span>
+              <span className="text-xs leading-snug text-foreground">{chapter.title}</span>
               <span className="flex items-center gap-1.5">
                 <StepKindBadge kind={chapter.kind} />
                 {narrated && chapter.spoken && <SpokenMark talking={playing && i === index} />}
               </span>
             </span>
-            <span className="pt-0.5 font-mono text-[9px] tabular-nums text-muted-foreground">
+            <span className="pt-0.5 font-mono text-xs tabular-nums text-muted-foreground">
               {formatClock(chapter.start)}
             </span>
           </button>

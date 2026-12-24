@@ -50,8 +50,8 @@ export function BlockCard({
   };
 
   const textClass = isHeading
-    ? 'text-[15px] font-bold leading-tight text-foreground'
-    : 'text-[13px] font-medium leading-snug text-foreground';
+    ? 'text-xl font-bold leading-tight text-foreground'
+    : 'text-base leading-relaxed text-foreground';
 
   return (
     <div
@@ -64,8 +64,8 @@ export function BlockCard({
       className="mb-3"
     >
       <div
-        className={isHeading ? 'border-b border-foreground pb-1.5' : 'rounded-lg px-3 py-2.5 border-l-[3px]'}
-        style={isHeading ? undefined : { borderLeftColor: accent, background: tint(accent) }}
+        className={isHeading ? 'border-b border-border pb-2' : 'rounded-xl px-4 py-3'}
+        style={isHeading ? undefined : { background: tint(accent) }}
       >
         {readOnly ? (
           <p className={`${textClass} whitespace-pre-wrap`}>{step.description}</p>
@@ -104,7 +104,7 @@ export function BlockCard({
                     onClick={() => pickVariant(option)}
                     aria-label={variantLabel(option)}
                     aria-pressed={variant === option}
-                    className={`w-3.5 h-3.5 rounded-full border ${variant === option ? 'border-foreground' : 'border-border'}`}
+                    className={`size-6 rounded-full border-4 border-card ${variant === option ? 'outline-2 outline-foreground' : ''}`}
                     style={{
                       background:
                         option === 'custom' && variant !== 'custom'
@@ -124,7 +124,7 @@ export function BlockCard({
                   value={accent}
                   onChange={(e) => pickColor(e.target.value)}
                   aria-label={variantLabel('custom')}
-                  className="w-5 h-4 bg-transparent border-0 p-0 cursor-pointer"
+                  className="size-6 bg-transparent border-0 p-0 cursor-pointer"
                 />
               </TooltipTrigger>
               <TooltipContent>{variantLabel('custom')}</TooltipContent>
@@ -136,9 +136,9 @@ export function BlockCard({
                 type="button"
                 onClick={() => setConfirmDelete(true)}
                 aria-label={isHeading ? i18n.t('blocks.deleteHeading') : i18n.t('blocks.deleteCallout')}
-                className="ml-auto p-1 rounded-md transition-colors text-border hover:text-destructive"
+                className="ml-auto flex size-9 items-center justify-center rounded-lg hover:bg-secondary transition-colors text-muted-foreground hover:text-destructive"
               >
-                <Trash2 size={13} />
+                <Trash2 size={18} strokeWidth={1.75} />
               </button>
             </TooltipTrigger>
             <TooltipContent>

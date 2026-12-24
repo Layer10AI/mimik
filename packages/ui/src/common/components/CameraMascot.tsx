@@ -1,3 +1,4 @@
+import { valuescoutStoreBuild } from '@mimik/core/store-build';
 import {
   CAMERA_MASCOT_DROP,
   CAMERA_MASCOT_PARTS,
@@ -7,7 +8,6 @@ import {
   MASCOT_FACES,
   MASCOT_SEAM,
 } from '../lib/mascot-shapes';
-import { valuescoutStoreBuild } from '../lib/store-build';
 import { ScoutCamera } from './ScoutCamera';
 
 const FLASH = {

@@ -1,9 +1,10 @@
 import type { ScreenshotBounds } from '@/core/guides/types';
+import { valuescoutStoreBuild } from '@/core/store-build';
 
 export type TargetBorder = 'dashed' | 'solid';
 
 export const TARGET_COLORS = [
-  '#4F46E5',
+  valuescoutStoreBuild ? '#B4461B' : '#4F46E5',
   '#F43F5E',
   '#EC4899',
   '#A855F7',
@@ -13,7 +14,7 @@ export const TARGET_COLORS = [
   '#EAB308',
 ] as const;
 
-export const DEFAULT_TARGET_COLOR = '#4F46E5';
+export const DEFAULT_TARGET_COLOR: string = TARGET_COLORS[0];
 
 export interface ClickTarget extends ScreenshotBounds {
   border: TargetBorder;

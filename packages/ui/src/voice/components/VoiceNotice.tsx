@@ -53,17 +53,17 @@ export function VoiceNotice({ update, seenLive, onOpenSettings, placement = 'cor
           <Icon size={15} className={`shrink-0 mt-0.5 ${TONE_CLASSES[shown.tone]}`} />
 
           <div className="flex-1 min-w-0">
-            <p className="text-[12px] font-semibold text-foreground leading-relaxed">
+            <p className="text-xs font-semibold text-foreground leading-relaxed">
               {i18n.t(shown.titleKey, shown.titleSubstitutions)}
             </p>
             {shown.bodyKey && (
-              <p className="text-[11px] text-muted-foreground leading-relaxed mt-0.5">{i18n.t(shown.bodyKey)}</p>
+              <p className="text-xs text-muted-foreground leading-relaxed mt-0.5">{i18n.t(shown.bodyKey)}</p>
             )}
             {shown.showSettings && (
               <button
                 type="button"
                 onClick={onOpenSettings}
-                className="mt-1.5 text-[11px] font-semibold text-accent hover:underline"
+                className="mt-1.5 text-xs font-semibold text-accent hover:underline"
               >
                 {i18n.t('voice.openSettings')}
               </button>

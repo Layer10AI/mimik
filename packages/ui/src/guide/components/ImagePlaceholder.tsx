@@ -18,19 +18,19 @@ export function ImagePlaceholder({ label, ratio = DEFAULT_RATIO, className = '',
 
   return (
     <div
-      className={`flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-border bg-secondary/60 text-muted-foreground ${className}`}
+      className={`flex flex-col items-center justify-center gap-2 rounded-lg bg-background text-muted-foreground ${className}`}
       style={{ aspectRatio: ratio }}
     >
       <MascotIcon size={64} pose="lookaway" tone="muted" />
-      <span className="text-[12px] font-semibold text-muted-foreground">{label}</span>
+      <span className="text-sm font-medium text-muted-foreground">{label}</span>
       {onUpload && (
         <>
           <button
             type="button"
             onClick={() => setUploadOpen(true)}
-            className="flex items-center gap-1.5 h-7 px-2.5 rounded-md border border-border bg-card/90 text-[11px] font-semibold text-foreground transition-colors hover:bg-secondary hover:text-accent"
+            className="flex items-center gap-1.5 h-9 px-3 rounded-lg bg-secondary text-sm font-semibold text-foreground transition-colors hover:bg-lavender"
           >
-            <ImageUp size={13} />
+            <ImageUp size={16} />
             {i18n.t('screenshotView.addImage')}
           </button>
           <ReplaceImageDialog

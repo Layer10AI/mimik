@@ -14,15 +14,15 @@ export function WelcomeStep({ onNext }: { onNext: () => void }) {
     <>
       <section className="flex flex-col items-center gap-3.5 rounded-[18px] border border-lavender/60 bg-card px-7 py-9 text-center max-[640px]:px-4">
         <MascotIcon size={96} />
-        <h1 className="text-[26px] leading-tight font-bold text-balance text-foreground">
+        <h1 className="text-2xl leading-tight font-bold text-balance text-foreground">
           {i18n.t('onboarding.helloTitle')}
         </h1>
-        <p className="max-w-[52ch] text-[13.5px] text-muted-foreground">{i18n.t('onboarding.helloMessage')}</p>
+        <p className="max-w-[52ch] text-sm text-muted-foreground">{i18n.t('onboarding.helloMessage')}</p>
         <div className="flex flex-wrap justify-center gap-2">
           {CHIPS.map(({ key, Icon }) => (
             <span
               key={key}
-              className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1.5 text-[12.5px] font-medium text-foreground"
+              className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1.5 text-xs font-medium text-foreground"
             >
               <Icon size={14} />
               {i18n.t(key)}

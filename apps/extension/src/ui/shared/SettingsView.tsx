@@ -94,7 +94,7 @@ export function SettingsView({ onBack, layout = 'column' }: SettingsViewProps) {
             key={key}
             className={`flex items-center justify-between py-2 ${i < arr.length - 1 ? 'border-b border-secondary' : ''}`}
           >
-            <span className="text-[11px] font-semibold text-foreground">{i18n.t(BLUR_PRESET_I18N[key])}</span>
+            <span className="text-xs font-semibold text-foreground">{i18n.t(BLUR_PRESET_I18N[key])}</span>
             <Switch
               checked={blurPresets[key]}
               label={i18n.t(BLUR_PRESET_I18N[key])}
@@ -114,8 +114,8 @@ export function SettingsView({ onBack, layout = 'column' }: SettingsViewProps) {
       <SettingsCard icon={Keyboard} title={i18n.t('settings.cardKeyboard')} hint={i18n.t('settings.cardKeyboardHint')}>
         <div className="flex items-center justify-between gap-3 py-2 border-b border-secondary">
           <div className="min-w-0">
-            <p className="text-[11px] font-semibold text-foreground">{i18n.t('settings.recordTyping')}</p>
-            <p className="text-[11px] text-muted-foreground">{i18n.t('settings.recordTypingHint')}</p>
+            <p className="text-xs font-semibold text-foreground">{i18n.t('settings.recordTyping')}</p>
+            <p className="text-xs text-muted-foreground">{i18n.t('settings.recordTypingHint')}</p>
           </div>
           <Switch
             checked={recordTyping}
@@ -128,8 +128,8 @@ export function SettingsView({ onBack, layout = 'column' }: SettingsViewProps) {
         </div>
         <div className="flex items-center justify-between gap-3 py-2 border-b border-secondary">
           <div className="min-w-0">
-            <p className="text-[11px] font-semibold text-foreground">{i18n.t('settings.hideTypedText')}</p>
-            <p className="text-[11px] text-muted-foreground">{i18n.t('settings.hideTypedTextHint')}</p>
+            <p className="text-xs font-semibold text-foreground">{i18n.t('settings.hideTypedText')}</p>
+            <p className="text-xs text-muted-foreground">{i18n.t('settings.hideTypedTextHint')}</p>
           </div>
           <Switch
             checked={hideTypedText}
@@ -142,8 +142,8 @@ export function SettingsView({ onBack, layout = 'column' }: SettingsViewProps) {
         </div>
         <div className="flex items-center justify-between gap-3 py-2">
           <div className="min-w-0">
-            <p className="text-[11px] font-semibold text-foreground">{i18n.t('settings.recordKeys')}</p>
-            <p className="text-[11px] text-muted-foreground">{i18n.t('settings.recordKeysHint')}</p>
+            <p className="text-xs font-semibold text-foreground">{i18n.t('settings.recordKeys')}</p>
+            <p className="text-xs text-muted-foreground">{i18n.t('settings.recordKeysHint')}</p>
           </div>
           <Switch
             checked={recordKeys}
@@ -165,7 +165,7 @@ export function SettingsView({ onBack, layout = 'column' }: SettingsViewProps) {
       <div className="mx-auto flex w-full max-w-[960px] gap-8 px-8 py-10">
         <nav className="flex w-[220px] shrink-0 flex-col gap-0.5">
           <div className="mb-4 ml-3 flex items-center">
-            <h1 className="text-[22px] font-bold text-foreground">{i18n.t('settings.title')}</h1>
+            <h1 className="text-xl font-bold text-foreground">{i18n.t('settings.title')}</h1>
             {savedBadge}
           </div>
           {SETTINGS_SECTIONS.map(({ id, label, Icon }) => (
@@ -174,7 +174,7 @@ export function SettingsView({ onBack, layout = 'column' }: SettingsViewProps) {
               type="button"
               aria-current={id === section ? 'page' : undefined}
               onClick={() => showSection(id)}
-              className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-left text-[13px] transition-colors ${
+              className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm transition-colors ${
                 id === section
                   ? 'bg-secondary font-semibold text-foreground'
                   : 'text-muted-foreground hover:bg-secondary/60 hover:text-foreground'
@@ -201,7 +201,7 @@ export function SettingsView({ onBack, layout = 'column' }: SettingsViewProps) {
             <ArrowLeft size={16} />
           </button>
         )}
-        <h1 className="text-[15px] font-bold text-foreground">{i18n.t('settings.title')}</h1>
+        <h1 className="text-sm font-bold text-foreground">{i18n.t('settings.title')}</h1>
         {savedBadge}
       </div>
 

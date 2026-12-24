@@ -11,6 +11,7 @@ interface AppFrameProps {
   settingsExternal?: boolean;
   version?: string;
   guideActions?: ReactNode;
+  onGuideMe?: (guideId: string) => void;
   children: ReactNode;
 }
 
@@ -21,22 +22,23 @@ export function AppFrame({
   settingsExternal,
   version,
   guideActions,
+  onGuideMe,
   children,
 }: AppFrameProps) {
   const { collapsed, toggle } = useSidebarCollapse();
   return (
-    <div className="min-h-screen flex bg-background">
+    <div className="min-h-dvh flex bg-background">
       <Sidebar
         route={route}
-        collapsed={collapsed}
-        onToggle={toggle}
+        collapsed={collapsed || route.page === 'guide'}
+        onToggle={route.page === 'guide' ? undefined : toggle}
         onStartCapture={onStartCapture}
         onSettings={onSettings}
         settingsExternal={settingsExternal}
         version={version}
       />
-      <div className="flex-1 min-w-0 flex flex-col">
-        <TopBar route={route} guideActions={guideActions} />
+      <div className="my-2 mr-2 flex min-w-0 flex-1 flex-col rounded-2xl border border-border bg-card">
+        <TopBar route={route} guideActions={guideActions} onGuideMe={onGuideMe} />
         {children}
       </div>
     </div>

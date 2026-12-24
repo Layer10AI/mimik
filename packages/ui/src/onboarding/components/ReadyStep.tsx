@@ -42,7 +42,7 @@ export function ReadyStep({ aside, onNext }: { aside: ReactNode; onNext: () => v
             {STEPS.map(({ phase: n, dot }, i) => (
               <li
                 key={n}
-                className={`flex max-w-[150px] flex-1 flex-col items-center gap-2 text-[12.5px] font-semibold transition-opacity duration-300 ${
+                className={`flex max-w-[150px] flex-1 flex-col items-center gap-2 text-xs font-semibold transition-opacity duration-300 ${
                   phase === n ? 'opacity-100' : 'opacity-40'
                 }`}
               >
@@ -52,7 +52,7 @@ export function ReadyStep({ aside, onNext }: { aside: ReactNode; onNext: () => v
                   }`}
                 >
                   <em
-                    className={`absolute -top-1.5 -left-1 flex size-[18px] items-center justify-center rounded-full text-[10.5px] font-bold text-white not-italic ${dot}`}
+                    className={`absolute -top-1.5 -left-1 flex size-[18px] items-center justify-center rounded-full text-xs font-bold text-white not-italic ${dot}`}
                   >
                     {n}
                   </em>

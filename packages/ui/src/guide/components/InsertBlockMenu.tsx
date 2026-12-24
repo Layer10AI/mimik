@@ -36,9 +36,12 @@ export function InsertBlockMenu({ onInsert, onRecord }: InsertBlockMenuProps) {
         setOpen(false);
         triggerRef.current?.focus();
       }}
-      className="group relative flex items-center justify-center gap-1 h-6 my-1"
+      className="group relative flex items-center justify-center gap-1.5 h-9 my-2"
     >
-      <span aria-hidden="true" className="absolute inset-x-0 top-1/2 border-t border-dashed border-border" />
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-0 top-1/2 border-t border-border opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100"
+      />
       <Tooltip>
         <TooltipTrigger asChild>
           <button
@@ -47,9 +50,9 @@ export function InsertBlockMenu({ onInsert, onRecord }: InsertBlockMenuProps) {
             onClick={() => setOpen((prev) => !prev)}
             aria-label={i18n.t('blocks.add')}
             aria-expanded={open}
-            className={`relative flex items-center justify-center w-5 h-5 rounded-full border border-border bg-card transition-colors hover:text-accent hover:border-accent ${open ? 'text-accent border-accent' : 'text-purple'}`}
+            className={`relative flex items-center justify-center size-8 rounded-full border border-border bg-card transition-colors hover:text-accent hover:border-accent ${open ? 'text-accent border-accent' : 'text-purple'}`}
           >
-            <Plus size={13} />
+            <Plus size={16} />
           </button>
         </TooltipTrigger>
         <TooltipContent>{i18n.t('blocks.add')}</TooltipContent>
@@ -63,9 +66,9 @@ export function InsertBlockMenu({ onInsert, onRecord }: InsertBlockMenuProps) {
               setOpen(false);
               onInsert(choice.type);
             }}
-            className="relative flex items-center gap-1 rounded-full border border-border bg-card px-2 py-0.5 text-[11px] font-medium text-purple hover:text-accent hover:bg-secondary"
+            className="relative flex items-center gap-1.5 h-8 rounded-full border border-border bg-card px-3 text-sm font-medium text-purple hover:text-accent hover:bg-secondary"
           >
-            <choice.icon size={13} />
+            <choice.icon size={16} />
             {choice.label}
           </button>
         ))}
@@ -76,9 +79,9 @@ export function InsertBlockMenu({ onInsert, onRecord }: InsertBlockMenuProps) {
             setOpen(false);
             onRecord();
           }}
-          className="relative flex items-center gap-1 rounded-full border border-border bg-card px-2 py-0.5 text-[11px] font-medium text-purple hover:text-accent hover:bg-secondary"
+          className="relative flex items-center gap-1.5 h-8 rounded-full border border-border bg-card px-3 text-sm font-medium text-purple hover:text-accent hover:bg-secondary"
         >
-          <Circle size={13} />
+          <Circle size={16} />
           {i18n.t('capture.recordSteps')}
         </button>
       )}

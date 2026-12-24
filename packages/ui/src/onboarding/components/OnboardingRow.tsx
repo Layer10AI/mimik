@@ -15,8 +15,8 @@ export function OnboardingRow({ picture, title, hint, control, children }: Onboa
         {picture}
       </div>
       <div className="min-w-0 flex-1">
-        <p className="text-[14px] font-semibold text-foreground">{title}</p>
-        <p className="mt-0.5 text-[12px] leading-snug text-muted-foreground">{hint}</p>
+        <p className="text-sm font-semibold text-foreground">{title}</p>
+        <p className="mt-0.5 text-xs leading-snug text-muted-foreground">{hint}</p>
         {children}
       </div>
       {control}

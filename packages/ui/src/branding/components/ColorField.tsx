@@ -14,7 +14,7 @@ export function ColorField({ value, presets, onChange }: ColorFieldProps) {
       <PopoverTrigger asChild>
         <button
           type="button"
-          className="flex items-center gap-2 shrink-0 border border-border rounded-lg px-2 py-1.5 text-[11px] text-foreground hover:border-accent"
+          className="flex items-center gap-2 shrink-0 border border-border rounded-lg px-2 py-1.5 text-xs text-foreground hover:border-accent"
         >
           <span
             className="w-[22px] h-[22px] rounded-full border border-foreground/15"

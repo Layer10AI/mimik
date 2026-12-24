@@ -12,7 +12,7 @@ const STYLES: Record<StepKind, string> = {
 export function StepKindBadge({ kind }: { kind: StepKind }) {
   return (
     <span
-      className={`inline-block leading-none text-[9px] font-bold uppercase tracking-wide rounded px-1 py-[2px] shrink-0 ${STYLES[kind]}`}
+      className={`inline-block leading-none text-xs font-bold uppercase tracking-wide rounded px-1 py-[2px] shrink-0 ${STYLES[kind]}`}
     >
       {i18n.t(`stepKind.${kind}`)}
     </span>

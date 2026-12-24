@@ -5,8 +5,8 @@ import type { DescriptionSource } from '@mimik/core/guides/types';
 const STYLES: Record<DescriptionSource, string> = {
   ai: 'bg-secondary text-accent',
   narration: 'bg-success/10 text-success',
-  heuristic: 'bg-primary text-primary-foreground',
-  manual: 'border border-border text-muted-foreground',
+  heuristic: 'bg-background text-muted-foreground',
+  manual: 'bg-background text-muted-foreground',
 };
 
 export function StepSourceBadge({ source }: { source: DescriptionSource | undefined }) {
@@ -14,7 +14,7 @@ export function StepSourceBadge({ source }: { source: DescriptionSource | undefi
 
   return (
     <span
-      className={`inline-block leading-none text-[9px] font-bold uppercase tracking-wide rounded px-1 py-[2px] shrink-0 ${STYLES[source]}`}
+      className={`inline-block leading-none text-xs font-medium rounded-md px-1.5 py-1 shrink-0 ${STYLES[source]}`}
       title={i18n.t('stepSource.hint')}
     >
       {i18n.t(STEP_SOURCE_LABELS[source])}

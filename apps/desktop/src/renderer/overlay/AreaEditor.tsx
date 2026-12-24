@@ -20,7 +20,7 @@ const HANDLES: { id: Handle; className: string }[] = [
   { id: 'w', className: `${SIDE} -left-2` },
 ];
 
-const KEY = 'rounded-[5px] px-1.5 py-px text-[10.5px] font-semibold';
+const KEY = 'rounded-[5px] px-1.5 py-px text-xs font-semibold';
 
 export function AreaEditor({ origin }: { origin: { x: number; y: number } }) {
   const [rect, setRect] = useState<Rect | null>(null);
@@ -90,7 +90,7 @@ export function AreaEditor({ origin }: { origin: { x: number; y: number } }) {
       >
         <div
           id="size"
-          className="absolute top-3 left-3 rounded-md bg-primary px-[9px] py-[3px] text-[11.5px] font-semibold text-white tabular-nums"
+          className="absolute top-3 left-3 rounded-md bg-primary px-[9px] py-[3px] text-xs font-semibold text-white tabular-nums"
         >
           {rect ? `${Math.round(rect.width)} × ${Math.round(rect.height)}` : ''}
         </div>
@@ -103,7 +103,7 @@ export function AreaEditor({ origin }: { origin: { x: number; y: number } }) {
         ref={bar}
         className="absolute top-5 left-1/2 flex -translate-x-1/2 cursor-default items-center gap-3 rounded-xl border border-lavender bg-card py-2 pr-2 pl-4 shadow-[0_12px_30px_rgba(15,14,40,0.28)]"
       >
-        <span className="flex items-center gap-2 text-[12.5px] font-medium whitespace-nowrap text-foreground">
+        <span className="flex items-center gap-2 text-xs font-medium whitespace-nowrap text-foreground">
           <Crop size={15} className="text-accent" />
           {i18n.t('desktop.drawArea')}
         </span>
@@ -112,7 +112,7 @@ export function AreaEditor({ origin }: { origin: { x: number; y: number } }) {
             id="cancel"
             variant="outline"
             onClick={() => window.mimikOverlay.command('cancelEdit')}
-            className="rounded-[10px] text-[12.5px] font-semibold"
+            className="rounded-[10px] text-xs font-semibold"
           >
             {i18n.t('common.cancel')}
             <kbd className={`${KEY} bg-secondary text-foreground`}>Esc</kbd>
@@ -120,7 +120,7 @@ export function AreaEditor({ origin }: { origin: { x: number; y: number } }) {
           <Button
             id="done"
             onClick={() => window.mimikOverlay.command('done')}
-            className="rounded-[10px] text-[12.5px] font-semibold"
+            className="rounded-[10px] text-xs font-semibold"
           >
             <Check size={15} />
             {i18n.t('annotationEditor.done')}

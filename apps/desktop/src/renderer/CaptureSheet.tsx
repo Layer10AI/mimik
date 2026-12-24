@@ -54,7 +54,7 @@ export function CaptureSheet({ insert, onClose }: { insert?: CaptureInsert; onCl
               {i18n.t(insert ? 'capture.moreStepsTitle' : 'desktop.startSheetTitle')}
             </h2>
             {insert && (
-              <p className="text-[12.5px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 {insert.afterStep === 0
                   ? i18n.t('desktop.moreStepsFirst')
                   : i18n.t('desktop.moreStepsAfter', [String(insert.afterStep)])}
@@ -73,7 +73,7 @@ export function CaptureSheet({ insert, onClose }: { insert?: CaptureInsert; onCl
 
         <div className="flex flex-1 flex-col gap-5 px-6 py-5">
           <div>
-            <p className="mb-2.5 text-[10.5px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
+            <p className="mb-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground">
               {i18n.t('desktop.captureMode')}
             </p>
             <div className="flex flex-col gap-2">

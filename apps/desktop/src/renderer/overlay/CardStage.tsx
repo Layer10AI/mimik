@@ -84,7 +84,7 @@ export function CardStage({
       <p
         id="stepTitle"
         ref={titleRef}
-        className={`mt-[11px] line-clamp-2 text-[13px] leading-[1.45] font-semibold ${away} ${arrive}`}
+        className={`mt-[11px] line-clamp-2 text-sm leading-[1.45] font-semibold ${away} ${arrive}`}
       >
         {split ? (
           <>
@@ -100,7 +100,7 @@ export function CardStage({
       </p>
       <div
         id="stepMeta"
-        className={`mt-[5px] flex items-center gap-1.5 text-[11px] text-muted-foreground ${away} ${arrive}`}
+        className={`mt-[5px] flex items-center gap-1.5 text-xs text-muted-foreground ${away} ${arrive}`}
       >
         <span id="source" hidden={!step} className="flex">
           <StepSourceBadge source={step?.source ?? 'heuristic'} />

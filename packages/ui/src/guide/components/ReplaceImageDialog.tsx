@@ -43,8 +43,8 @@ export function ReplaceImageDialog({ open, onSelect, onCancel }: ReplaceImageDia
           }`}
         >
           <ImageUp size={26} className="text-accent" />
-          <span className="text-[13px] font-semibold text-foreground">{i18n.t('screenshotView.replaceDrop')}</span>
-          <span className="text-[11px] text-muted-foreground">{i18n.t('screenshotView.replaceFormats')}</span>
+          <span className="text-sm font-semibold text-foreground">{i18n.t('screenshotView.replaceDrop')}</span>
+          <span className="text-xs text-muted-foreground">{i18n.t('screenshotView.replaceFormats')}</span>
         </button>
         <div className="flex justify-end">
           <Button variant="outline" size="sm" onClick={onCancel}>

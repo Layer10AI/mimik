@@ -13,17 +13,17 @@ interface SettingsCardProps {
 
 export function SettingsCard({ icon: Icon, title, hint, action, className, children }: SettingsCardProps) {
   return (
-    <div className={cn('border border-border rounded-[10px] bg-card p-3.5 space-y-3', className)}>
+    <div className={cn('rounded-xl border border-border bg-card p-4 space-y-4', className)}>
       {title && (
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-3">
           {Icon && (
-            <div className="w-7 h-7 rounded-lg bg-secondary flex items-center justify-center shrink-0">
-              <Icon size={14} className="text-accent" />
+            <div className="size-9 rounded-lg bg-secondary flex items-center justify-center shrink-0">
+              <Icon size={18} strokeWidth={1.75} className="text-accent" />
             </div>
           )}
           <div className="min-w-0 flex-1">
-            <div className="text-xs font-bold text-foreground">{title}</div>
-            {hint && <div className="text-[11px] text-muted-foreground">{hint}</div>}
+            <div className="text-sm font-semibold text-foreground">{title}</div>
+            {hint && <div className="text-xs text-muted-foreground">{hint}</div>}
           </div>
           {action}
         </div>

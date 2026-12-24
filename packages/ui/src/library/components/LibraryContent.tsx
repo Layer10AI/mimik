@@ -42,6 +42,7 @@ export function LibraryContent({ category }: LibraryContentProps) {
     setGuides,
     updateGuide,
     setThumbnails,
+    setPreviews,
     setPlaces,
     sort,
     display,
@@ -57,6 +58,7 @@ export function LibraryContent({ category }: LibraryContentProps) {
     setGuides: s.setGuides,
     updateGuide: s.updateGuide,
     setThumbnails: s.setThumbnails,
+    setPreviews: s.setPreviews,
     setPlaces: s.setPlaces,
     sort: s.sort,
     display: s.display,
@@ -103,8 +105,9 @@ export function LibraryContent({ category }: LibraryContentProps) {
 
     const cards = await loadCardData(paged);
     setThumbnails(cards.thumbnails);
+    setPreviews(cards.previews);
     setPlaces(cards.places);
-  }, [category, sort, key, pageSize, setTotal, setPage, setCounts, setGuides, setThumbnails, setPlaces]);
+  }, [category, sort, key, pageSize, setTotal, setPage, setCounts, setGuides, setThumbnails, setPreviews, setPlaces]);
 
   useEffect(() => {
     loadGuides();
@@ -135,9 +138,10 @@ export function LibraryContent({ category }: LibraryContentProps) {
 
       const cards = await loadCardData(paged);
       setThumbnails(cards.thumbnails);
+      setPreviews(cards.previews);
       setPlaces(cards.places);
     },
-    [sort, key, pageSize, setPage, setGuides, setThumbnails, setPlaces],
+    [sort, key, pageSize, setPage, setGuides, setThumbnails, setPreviews, setPlaces],
   );
 
   const handleStar = async (e: React.MouseEvent, id: string) => {
@@ -212,7 +216,7 @@ export function LibraryContent({ category }: LibraryContentProps) {
     >
       {dragging && (
         <div className="absolute inset-0 z-20 flex items-center justify-center rounded-xl border-2 border-dashed border-accent bg-secondary/90 pointer-events-none">
-          <div className="flex items-center gap-2 text-[13px] font-semibold text-accent">
+          <div className="flex items-center gap-2 text-sm font-semibold text-accent">
             <Upload size={16} />
             {i18n.t('import.dropHere')}
           </div>
@@ -228,7 +232,7 @@ export function LibraryContent({ category }: LibraryContentProps) {
       ) : total === 0 ? (
         <div className="text-center py-20 flex flex-col items-center">
           <EmptyMascot category={category} />
-          <p className="text-lg font-medium text-foreground mt-4">{i18n.t(emptyConfig[category].titleKey as any)}</p>
+          <p className="text-lg font-semibold text-foreground mt-5">{i18n.t(emptyConfig[category].titleKey as any)}</p>
           <p className="text-sm text-muted-foreground mt-1">{i18n.t(emptyConfig[category].subKey as any)}</p>
         </div>
       ) : display === 'list' ? (
@@ -254,23 +258,23 @@ export function LibraryContent({ category }: LibraryContentProps) {
       )}
 
       {showPagination && (
-        <div className="sticky bottom-0 mt-auto flex items-center justify-center gap-3 pt-6 pb-2 bg-background">
+        <div className="sticky bottom-0 mt-auto flex items-center justify-center gap-3 bg-card pt-4 pb-2">
           <button
             onClick={() => applyPage(page - 1)}
             disabled={page === 0}
-            className="flex items-center justify-center w-8 h-8 rounded-lg border border-border bg-card text-muted-foreground hover:border-violet hover:text-purple transition-colors disabled:opacity-30 disabled:pointer-events-none"
+            className="flex items-center justify-center size-10 rounded-lg text-foreground hover:bg-secondary transition-colors disabled:opacity-30 disabled:pointer-events-none"
           >
-            <ChevronLeft size={15} />
+            <ChevronLeft size={18} />
           </button>
-          <span className="text-xs font-medium text-muted-foreground">
+          <span className="text-sm tabular-nums text-muted-foreground">
             {i18n.t('guide.pageOf', [String(page + 1), String(totalPages)])}
           </span>
           <button
             onClick={() => applyPage(page + 1)}
             disabled={page >= totalPages - 1}
-            className="flex items-center justify-center w-8 h-8 rounded-lg border border-border bg-card text-muted-foreground hover:border-violet hover:text-purple transition-colors disabled:opacity-30 disabled:pointer-events-none"
+            className="flex items-center justify-center size-10 rounded-lg text-foreground hover:bg-secondary transition-colors disabled:opacity-30 disabled:pointer-events-none"
           >
-            <ChevronRight size={15} />
+            <ChevronRight size={18} />
           </button>
         </div>
       )}

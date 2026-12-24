@@ -1,34 +1,69 @@
 @custom-variant dark (&:is(.dark *));
 
+:root,
+:host {
+  --mimik-background: #F5F6FB;
+  --mimik-foreground: #1E1B4B;
+  --mimik-card: #FFFFFF;
+  --mimik-primary-foreground: #FFFFFF;
+  --mimik-secondary: #E9ECFF;
+  --mimik-muted-foreground: #5C5E78;
+  --mimik-border: #E3E4EF;
+  --mimik-input: #8F91AB;
+  --mimik-violet: #818CF8;
+  --mimik-violet-light: #A78BFA;
+  --mimik-violet-dark: #3730A3;
+  --mimik-mascot: #4F46E5;
+  --mimik-lavender: #C7D2FE;
+}
+
+:root[data-brand="valuescout"],
+:host([data-brand="valuescout"]) {
+  --mimik-background: #F7F6F5;
+  --mimik-foreground: #2E2723;
+  --mimik-card: #FFFFFF;
+  --mimik-primary-foreground: #FFFFFF;
+  --mimik-secondary: #FBE9DF;
+  --mimik-muted-foreground: #6A615B;
+  --mimik-border: #E8E4E1;
+  --mimik-input: #958B84;
+  --mimik-violet: #D9804F;
+  --mimik-violet-light: #E0A07E;
+  --mimik-violet-dark: #8A3412;
+  --mimik-mascot: #B4461B;
+  --mimik-lavender: #F3CDB9;
+}
+
 @theme inline {
-  --color-background: #fafafc;
-  --color-foreground: #1E1B4B;
-  --color-card: #fff;
-  --color-card-foreground: #1E1B4B;
-  --color-popover: #fff;
-  --color-popover-foreground: #1E1B4B;
-  --color-primary: #1E1B4B;
-  --color-primary-foreground: #C7D2FE;
-  --color-secondary: #EEF2FF;
-  --color-secondary-foreground: #1E1B4B;
-  --color-muted: #EEF2FF;
-  --color-muted-foreground: #6B7280;
-  --color-accent: #1E1B4B;
-  --color-accent-foreground: #EEF2FF;
+  --color-background: var(--mimik-background);
+  --color-foreground: var(--mimik-foreground);
+  --color-card: var(--mimik-card);
+  --color-card-foreground: var(--mimik-foreground);
+  --color-popover: var(--mimik-card);
+  --color-popover-foreground: var(--mimik-foreground);
+  --color-primary: var(--mimik-foreground);
+  --color-primary-foreground: var(--mimik-primary-foreground);
+  --color-secondary: var(--mimik-secondary);
+  --color-secondary-foreground: var(--mimik-foreground);
+  --color-muted: var(--mimik-secondary);
+  --color-muted-foreground: var(--mimik-muted-foreground);
+  --color-accent: var(--mimik-foreground);
+  --color-accent-foreground: var(--mimik-secondary);
+  --color-border: var(--mimik-border);
+  --color-input: var(--mimik-input);
+  --color-ring: var(--mimik-foreground);
+  --color-violet: var(--mimik-violet);
+  --color-violet-light: var(--mimik-violet-light);
+  --color-violet-dark: var(--mimik-violet-dark);
+  --color-violet-mid: var(--mimik-violet-dark);
+  --color-mascot: var(--mimik-mascot);
+  --color-lavender: var(--mimik-lavender);
+  --color-purple: var(--mimik-foreground);
+  --color-deep: var(--mimik-foreground);
   --color-destructive: #DC2626;
   --color-destructive-foreground: #fff;
-  --color-border: #C7D2FE;
-  --color-input: #C7D2FE;
-  --color-ring: #1E1B4B;
+  --color-success: #047857;
   --radius: 0.5rem;
-
-  --color-violet: #818CF8;
-  --color-violet-light: #A78BFA;
-  --color-violet-dark: #3730A3;
-  --color-violet-mid: #3730A3;
-  --color-mascot: #4F46E5;
-  --color-lavender: #C7D2FE;
-  --color-purple: #1E1B4B;
-  --color-deep: #1E1B4B;
-  --color-success: #059669;
+  --shadow-card: 0 0 0 1px rgb(0 0 0 / 0.07), 0 12px 32px -18px rgb(0 0 0 / 0.22);
+  --shadow-frame: 0 0 0 1px rgb(0 0 0 / 0.1);
 }

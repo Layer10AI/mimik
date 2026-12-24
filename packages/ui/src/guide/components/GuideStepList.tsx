@@ -67,7 +67,10 @@ export function GuideStepList({
 
   useEffect(() => {
     if (scrollToStepId) {
-      stepRefs.current.get(scrollToStepId)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      stepRefs.current.get(scrollToStepId)?.scrollIntoView({
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        block: 'start',
+      });
     }
   }, [scrollToStepId]);
 
@@ -81,7 +84,7 @@ export function GuideStepList({
           }
         }
       },
-      { threshold: 0.5 },
+      { rootMargin: '-20% 0px -70% 0px' },
     );
     for (const el of stepRefs.current.values()) observer.observe(el);
     return () => observer.disconnect();
@@ -169,7 +172,7 @@ export function GuideStepList({
   }
 
   return (
-    <div className="space-y-6">
+    <div className={readOnly ? 'space-y-12' : 'space-y-6'}>
       {!readOnly && (
         <InsertBlockMenu onInsert={(blockType) => handleInsertBlock(0, blockType)} onRecord={recordAt?.(0)} />
       )}
@@ -181,6 +184,7 @@ export function GuideStepList({
             else stepRefs.current.delete(step.id);
           }}
           data-step-id={step.id}
+          className="scroll-mt-24"
         >
           {dragOverIndex === idx && dragIndex !== null && dragIndex !== idx && (
             <div className="h-1 bg-accent rounded-full mx-4 mb-2" />
@@ -193,7 +197,7 @@ export function GuideStepList({
                 onChange={() => {}}
                 onClick={(e) => toggleSelected(idx, e.shiftKey)}
                 aria-label={i18n.t('editor.selectStep')}
-                className="mt-3 shrink-0 w-4 h-4 accent-accent"
+                className="mt-2.5 shrink-0 size-4 accent-accent"
               />
             )}
             <div className="flex-1 min-w-0">
@@ -233,8 +237,8 @@ export function GuideStepList({
         </div>
       ))}
       {selected.size > 0 && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 flex items-center gap-3 rounded-full border border-border bg-card px-4 py-2 shadow-lg">
-          <span className="text-[12px] font-medium text-foreground">
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 flex items-center gap-3 rounded-2xl border border-border bg-card py-2 pr-2 pl-4 shadow-xl">
+          <span className="text-sm font-medium tabular-nums text-foreground">
             {i18n.t('editor.selectedCount', [String(selected.size)])}
           </span>
           <Button variant="ghost" size="sm" onClick={() => setSelected(new Set())}>

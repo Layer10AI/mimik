@@ -55,7 +55,7 @@ export function MakeItYoursStep({ onNext, onBack, extraRows }: MakeItYoursStepPr
                 variant="outline"
                 size="sm"
                 onClick={() => logoInput.current?.click()}
-                className="mt-2 rounded-lg text-[12px] font-semibold"
+                className="mt-2 rounded-lg text-xs font-semibold"
               >
                 <Upload size={14} />
                 {i18n.t(branding.brandLogo ? 'settings.replaceLogo' : 'settings.uploadLogo')}

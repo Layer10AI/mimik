@@ -50,10 +50,10 @@ export function SearchResults({ guides, thumbnails, places, query, selected, onS
               )}
             </div>
             <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <p className="truncate text-[13.5px] font-semibold text-foreground">
+              <p className="truncate text-sm font-semibold text-foreground">
                 <MatchText text={guide.title || i18n.t('guide.untitled')} query={query} />
               </p>
-              <p className="flex min-w-0 items-center gap-1.5 text-[11.5px] text-muted-foreground">
+              <p className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
                 {place && (
                   <>
                     <FaviconImg domain={place.name} size={14} letterOnly={place.kind === 'app'} appId={place.id} />

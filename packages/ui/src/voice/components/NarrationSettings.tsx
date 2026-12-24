@@ -47,7 +47,7 @@ export function NarrationSettings({
   return (
     <SettingsCard icon={Mic} title={i18n.t('settings.voiceNarration')} hint={i18n.t('settings.voiceNarrationHint')}>
       <div>
-        <label className="block text-[11px] font-semibold text-foreground mb-1">{i18n.t('settings.provider')}</label>
+        <label className="block text-xs font-semibold text-foreground mb-1">{i18n.t('settings.provider')}</label>
         <ProviderSelect
           value={provider}
           onChange={(next) => {

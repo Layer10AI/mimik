@@ -112,7 +112,7 @@ export function App() {
             onCaptureMore={(insert) => setSheet({ insert })}
           />
         ) : (
-          <main className="flex-1 flex flex-col py-8 px-6">
+          <main className="flex-1 flex flex-col px-8 pt-2 pb-6">
             <LibraryContent category={route.category} />
           </main>
         )}

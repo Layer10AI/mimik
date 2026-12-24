@@ -119,19 +119,19 @@ export function TranscriptPanel({
         >
           <X size={14} />
         </button>
-        <span className="text-[13px] font-semibold text-foreground">{i18n.t('transcript.title')}</span>
+        <span className="text-sm font-semibold text-foreground">{i18n.t('transcript.title')}</span>
       </div>
 
       {error && (
-        <p role="alert" className="text-[11px] text-destructive py-2">
+        <p role="alert" className="text-xs text-destructive py-2">
           {error}
         </p>
       )}
 
       {loading ? (
-        <p className="text-[11px] text-muted-foreground py-2">{i18n.t('common.loading')}</p>
+        <p className="text-xs text-muted-foreground py-2">{i18n.t('common.loading')}</p>
       ) : lines.length === 0 ? (
-        <p className="text-[11px] text-muted-foreground py-2">{i18n.t('transcript.empty')}</p>
+        <p className="text-xs text-muted-foreground py-2">{i18n.t('transcript.empty')}</p>
       ) : (
         <>
           <div className="flex items-center gap-1 pb-1">
@@ -153,10 +153,10 @@ export function TranscriptPanel({
             </button>
           </div>
 
-          <p className="text-[10px] leading-snug text-muted-foreground pb-1">{i18n.t('transcript.privacyNote')}</p>
+          <p className="text-xs leading-snug text-muted-foreground pb-1">{i18n.t('transcript.privacyNote')}</p>
 
           {readOnly && unused > 0 && (
-            <p className="text-[10px] leading-snug text-accent pb-1">{i18n.t('transcript.readOnlyHint')}</p>
+            <p className="text-xs leading-snug text-accent pb-1">{i18n.t('transcript.readOnlyHint')}</p>
           )}
 
           <ul className="flex flex-col gap-2 overflow-y-auto pr-1">
@@ -167,19 +167,19 @@ export function TranscriptPanel({
               return (
                 <li key={`${line.atMs}-${index}`} className="flex flex-col gap-0.5">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[10px] font-semibold tabular-nums text-muted-foreground">
+                    <span className="text-xs font-semibold tabular-nums text-muted-foreground">
                       {formatOffset(line.offsetSeconds)}
                     </span>
                     {number ? (
                       <button
                         type="button"
                         onClick={() => line.stepId && scrollToStep(line.stepId)}
-                        className="text-[9px] font-bold uppercase tracking-wide rounded px-1 py-[2px] bg-success/10 text-success"
+                        className="text-xs font-bold uppercase tracking-wide rounded px-1 py-[2px] bg-success/10 text-success"
                       >
                         {i18n.t('transcript.usedInStep', [String(number)])}
                       </button>
                     ) : (
-                      <span className="text-[9px] font-bold uppercase tracking-wide rounded px-1 py-[2px] border border-border text-muted-foreground">
+                      <span className="text-xs font-bold uppercase tracking-wide rounded px-1 py-[2px] border border-border text-muted-foreground">
                         {line.rejectReason ? i18n.t('transcript.filteredOut') : i18n.t('transcript.notUsed')}
                       </span>
                     )}
@@ -199,18 +199,18 @@ export function TranscriptPanel({
                       </Tooltip>
                     )}
                   </div>
-                  <p className="text-[11px] leading-snug text-foreground">{line.text}</p>
+                  <p className="text-xs leading-snug text-foreground">{line.text}</p>
                 </li>
               );
             })}
           </ul>
 
           <div className="flex items-center gap-1 pt-2 mt-auto">
-            <Button size="sm" variant="ghost" onClick={() => void handleCopyAll()} className="h-7 px-2 text-[11px]">
+            <Button size="sm" variant="ghost" onClick={() => void handleCopyAll()} className="h-7 px-2 text-xs">
               {copied ? <Check size={12} className="text-success" /> : <Copy size={12} />}
               {i18n.t('transcript.copyAll')}
             </Button>
-            <Button size="sm" variant="ghost" onClick={handleDownload} className="h-7 px-2 text-[11px]">
+            <Button size="sm" variant="ghost" onClick={handleDownload} className="h-7 px-2 text-xs">
               <Download size={12} />
               {i18n.t('transcript.download')}
             </Button>

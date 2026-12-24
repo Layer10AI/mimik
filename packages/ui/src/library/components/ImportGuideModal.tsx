@@ -92,7 +92,7 @@ export function ImportGuideModal({ file, onClose, onImported }: ImportGuideModal
     <Dialog open={file !== null} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="sm:max-w-[460px]">
         <DialogHeader>
-          <DialogTitle className="text-[15px] font-bold flex items-center gap-2">
+          <DialogTitle className="text-sm font-bold flex items-center gap-2">
             <Package size={16} className="text-accent" />
             {i18n.t('import.title')}
           </DialogTitle>
@@ -102,10 +102,10 @@ export function ImportGuideModal({ file, onClose, onImported }: ImportGuideModal
         {error ? (
           <div className="flex items-start gap-2.5 rounded-lg border border-border bg-secondary/50 px-3.5 py-3">
             <FileWarning size={16} className="text-muted-foreground shrink-0 mt-0.5" />
-            <p className="text-[13px] text-foreground leading-snug">{error}</p>
+            <p className="text-sm text-foreground leading-snug">{error}</p>
           </div>
         ) : !manifest ? (
-          <div className="flex items-center gap-2 py-6 justify-center text-[13px] text-muted-foreground">
+          <div className="flex items-center gap-2 py-6 justify-center text-sm text-muted-foreground">
             <Loader2 size={14} className="animate-spin" />
             {i18n.t('import.reading')}
           </div>
@@ -120,8 +120,8 @@ export function ImportGuideModal({ file, onClose, onImported }: ImportGuideModal
             )}
 
             <div>
-              <div className="text-[15px] font-semibold text-foreground leading-snug">{manifest.guide.title}</div>
-              <div className="text-[12px] text-muted-foreground mt-0.5">
+              <div className="text-sm font-semibold text-foreground leading-snug">{manifest.guide.title}</div>
+              <div className="text-xs text-muted-foreground mt-0.5">
                 {stepCount === 1
                   ? i18n.t('guide.stepCount', [String(stepCount)])
                   : i18n.t('guide.stepCountPlural', [String(stepCount)])}
@@ -132,7 +132,7 @@ export function ImportGuideModal({ file, onClose, onImported }: ImportGuideModal
             {manifest.sourceDomain && (
               <div className="flex items-start gap-2.5 rounded-lg border border-border bg-secondary/50 px-3.5 py-2.5">
                 <AlertTriangle size={14} className="text-accent shrink-0 mt-0.5" />
-                <p className="text-[12px] text-muted-foreground leading-snug">
+                <p className="text-xs text-muted-foreground leading-snug">
                   {i18n.t('import.guideMeHint', [manifest.sourceDomain])}
                 </p>
               </div>
@@ -141,7 +141,7 @@ export function ImportGuideModal({ file, onClose, onImported }: ImportGuideModal
             {notes.length > 0 && (
               <ul className="space-y-1 pl-1">
                 {notes.map((note) => (
-                  <li key={note} className="text-[11.5px] text-muted-foreground leading-snug">
+                  <li key={note} className="text-xs text-muted-foreground leading-snug">
                     · {note}
                   </li>
                 ))}

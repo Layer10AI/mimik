@@ -2,10 +2,10 @@ import type { ReactNode } from 'react';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../components/ui/tooltip';
 
 const TONES = {
-  default: 'bg-secondary text-foreground hover:bg-lavender',
+  default: 'text-muted-foreground hover:bg-secondary hover:text-foreground',
   on: 'bg-primary text-primary-foreground hover:bg-primary/90',
-  danger: 'bg-secondary text-foreground hover:bg-destructive/10 hover:text-destructive',
-  locked: 'bg-secondary text-muted-foreground/60 cursor-default',
+  danger: 'text-muted-foreground hover:bg-destructive/10 hover:text-destructive',
+  locked: 'text-muted-foreground/60 cursor-default',
 } as const;
 
 interface RecordingIconButtonProps {
@@ -40,7 +40,7 @@ export function RecordingIconButton({
             aria-disabled={locked || undefined}
             disabled={disabled}
             onClick={locked ? undefined : onClick}
-            className={`flex size-9 shrink-0 items-center justify-center rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:size-[17px] ${TONES[tone]}`}
+            className={`flex size-10 shrink-0 items-center justify-center rounded-xl transition-colors disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:size-[18px] ${TONES[tone]}`}
           >
             {children}
           </button>

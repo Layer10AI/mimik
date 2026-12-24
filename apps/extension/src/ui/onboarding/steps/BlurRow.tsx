@@ -59,7 +59,7 @@ export function BlurRow() {
               type="button"
               aria-pressed={presets[key]}
               onClick={() => save({ ...presets, [key]: !presets[key] })}
-              className={`rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+              className={`rounded-full px-2.5 py-1 text-xs font-semibold transition-colors ${
                 presets[key] ? 'bg-primary text-primary-foreground' : 'bg-secondary text-foreground hover:bg-lavender'
               }`}
             >

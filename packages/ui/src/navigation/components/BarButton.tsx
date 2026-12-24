@@ -7,7 +7,7 @@ type BarButtonProps = ComponentProps<typeof Button> & { icon: ReactNode; label: 
 export function BarButton({ icon, label, iconOnly, className, ...props }: BarButtonProps) {
   if (!iconOnly) {
     return (
-      <Button size="sm" className={className} {...props}>
+      <Button className={className} {...props}>
         {icon}
         {label}
       </Button>
@@ -17,7 +17,7 @@ export function BarButton({ icon, label, iconOnly, className, ...props }: BarBut
     <TooltipProvider>
       <Tooltip>
         <TooltipTrigger asChild>
-          <Button size="sm" aria-label={label} className={`${className ?? ''} w-8 px-0`} {...props}>
+          <Button aria-label={label} className={`${className ?? ''} w-10 px-0`} {...props}>
             {icon}
           </Button>
         </TooltipTrigger>

@@ -30,6 +30,7 @@ import type { Rect } from '@/core/rect';
 import type { Ctx } from '@/core/screenshot/draw';
 import { drawRoundedRect, TARGET_RADIUS, TARGET_STROKE } from '@/core/screenshot/draw';
 import { clamp, resolveFrameViewport, resolveTarget } from '@/core/screenshot/geometry';
+import { loadDrawingFonts } from '@/core/screenshot/load-drawing-fonts';
 import { renderScreenshot } from '@/core/screenshot/render';
 
 const KEY_FRAME_INTERVAL_SEC = 2;
@@ -756,6 +757,7 @@ export async function composeGuideFrames(
   controls: { onProgress?: (done: number, total: number) => void; signal?: AbortSignal } = {},
   fps = FPS,
 ): Promise<void> {
+  await loadDrawingFonts();
   const overlap = overlapFrames(fps);
   const timeline = options.timeline ?? uniformTimeline(frames.length);
   const spans = stepSpans(timeline, frames.length, fps);

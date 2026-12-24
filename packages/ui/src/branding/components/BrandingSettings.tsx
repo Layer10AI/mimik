@@ -48,7 +48,7 @@ export function BrandingSettings({ onChange }: { onChange?: (patch: Record<strin
         hint={i18n.t('settings.logoAndFooterHint')}
       >
         <div>
-          <label className="block text-[11px] font-semibold text-foreground mb-1">{i18n.t('settings.brandLogo')}</label>
+          <label className="block text-xs font-semibold text-foreground mb-1">{i18n.t('settings.brandLogo')}</label>
           <input
             ref={logoInputRef}
             type="file"
@@ -67,7 +67,7 @@ export function BrandingSettings({ onChange }: { onChange?: (patch: Record<strin
             <button
               type="button"
               onClick={() => logoInputRef.current?.click()}
-              className="border border-border rounded-lg px-2.5 py-1.5 text-[11px] font-medium text-foreground hover:border-accent transition-colors"
+              className="border border-border rounded-lg px-2.5 py-1.5 text-xs font-medium text-foreground hover:border-accent transition-colors"
             >
               {brandLogo ? i18n.t('settings.replaceLogo') : i18n.t('settings.uploadLogo')}
             </button>
@@ -84,14 +84,12 @@ export function BrandingSettings({ onChange }: { onChange?: (patch: Record<strin
         </div>
 
         <div>
-          <label className="block text-[11px] font-semibold text-foreground mb-1">
-            {i18n.t('settings.footerLine')}
-          </label>
+          <label className="block text-xs font-semibold text-foreground mb-1">{i18n.t('settings.footerLine')}</label>
           <Input
             value={brandFooter}
             onChange={(e) => setBrandFooter(e.target.value)}
             placeholder={i18n.t('settings.footerLinePlaceholder')}
-            className="h-8 text-[13px] rounded-lg border-border"
+            className="h-8 text-sm rounded-lg border-border"
           />
           <div className="flex flex-wrap gap-1.5 mt-2">
             {footerPresets().map((preset) => (
@@ -99,7 +97,7 @@ export function BrandingSettings({ onChange }: { onChange?: (patch: Record<strin
                 key={preset}
                 type="button"
                 onClick={() => setBrandFooter(preset)}
-                className={`px-2 py-1 rounded-md border text-[10px] transition-colors ${
+                className={`px-2 py-1 rounded-md border text-xs transition-colors ${
                   brandFooter === preset
                     ? 'border-accent text-accent'
                     : 'border-border text-muted-foreground hover:border-accent hover:text-foreground'
@@ -112,7 +110,7 @@ export function BrandingSettings({ onChange }: { onChange?: (patch: Record<strin
         </div>
 
         <div className="flex items-center justify-between gap-3 pt-1">
-          <div className="text-[11px] font-semibold text-foreground">{i18n.t('settings.attribution')}</div>
+          <div className="text-xs font-semibold text-foreground">{i18n.t('settings.attribution')}</div>
           <Switch checked={brandAttribution} label={i18n.t('settings.attribution')} onChange={toggleAttribution} />
         </div>
       </SettingsCard>

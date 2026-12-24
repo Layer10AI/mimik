@@ -10,6 +10,8 @@ export interface LibrarySlice {
   updateGuide: (id: string, patch: Partial<Guide>) => void;
   thumbnails: Map<string, Screenshot>;
   setThumbnails: (thumbnails: Map<string, Screenshot>) => void;
+  previews: Map<string, Screenshot[]>;
+  setPreviews: (previews: Map<string, Screenshot[]>) => void;
   places: Map<string, GuidePlace>;
   setPlaces: (places: Map<string, GuidePlace>) => void;
   sort: SortKey;
@@ -33,6 +35,8 @@ export const createLibrarySlice: StateCreator<LibrarySlice, [], [], LibrarySlice
   updateGuide: (id, patch) => set((s) => ({ guides: s.guides.map((g) => (g.id === id ? { ...g, ...patch } : g)) })),
   thumbnails: new Map(),
   setThumbnails: (thumbnails) => set({ thumbnails }),
+  previews: new Map(),
+  setPreviews: (previews) => set({ previews }),
   places: new Map(),
   setPlaces: (places) => set({ places }),
   sort: 'recent',

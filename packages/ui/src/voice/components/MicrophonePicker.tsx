@@ -155,17 +155,14 @@ export function MicrophonePicker({
   return (
     <div>
       <div className="flex items-center justify-between gap-2 mb-1">
-        <label
-          htmlFor={state === 'ready' ? triggerId : undefined}
-          className="text-[11px] font-semibold text-foreground"
-        >
+        <label htmlFor={state === 'ready' ? triggerId : undefined} className="text-xs font-semibold text-foreground">
           {i18n.t('settings.microphone')}
         </label>
         {!live && !disabled && <StatusBadge status={status} />}
       </div>
 
       {state === 'no-devices' && !blocked && (
-        <p className="text-[10px] text-muted-foreground leading-relaxed">{i18n.t('settings.microphoneNone')}</p>
+        <p className="text-xs text-muted-foreground leading-relaxed">{i18n.t('settings.microphoneNone')}</p>
       )}
 
       {live && needsAccess && (
@@ -182,26 +179,24 @@ export function MicrophonePicker({
       {!live && needsAccess && (
         <div className="space-y-2">
           {!blocked && (
-            <p className="text-[10px] text-muted-foreground leading-relaxed">
-              {i18n.t('settings.microphoneNeedsAccess')}
-            </p>
+            <p className="text-xs text-muted-foreground leading-relaxed">{i18n.t('settings.microphoneNeedsAccess')}</p>
           )}
           <Button
             variant="outline"
             size="sm"
             onClick={() => void requestAccess()}
-            className="w-full rounded-lg bg-card text-[11px] font-semibold"
+            className="w-full rounded-lg bg-card text-xs font-semibold"
           >
             <Mic size={12} />
             {i18n.t(blocked ? 'micPermission.retry' : 'settings.microphoneGrantAccess')}
           </Button>
           {blocked && (
             <details className="group">
-              <summary className="flex items-center gap-1 text-[10px] font-semibold text-accent cursor-pointer list-none">
+              <summary className="flex items-center gap-1 text-xs font-semibold text-accent cursor-pointer list-none">
                 <ChevronRight size={10} className="transition-transform group-open:rotate-90" />
                 {i18n.t('settings.microphoneUnblockHow')}
               </summary>
-              <p className="mt-1.5 text-[10px] text-muted-foreground leading-relaxed">
+              <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">
                 {i18n.t('settings.microphoneBlocked')}
               </p>
             </details>
@@ -236,7 +231,7 @@ export function MicrophonePicker({
           </Select>
 
           {missing && (
-            <p className="flex items-start gap-1.5 text-[10px] text-destructive leading-relaxed">
+            <p className="flex items-start gap-1.5 text-xs text-destructive leading-relaxed">
               <TriangleAlert size={11} className="shrink-0 mt-0.5" />
               <span>{i18n.t('settings.microphoneMissing')}</span>
             </p>
@@ -247,7 +242,7 @@ export function MicrophonePicker({
               variant="outline"
               size="sm"
               onClick={() => (testing ? stopTest() : void startTest())}
-              className="w-full rounded-lg bg-card text-[11px] font-semibold"
+              className="w-full rounded-lg bg-card text-xs font-semibold"
             >
               {testing ? <Square size={11} /> : <Mic size={11} />}
               {i18n.t(testing ? 'settings.microphoneTestStop' : 'settings.microphoneTest')}
@@ -262,14 +257,14 @@ export function MicrophonePicker({
                   style={{ width: `${Math.round(level * 100)}%` }}
                 />
               </div>
-              <p aria-live="polite" className="text-[10px] text-muted-foreground">
+              <p aria-live="polite" className="text-xs text-muted-foreground">
                 {i18n.t(level > SPEAKING_LEVEL ? 'voice.micHearing' : 'voice.micQuiet')}
               </p>
             </div>
           )}
 
           {testFailed && (
-            <p className="text-[10px] text-destructive leading-relaxed">{i18n.t('settings.microphoneTestFailed')}</p>
+            <p className="text-xs text-destructive leading-relaxed">{i18n.t('settings.microphoneTestFailed')}</p>
           )}
         </div>
       )}

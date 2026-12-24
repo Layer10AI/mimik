@@ -1,5 +1,5 @@
+import { valuescoutStoreBuild } from '@mimik/core/store-build';
 import { ScoutMascot } from '../../common/components/ScoutMascot';
-import { valuescoutStoreBuild } from '../../common/lib/store-build';
 
 export function MimikEyes() {
   if (valuescoutStoreBuild) {

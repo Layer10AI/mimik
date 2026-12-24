@@ -1,4 +1,13 @@
+import { ScoutMascot } from '@mimik/ui';
+import { valuescoutStoreBuild } from '@/core/store-build';
+
 export function CoolMascot() {
+  if (valuescoutStoreBuild)
+    return (
+      <div className="mb-6">
+        <ScoutMascot size={96} />
+      </div>
+    );
   return (
     <svg width="120" height="100" viewBox="20 50 160 120" className="mb-6">
       <rect x="30" y="95" width="140" height="68" rx="8" fill="#1E1B4B" />

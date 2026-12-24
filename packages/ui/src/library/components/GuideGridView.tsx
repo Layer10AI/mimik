@@ -29,78 +29,107 @@ export function GuideGridView({
   onPermanentDelete,
   onDuplicate,
 }: GuideGridViewProps) {
-  const { guides, thumbnails, places } = useFullview((s) => ({
+  const { guides, thumbnails, previews, places } = useFullview((s) => ({
     guides: s.guides,
     thumbnails: s.thumbnails,
+    previews: s.previews,
     places: s.places,
   }));
 
   return (
-    <div className="grid gap-[18px]" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
+    <div className="grid gap-x-6 gap-y-7" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
       {guides.map((guide) => {
         const thumb = thumbnails.get(guide.id);
+        const following = previews.get(guide.id) ?? [];
         const place = places.get(guide.id);
         return (
           <div
             key={guide.id}
             onClick={() => navigate({ page: 'guide', guideId: guide.id })}
-            className="group rounded-xl bg-card cursor-pointer hover:shadow-md transition-shadow border border-border relative"
+            className="group relative flex cursor-pointer flex-col gap-3"
           >
             <div
-              className={`relative overflow-hidden rounded-t-xl border-b border-secondary flex items-center ${thumbHeight === null ? 'aspect-video' : ''}`}
-              style={thumbHeight === null ? undefined : { height: thumbHeight }}
+              className={`relative grid gap-[3px] overflow-hidden rounded-xl bg-border shadow-frame transition-shadow group-hover:shadow-card ${thumbHeight === null ? 'aspect-video' : ''}`}
+              style={{
+                height: thumbHeight ?? undefined,
+                gridTemplateColumns: following.length > 0 ? 'minmax(0, 3fr) minmax(0, 1fr)' : 'minmax(0, 1fr)',
+              }}
             >
               {thumb ? (
                 <ScreenshotView
                   screenshot={thumb}
-                  alt={guide.title}
+                  alt=""
                   crop
                   cache
                   cover
-                  className="!rounded-none !border-0 w-full"
+                  className="min-h-0 !rounded-none !border-0"
                   readOnly
                 />
               ) : (
                 <MimikEyes />
               )}
+              {following.length > 0 && (
+                <div className="grid min-h-0 auto-rows-fr gap-[3px]">
+                  {following.map((screenshot) => (
+                    <ScreenshotView
+                      key={screenshot.id}
+                      screenshot={screenshot}
+                      alt=""
+                      crop
+                      cache
+                      cover
+                      className="min-h-0 !rounded-none !border-0"
+                      readOnly
+                    />
+                  ))}
+                </div>
+              )}
               {guide.starred && (
-                <span className="absolute right-2 top-2 flex items-center justify-center w-[26px] h-[26px] rounded-lg bg-card/90 shadow-sm text-foreground">
-                  <Star size={13} fill="currentColor" />
+                <span className="absolute top-2 left-2 z-10 flex size-7 items-center justify-center rounded-lg bg-card text-foreground shadow-sm">
+                  <Star size={14} fill="currentColor" />
                 </span>
               )}
             </div>
-            <div className="px-3.5 pt-3 pb-3.5 flex flex-col gap-1.5">
-              <span className="flex items-center gap-1.5 min-w-0 h-4 text-[11.5px] text-muted-foreground">
-                {place ? (
-                  <>
-                    <FaviconImg domain={place.name} size={16} letterOnly={place.kind === 'app'} appId={place.id} />
-                    <span className="truncate">{place.name}</span>
-                  </>
-                ) : (
-                  <span>&mdash;</span>
-                )}
-              </span>
-              <div className="flex items-start gap-2">
-                <p className="flex-1 min-w-0 min-h-10 text-sm font-semibold leading-5 text-foreground line-clamp-2">
+            <div className="flex items-start gap-1">
+              <div className="min-w-0 flex-1">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    navigate({ page: 'guide', guideId: guide.id });
+                  }}
+                  className="block w-full truncate text-left text-base font-semibold text-foreground"
+                  title={guide.title}
+                >
                   {guide.title}
+                </button>
+                <p className="mt-0.5 flex h-5 min-w-0 items-center gap-1.5 text-sm text-muted-foreground">
+                  {place && (
+                    <>
+                      <FaviconImg domain={place.name} size={16} letterOnly={place.kind === 'app'} appId={place.id} />
+                      <span className="truncate">{place.name}</span>
+                    </>
+                  )}
                 </p>
-                <CardMenu
-                  guideId={guide.id}
-                  starred={guide.starred}
-                  category={category}
-                  onStar={onStar}
-                  onTrash={onTrash}
-                  onRestore={onRestore}
-                  onPermanentDelete={onPermanentDelete}
-                  onDuplicate={onDuplicate}
-                />
+                <p className="mt-0.5 flex gap-3 text-sm tabular-nums text-muted-foreground">
+                  <span>
+                    {guide.stepIds.length !== 1
+                      ? i18n.t('guide.stepCountPlural', [String(guide.stepIds.length)])
+                      : i18n.t('guide.stepCount', [String(guide.stepIds.length)])}
+                  </span>
+                  <span className="truncate">{formatDate(guide.updatedAt)}</span>
+                </p>
               </div>
-              <p className="text-xs text-muted-foreground">
-                {guide.stepIds.length !== 1
-                  ? i18n.t('guide.stepCountPlural', [String(guide.stepIds.length)])
-                  : i18n.t('guide.stepCount', [String(guide.stepIds.length)])}{' '}
-                &middot; {formatDate(guide.updatedAt)}
-              </p>
+              <CardMenu
+                guideId={guide.id}
+                starred={guide.starred}
+                category={category}
+                onStar={onStar}
+                onTrash={onTrash}
+                onRestore={onRestore}
+                onPermanentDelete={onPermanentDelete}
+                onDuplicate={onDuplicate}
+              />
             </div>
           </div>
         );

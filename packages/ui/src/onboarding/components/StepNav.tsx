@@ -15,7 +15,7 @@ export function StepNav({ onNext, onBack, nextLabel }: StepNavProps) {
           {i18n.t('common.back')}
         </Button>
       )}
-      <Button onClick={onNext} className="h-11 rounded-xl px-7 text-[14px] font-semibold">
+      <Button onClick={onNext} className="h-11 rounded-xl px-7 text-sm font-semibold">
         {nextLabel ?? i18n.t('common.continue')}
       </Button>
     </div>

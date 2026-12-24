@@ -27,7 +27,7 @@ export function CardFoot({ state, hidden, starting, busy }: CardFootProps) {
           id="primary"
           disabled={starting}
           onClick={() => command('start')}
-          className="h-9 min-w-0 flex-1 rounded-full text-[13px] font-semibold"
+          className="h-11 min-w-0 flex-1 rounded-xl"
         >
           <Video size={16} />
           <span className="truncate">{i18n.t('desktop.startButton')}</span>

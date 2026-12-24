@@ -23,7 +23,7 @@ export function CardHead({ label, count, recording, paused, collapsed, mode, onC
   return (
     <div
       id="head"
-      className={`flex items-center gap-2 text-[12.5px] whitespace-nowrap [-webkit-app-region:drag] ${
+      className={`flex items-center gap-2 text-xs whitespace-nowrap [-webkit-app-region:drag] ${
         collapsed ? 'py-2 pr-2 pl-3.5' : 'border-b border-secondary py-2.5 pr-2.5 pl-3.5'
       }`}
     >
@@ -34,14 +34,14 @@ export function CardHead({ label, count, recording, paused, collapsed, mode, onC
       <span
         id="counter"
         hidden={!paused}
-        className={`text-[11.5px] font-medium tabular-nums ${collapsed ? 'text-lavender' : 'text-muted-foreground'}`}
+        className={`text-xs font-medium tabular-nums ${collapsed ? 'text-lavender' : 'text-muted-foreground'}`}
       >
         {i18n.t(count === 1 ? 'guide.stepCount' : 'guide.stepCountPlural', counted)}
       </span>
       <span
         id="badge"
         hidden={paused || collapsed}
-        className="flex items-center gap-[5px] rounded-full bg-secondary px-[9px] py-[3px] text-[11px] font-semibold text-accent"
+        className="flex items-center gap-[5px] rounded-full bg-secondary px-[9px] py-[3px] text-xs font-semibold text-accent"
       >
         <shown.Icon size={12} />
         {i18n.t(shown.label)}

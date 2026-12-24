@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { applyBrand } from '@/core/apply-brand';
 import { createOverlayRoot } from '@/core/capture/dom/overlay-root';
 import css from './page-ui.css?inline';
 import { withPropertyFallbacks } from './with-property-fallbacks';
@@ -11,6 +12,7 @@ export interface PageUi {
 
 export function mountInPage(tag?: string): PageUi {
   const { host, shadow } = createOverlayRoot(withPropertyFallbacks(css), tag);
+  applyBrand(host);
   const container = document.createElement('div');
   shadow.appendChild(container);
   document.documentElement.appendChild(host);

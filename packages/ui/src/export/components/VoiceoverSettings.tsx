@@ -25,7 +25,7 @@ export function VoiceoverSettings({ keys, listVoices, onOpenKeys, onChange }: Vo
   return (
     <SettingsCard icon={AudioLines} title={i18n.t('settings.voiceover')} hint={i18n.t('settings.voiceoverHint')}>
       <div>
-        <label className="block text-[11px] font-semibold text-foreground mb-1">{i18n.t('settings.provider')}</label>
+        <label className="block text-xs font-semibold text-foreground mb-1">{i18n.t('settings.provider')}</label>
         <ProviderSelect
           value={voiceover.provider}
           onChange={voiceover.setProvider}
@@ -46,7 +46,7 @@ export function VoiceoverSettings({ keys, listVoices, onOpenKeys, onChange }: Vo
       </div>
 
       <div>
-        <label className="block text-[11px] font-semibold text-foreground mb-1">{i18n.t('settings.voice')}</label>
+        <label className="block text-xs font-semibold text-foreground mb-1">{i18n.t('settings.voice')}</label>
         <Select value={voiceover.voiceId} onValueChange={voiceover.setVoiceId}>
           <SelectTrigger className="h-8">
             <SelectValue />
@@ -62,7 +62,7 @@ export function VoiceoverSettings({ keys, listVoices, onOpenKeys, onChange }: Vo
       </div>
 
       <div>
-        <label className="block text-[11px] font-semibold text-foreground mb-1">{i18n.t('settings.model')}</label>
+        <label className="block text-xs font-semibold text-foreground mb-1">{i18n.t('settings.model')}</label>
         <Select value={voiceover.modelId} onValueChange={voiceover.setModelId}>
           <SelectTrigger className="h-8">
             <SelectValue />
