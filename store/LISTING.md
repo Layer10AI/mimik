@@ -20,7 +20,9 @@ What it never does:
 - In a ValueScout interview, it never records what you type into fields. Steps name the field, not its contents.
 - It doesn't record the interview page itself.
 - It sends nothing anywhere unless you start a recording from your ValueScout interview.
-  The one exception is an optional feature, such as voice narration or AI step descriptions, that you switch on yourself with your own API key: its text or audio goes to the provider you chose.
+  There are two exceptions:
+  - To show a site's icon next to a guide, it asks Google's icon service, which receives the site's name.
+  - An optional feature, such as voice narration or AI step descriptions, that you switch on yourself with your own API key: its text or audio goes to the provider you chose.
 
 Based on Mimik, the open-source step recorder by Westpoint (MIT licence).
 
