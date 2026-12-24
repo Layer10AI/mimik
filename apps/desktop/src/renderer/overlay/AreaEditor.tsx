@@ -86,7 +86,7 @@ export function AreaEditor({ origin }: { origin: { x: number; y: number } }) {
         ref={region}
         hidden={!onScreen}
         style={rect ? { left, top, width: rect.width, height: rect.height } : undefined}
-        className="absolute cursor-move border-2 border-white shadow-[0_0_0_100vmax_rgba(30,27,75,0.55)] after:pointer-events-none after:absolute after:-inset-0.5 after:border-2 after:border-dashed after:border-mascot after:content-['']"
+        className="absolute cursor-move border-2 border-white shadow-[0_0_0_100vmax_color-mix(in_srgb,var(--color-foreground)_55%,transparent)] after:pointer-events-none after:absolute after:-inset-0.5 after:border-2 after:border-dashed after:border-mascot after:content-['']"
       >
         <div
           id="size"

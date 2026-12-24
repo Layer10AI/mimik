@@ -1,3 +1,4 @@
+import { valuescoutStoreBuild } from '@mimik/core/store-build';
 import { app, dialog } from 'electron';
 import electronUpdater from 'electron-updater';
 import { mainI18n } from './i18n';
@@ -8,7 +9,7 @@ let wired = false;
 let manual = false;
 
 export function checkForUpdates(opts: { notifyWhenUpToDate: boolean }): void {
-  if (!app.isPackaged) return;
+  if (!app.isPackaged || valuescoutStoreBuild) return;
   manual = opts.notifyWhenUpToDate;
 
   if (!wired) {

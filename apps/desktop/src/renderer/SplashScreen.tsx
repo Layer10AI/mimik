@@ -1,17 +1,18 @@
 import { i18n } from '@mimik/core/env';
+import { valuescoutStoreBuild } from '@mimik/core/store-build';
 import { MascotIcon } from '@mimik/ui';
 
 export function SplashScreen() {
   return (
-    <main className="box-border flex h-full flex-col items-center justify-center gap-3.5 rounded-[14px] border border-lavender bg-[#f5f6fb]">
+    <main className="box-border flex h-full flex-col items-center justify-center gap-3.5 rounded-[14px] border border-lavender bg-background">
       <div
         id="mascot"
-        className="flex [&_svg>path:nth-of-type(4)]:origin-center [&_svg>path:nth-of-type(4)]:animate-[wink_3.2s_ease_infinite] [&_svg>path:nth-of-type(4)]:[transform-box:fill-box]"
+        className={`flex ${valuescoutStoreBuild ? '' : '[&_svg>path:nth-of-type(4)]:origin-center [&_svg>path:nth-of-type(4)]:animate-[wink_3.2s_ease_infinite] [&_svg>path:nth-of-type(4)]:[transform-box:fill-box]'}`}
       >
         <MascotIcon size={116} />
       </div>
       <p id="wordmark" className="text-xl font-bold tracking-[-0.01em] text-foreground">
-        Mimik
+        {i18n.t('app.name')}
       </p>
       <div
         id="meter"

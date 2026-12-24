@@ -9,6 +9,7 @@
     "dev": "electron-vite dev",
     "build": "electron-vite build",
     "pack": "electron-vite build && electron-builder --dir",
+    "pack:valuescout": "VALUESCOUT_STORE=1 electron-vite build && electron-builder --dir --config electron-builder.valuescout.cjs",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "check:capture": "electron-vite build && electron out/main/check-capture.js",
     "check:storage": "electron-vite build && electron out/main/check-storage.js",

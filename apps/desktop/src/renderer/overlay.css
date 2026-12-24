@@ -21,6 +21,14 @@ button {
   -webkit-app-region: no-drag;
 }
 
+:root {
+  --film-line: #e0e7ff;
+}
+
+:root[data-brand="valuescout"] {
+  --film-line: var(--color-secondary);
+}
+
 .film::before {
   content: "";
   position: absolute;
@@ -30,11 +38,11 @@ button {
   background:
     linear-gradient(var(--color-lavender), var(--color-lavender)) 0 0 / 100% 14% no-repeat,
     linear-gradient(var(--color-lavender), var(--color-lavender)) 28% 0 / 1px 100% no-repeat,
-    linear-gradient(#e0e7ff, #e0e7ff) 8% 34% / 14% 8% no-repeat,
-    linear-gradient(#e0e7ff, #e0e7ff) 8% 54% / 16% 8% no-repeat,
-    linear-gradient(#e0e7ff, #e0e7ff) 8% 74% / 12% 8% no-repeat,
-    linear-gradient(#e0e7ff, #e0e7ff) 78% 34% / 52% 8% no-repeat,
-    linear-gradient(#e0e7ff, #e0e7ff) 70% 54% / 42% 8% no-repeat;
+    linear-gradient(var(--film-line), var(--film-line)) 8% 34% / 14% 8% no-repeat,
+    linear-gradient(var(--film-line), var(--film-line)) 8% 54% / 16% 8% no-repeat,
+    linear-gradient(var(--film-line), var(--film-line)) 8% 74% / 12% 8% no-repeat,
+    linear-gradient(var(--film-line), var(--film-line)) 78% 34% / 52% 8% no-repeat,
+    linear-gradient(var(--film-line), var(--film-line)) 70% 54% / 42% 8% no-repeat;
 }
 
 @keyframes breathe {

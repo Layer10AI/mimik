@@ -63,6 +63,9 @@ real windows. Run them under `xvfb-run` on Linux. `check:pipeline` covers captur
 exporter and the `.mimik` round trip. CI runs them on Linux (`desktop.yml`), and on Windows and
 macOS (`desktop-windows.yml`, `desktop-macos.yml`) when desktop or shared code changes.
 
+`desktop-valuescout.yml` builds the ValueScout app for Windows and Linux, installs it and opens it, on
+every PR that changes desktop or shared code.
+
 Only `desktop-windows-release.yml` signs, through `electron-builder.signed.yml`. Every other build
 is unsigned, so the base config never gets signing options.
 

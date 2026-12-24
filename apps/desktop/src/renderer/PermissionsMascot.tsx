@@ -1,3 +1,5 @@
+import { valuescoutStoreBuild } from '@mimik/core/store-build';
+import { MascotIcon } from '@mimik/ui';
 import {
   MASCOT_BODY,
   MASCOT_CROWN,
@@ -11,6 +13,7 @@ const ROWS = [112, 134];
 
 export function PermissionsMascot({ granted }: { granted: boolean[] }) {
   const done = granted.every(Boolean);
+  if (valuescoutStoreBuild) return <MascotIcon size={WIDTH} pose={done ? 'happy' : 'lookaway'} />;
   const happy = MASCOT_FACES.happy;
   const waiting = MASCOT_FACES.lookaway;
   return (

@@ -1,5 +1,6 @@
 import { CaptureState } from '@mimik/core/capture/machine';
 import { i18n } from '@mimik/core/env';
+import { valuescoutStoreBuild } from '@mimik/core/store-build';
 import { AiFailureNotice } from '@mimik/ui';
 import { useLayoutEffect, useReducer, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
@@ -117,7 +118,12 @@ export function ControlsCard() {
         padding: '4px 4px 10px',
         backgroundColor: '#ffffff',
       };
-      const to = { ...rectIn(preview.current), borderRadius: '10px', padding: '0px', backgroundColor: '#eef2ff' };
+      const to = {
+        ...rectIn(preview.current),
+        borderRadius: '10px',
+        padding: '0px',
+        backgroundColor: valuescoutStoreBuild ? '#FBE9DF' : '#eef2ff',
+      };
       Object.assign(flyer.current.style, from);
       const fade = node.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, delay: 220, fill: 'forwards' });
       const grow = flyer.current.animate([from, to], {

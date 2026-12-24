@@ -1,0 +1,144 @@
+name: ValueScout desktop
+
+on:
+  pull_request:
+    paths:
+      - apps/desktop/**
+      - apps/extension/public/**
+      - packages/**
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - package.json
+      - .github/workflows/desktop-valuescout.yml
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  VALUESCOUT_STORE: "1"
+
+jobs:
+  windows:
+    name: ValueScout Windows installer
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "22"
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build the accessibility addon
+        run: pnpm --filter @mimik/capture-native build
+
+      - name: Storage check
+        run: pnpm --filter @mimik/desktop check:storage
+
+      - name: Pipeline check
+        run: pnpm --filter @mimik/desktop check:pipeline
+
+      - name: Build the installer
+        run: |
+          pnpm build:desktop
+          pnpm --filter @mimik/desktop exec electron-builder --win --publish never --config electron-builder.valuescout.cjs
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: valuescout-show-me-windows
+          path: apps/desktop/dist/valuescout/*.exe
+          if-no-files-found: error
+
+      - name: Install it, open it and read its details
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $setup = Get-ChildItem apps/desktop/dist/valuescout/ValueScout-Show-me-*.exe | Select-Object -First 1
+          $setup.VersionInfo | Format-List CompanyName, ProductName, FileDescription, LegalCopyright
+          Start-Process $setup.FullName -ArgumentList '/S' -Wait
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'ValueScout Show-me.exe' | Select-Object -First 1
+          if (-not $exe) { throw 'the app was not installed' }
+          $exe.FullName
+          $exe.VersionInfo | Format-List CompanyName, ProductName, FileDescription, LegalCopyright
+          foreach ($info in $setup.VersionInfo, $exe.VersionInfo) {
+            if ($info.CompanyName -ne 'Layer10') { throw "company is '$($info.CompanyName)'" }
+            if ("$($info.ProductName) $($info.FileDescription) $($info.LegalCopyright)" -match 'Mimik|Westpoint') { throw 'the original name is still in the file details' }
+          }
+          Get-ChildItem HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall | Get-ItemProperty | Where-Object DisplayName -like '*Show-me*' | Format-List DisplayName, Publisher
+          Start-Process $exe.FullName -ArgumentList '--remote-debugging-port=9333'
+          node apps/desktop/scripts/check-installed.mjs 9333
+          Get-Process 'ValueScout Show-me' | Stop-Process -Force
+
+  linux:
+    name: ValueScout Linux packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "22"
+          cache: pnpm
+
+      - run: sudo apt-get update && sudo apt-get install -y xvfb
+
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Storage check
+        run: xvfb-run -a pnpm --filter @mimik/desktop check:storage
+
+      - name: Pipeline check
+        run: xvfb-run -a pnpm --filter @mimik/desktop check:pipeline
+
+      - name: Overlay check
+        run: xvfb-run -a pnpm --filter @mimik/desktop check:overlay
+
+      - name: Build the packages
+        run: |
+          pnpm build:desktop
+          pnpm --filter @mimik/desktop exec electron-builder --linux --publish never --config electron-builder.valuescout.cjs
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: valuescout-show-me-linux
+          path: |
+            apps/desktop/dist/valuescout/*.AppImage
+            apps/desktop/dist/valuescout/*.deb
+          if-no-files-found: error
+
+      - name: Install it, open it and read its details
+        run: |
+          cd apps/desktop/dist/valuescout
+          ls -1 ./*.AppImage ./*.deb
+          dpkg-deb --field ./*.deb Package Version Maintainer Vendor Homepage Description | tee details.txt
+          sudo apt-get install -y ./*.deb
+          cat /usr/share/applications/valuescout-show-me.desktop | tee -a details.txt
+          grep -q 'Maintainer: Layer10' details.txt
+          if grep -iE 'westpoint|mimik' details.txt | grep -v 'application/x-mimik'; then exit 1; fi
+          cd "$GITHUB_WORKSPACE"
+          xvfb-run -a valuescout-show-me --remote-debugging-port=9333 > app.log 2>&1 &
+          node apps/desktop/scripts/check-installed.mjs 9333 || { tail -30 app.log; exit 1; }
+          pkill -f valuescout-show-me || true
+          timeout 30 sh -c 'while pgrep -f "[/]opt/ValueScout" > /dev/null; do sleep 1; done'
+          chmod +x apps/desktop/dist/valuescout/*.AppImage
+          APPIMAGE_EXTRACT_AND_RUN=1 xvfb-run -a apps/desktop/dist/valuescout/*.AppImage --remote-debugging-port=9334 > app.log 2>&1 &
+          node apps/desktop/scripts/check-installed.mjs 9334 || { tail -30 app.log; exit 1; }

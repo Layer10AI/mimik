@@ -9,20 +9,33 @@ import { thirdPartyNotices } from './scripts/third-party-notices';
 
 const core = resolve(__dirname, '../../packages/core/src');
 const locales = resolve(__dirname, '../../packages/locales');
+const store = process.env.VALUESCOUT_STORE === '1';
+const define = { __VALUESCOUT_STORE__: JSON.stringify(store) };
+const branded = (text: string) => (store ? text.replaceAll('Mimik', 'ValueScout Show-me') : text);
 
 function yaml(): PluginOption {
   return {
     name: 'mimik-yaml',
     transform(_code: string, id: string) {
       if (!id.endsWith('.yml')) return null;
-      const json = JSON.stringify(load(readFileSync(id, 'utf8'))).replace(/import/g, '\\u0069mport');
+      const json = JSON.stringify(load(readFileSync(id, 'utf8')), (_, value) =>
+        typeof value === 'string' ? branded(value) : value,
+      ).replace(/import/g, '\\u0069mport');
       return { code: `export default ${json}`, map: null };
     },
   };
 }
 
+function pageTitles(): PluginOption {
+  return {
+    name: 'mimik-page-titles',
+    transformIndexHtml: (html) => html.replace(/<title>[^<]*<\/title>/, branded),
+  };
+}
+
 export default defineConfig({
   main: {
+    define,
     plugins: [externalizeDepsPlugin({ exclude: ['@mimik/core'] }), yaml()],
     resolve: { alias: { '@mimik/core': core, '@/core': core, '@mimik/locales': locales } },
     build: {
@@ -53,9 +66,10 @@ export default defineConfig({
     },
   },
   renderer: {
+    define,
     root: resolve(__dirname, 'src/renderer'),
     publicDir: resolve(__dirname, '../extension/public'),
-    plugins: [yaml(), react(), tailwindcss(), thirdPartyNotices()],
+    plugins: [yaml(), pageTitles(), react(), tailwindcss(), thirdPartyNotices()],
     resolve: {
       alias: {
         '@mimik/core': core,
