@@ -78,7 +78,7 @@ export default defineConfig({
     return {
       name: store ? storeName : "__MSG_app_store_title__",
       description: store
-        ? "Show your ValueScout interviewer how you do your work: records your clicks as steps with screenshots."
+        ? "Do a task once and get a step-by-step guide with screenshots. Make your own guides, or show your work in a ValueScout interview."
         : "__MSG_app_description__",
       default_locale: "en",
       // ValueScout spike: lets the interview page start a recording and take its steps.

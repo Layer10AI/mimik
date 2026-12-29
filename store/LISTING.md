@@ -7,22 +7,31 @@ Text to paste into the Chrome Web Store developer dashboard for the store build 
 **Name:** ValueScout Show-me
 
 **Summary (132 characters max):**
-Show your ValueScout interviewer how you do your work: records your clicks as steps with screenshots.
+Do a task once and get a step-by-step guide with screenshots. Make your own guides, or show your work in a ValueScout interview.
 
 **Description:**
-ValueScout Show-me lets you show your work during a ValueScout interview, instead of only describing it.
+ValueScout Show-me turns a task you do in your browser into a step-by-step guide.
 
-When your interviewer has switched on screen sharing, the interview page offers to record with ValueScout Show-me. Start it, then do the task the way you normally would in your other tabs. Each click and field becomes a named step, such as "Click Create invoice", with a screenshot that highlights what you clicked.
+Press record and do the task the way you normally would. Each click and field becomes a named step, such as "Click Create invoice", with a screenshot that highlights what you clicked. Then edit the steps, blur anything private, and export the guide.
 
-You see every step and screenshot on the interview page before anything is sent, and you can remove any of them. They go to your interviewer only with your next answer.
+Use it to:
+- answer a "how do I do this?" question with a GIF
+- hand a new colleague a PDF or Word guide
+- report a bug with the exact clicks that led to it
 
-What it never does:
-- In a ValueScout interview, it never records what you type into fields. Steps name the field, not its contents.
-- It doesn't record the interview page itself.
-- It sends nothing anywhere unless you start a recording from your ValueScout interview.
-  There are two exceptions:
-  - To show a site's icon next to a guide, it asks Google's icon service, which receives the site's name.
-  - An optional feature, such as voice narration or AI step descriptions, that you switch on yourself with your own API key: its text or audio goes to the provider you chose.
+Export as GIF, video, PDF, Word, web page or Markdown. There is no account to create.
+
+In a ValueScout interview:
+If your interviewer has switched on screen sharing, the interview page offers to record with ValueScout Show-me, so you can show your work instead of only describing it. You see every step and screenshot before anything is sent, you can remove any of them, and they go to your interviewer only with your next answer.
+
+Your privacy:
+- It records only while a recording you started is running.
+- Guides you make yourself stay in your browser until you export or share them. ValueScout and Layer10 never receive them.
+- In your own guides, a step can include text you typed. You can turn that off in settings, and exports remove typed text from the steps by default. Screenshots show whatever was on the page, so blur anything private.
+- In a ValueScout interview, it never records what you type into fields as part of a step, and it doesn't record the interview page itself.
+- It never records the contents of password fields.
+- To show a site's icon next to a guide, it asks Google's icon service, which receives the site's name.
+- Optional features, such as voice narration or AI step descriptions, are off until you add your own API key. Their text or audio goes to the provider you chose.
 
 Based on Mimik, the open-source step recorder by Westpoint (MIT licence).
 
@@ -33,7 +42,7 @@ Based on Mimik, the open-source step recorder by Westpoint (MIT licence).
 ## Privacy practices tab
 
 **Single purpose:**
-Record the steps a person takes in their browser, with screenshots, so they can show them in their ValueScout interview.
+Record the steps a person takes in their browser, with screenshots, as a step-by-step guide they can keep, export, or show in a ValueScout interview.
 
 **Permission justifications:**
 
@@ -64,7 +73,7 @@ Then certify all three statements:
 
 ## Distribution
 
-**Visibility:** Private, shared with the Layer10 Google Workspace domain (or named trusted testers) to start. Switch to Unlisted when clients' interviewees need it.
+**Visibility:** Public.
 
 **Regions:** All regions.
 
