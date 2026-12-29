@@ -27,7 +27,7 @@ If your interviewer has switched on screen sharing, the interview page offers to
 Your privacy:
 - It records only while a recording you started is running.
 - Guides you make yourself stay in your browser until you export or share them. ValueScout and Layer10 never receive them.
-- In your own guides, a step can include text you typed. You can turn that off in settings, and exports remove typed text from the steps by default. Screenshots show whatever was on the page, so blur anything private.
+- In your own guides, a step can include text you typed. You can turn that off in settings with "Keep typed text out of steps". Screenshots show whatever was on the page, so blur anything private before you share.
 - In a ValueScout interview, it never records what you type into fields as part of a step, and it doesn't record the interview page itself.
 - It never records the contents of password fields.
 - To show a site's icon next to a guide, it asks Google's icon service, which receives the site's name.
